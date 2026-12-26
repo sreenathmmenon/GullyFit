@@ -115,27 +115,45 @@
             <button id="play" class="primary" disabled>▶ Play over</button>
           </div>
           <p class="hint">
-            Check all six directions before you play. Tap a ball to change it. The spoken cues come
-            from Bulbul.
+            Check all six directions before you play. Tap a ball to change it. The spoken cues come from
+            Bulbul.
           </p>
         </section>
       </div>
       <p id="message" role="status" aria-atomic="true">Connecting to the local server…</p>
+      <section class="panel coach" hidden id="extras">
+        <h2>Prepare a drill</h2>
+        <p class="hint">Find a pattern or bring a printed card. Review each change before playback.</p>
+        <div id="patterns"></div>
+        <label for="instructions">Player note</label>
+        <textarea
+          id="instructions"
+          rows="2"
+          maxlength="360"
+          placeholder="Type a short note or dictate it below"
+        ></textarea>
+        <div id="noteEditor"></div>
+        <details id="translateNote" class="noteTools"></details>
+        <p class="hint">
+          This note stays on this page. Translation sends only the note to Sarvam and leaves the six
+          targets untouched.
+        </p>
+      </section>
     </main>
     <dialog id="guide" aria-labelledby="how">
       <h2 id="how">One over, six calls</h2>
       <ol>
         <li>
-          Choose a recording language. Record a call or type “Twice to the left, twice to the right,
-          then two high.” Review any transcript before applying.
+          Choose a recording language. Record a call or type “Twice to the left, twice to the right, then
+          two high.” Review any transcript before applying.
         </li>
         <li>
-          Press <b>Apply call</b>. Try “Change only ball four to high.” Review the highlighted
-          change. Use Undo to restore the last over.
+          Press <b>Apply call</b>. Try “Change only ball four to high.” Review the highlighted change.
+          Use Undo to restore the last over.
         </li>
         <li>
-          Select a playback language, stand in a clear space and press <b>Play over</b>. Follow the
-          cues at a comfortable pace. Stop at any time.
+          Select a playback language, stand in a clear space and press <b>Play over</b>. Follow the cues
+          at a comfortable pace. Stop at any time.
         </li>
       </ol>
       <p>

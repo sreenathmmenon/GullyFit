@@ -1,4 +1,6 @@
 const $ = (id) => document.getElementById(id)
+import { drillTools, noteTools, mountTools, mountTranslation } from './coach.mjs'
+let tools
 const initialHint = $('call').placeholder
 const dirs = { L: 'Left', R: 'Right', H: 'High' }
 const arrows = { L: '←', R: '→', H: '↑' }
@@ -21,11 +23,7 @@ let recorder,
 const balls = over.map((_, i) => {
   const b = document.createElement('button')
   b.className = 'ball'
-  b.append(
-    document.createElement('small'),
-    document.createElement('b'),
-    document.createElement('span'),
-  )
+  b.append(document.createElement('small'), document.createElement('b'), document.createElement('span'))
   b.children[0].textContent = '0' + (i + 1)
   b.onclick = () => {
     chosen = i
@@ -57,10 +55,7 @@ function draw(playing = -1) {
   document.querySelectorAll('[data-target]').forEach((b) => (b.disabled = !idle))
   $('from').disabled = !idle
   $('mic').disabled =
-    (!idle && !recording) ||
-    !ready ||
-    !navigator.mediaDevices?.getUserMedia ||
-    !window.MediaRecorder
+    (!idle && !recording) || !ready || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder
   $('mic').classList.toggle('recording', recording)
   $('mic').lastElementChild.textContent = recording ? 'Stop & send' : 'Record'
   $('discard').hidden = !recording
@@ -87,12 +82,7 @@ function replace(next, undo = false) {
   const i = changed[0]
   $('summary').textContent =
     changed.length === 1
-      ? 'Ball ' +
-        (i + 1) +
-        ' · ' +
-        (dirs[previous[i]] || 'Empty') +
-        ' → ' +
-        (dirs[over[i]] || 'Empty')
+      ? 'Ball ' + (i + 1) + ' · ' + (dirs[previous[i]] || 'Empty') + ' → ' + (dirs[over[i]] || 'Empty')
       : changed.length
         ? changed.length + ' balls updated'
         : 'No change'
@@ -138,7 +128,12 @@ $('call').oninput = () => {
 async function post(url, body) {
   const headers = { 'X-Gullyfit': '1' }
   if (typeof body === 'string') headers['Content-Type'] = 'application/json'
-  const r = await fetch(url, { method: 'POST', headers, body, signal: AbortSignal.timeout(32000) })
+  const r = await fetch(url, {
+    method: 'POST',
+    headers,
+    body,
+    signal: AbortSignal.timeout(url === '/api/card' ? 100000 : 50000),
+  })
   if (!r.ok) {
     const msg = await r.json().catch(() => ({}))
     throw Error(typeof msg.detail === 'string' ? msg.detail : 'Check your input and try again.')
@@ -148,13 +143,10 @@ async function post(url, body) {
 $('apply').onclick = async () => {
   const before = revision
   state = 'thinking'
-  say('Sarvam 105B is reading your call…')
+  say('Checking your call…')
   draw()
   try {
-    const res = await post(
-      '/api/interpret',
-      JSON.stringify({ spoken: $('call').value, draft: over }),
-    )
+    const res = await post('/api/interpret', JSON.stringify({ spoken: $('call').value, draft: over }))
     const { targets } = await res.json()
     if (before !== revision) return say('You edited your call. Apply the new text when ready.')
     replace(targets)
@@ -182,8 +174,8 @@ function finishRecording(discard) {
 $('discard').onclick = () => finishRecording(true)
 $('mic').onclick = async () => {
   if (recorder) return finishRecording(false)
-  if ($('call').value.trim() && !confirm('Replace the current text with the new transcript?'))
-    return
+  if (tools?.busy()) return say('Finish recording your note first.', true)
+  if ($('call').value.trim() && !confirm('Replace the current text with the new transcript?')) return
   let stream
   state = 'requesting'
   draw()
@@ -245,6 +237,7 @@ function stopPlayback() {
 }
 $('play').onclick = async () => {
   if (state === 'playing') return stopPlayback()
+  if (tools?.busy()) return say('Finish recording your note first.', true)
   const id = ++playId,
     lang = $('to').value
   state = 'playing'
@@ -297,6 +290,7 @@ $('play').onclick = async () => {
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return
+  tools?.discard()
   if (recorder) finishRecording(true)
   if (state === 'playing') stopPlayback()
 })
@@ -311,6 +305,30 @@ async function boot() {
     }
     $('from').value = 'en-IN'
     $('to').value = 'hi-IN'
+    if (ready) {
+      $('extras').hidden = false
+      $('patterns').innerHTML = drillTools
+      $('noteEditor').innerHTML = noteTools
+      const api = async (path, body) =>
+        (await post('/api/' + path, body instanceof Blob ? body : JSON.stringify(body))).json()
+      tools = mountTools({
+        api,
+        language: () => $('from').value,
+        notify: (t) => say(t, true),
+        isBusy: () => state !== 'idle',
+        apply: (targets) => {
+          replace(targets)
+          $('balls').scrollIntoView({ block: 'center' })
+        },
+      })
+      mountTranslation({
+        api,
+        note: $('instructions'),
+        options: $('from').innerHTML,
+        language: $('to').value,
+      })
+      window.addEventListener('pagehide', () => tools.close())
+    }
     if (!ready) {
       $('setup').hidden = false
       $('setup').textContent =

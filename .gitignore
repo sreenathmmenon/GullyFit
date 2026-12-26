@@ -14,3 +14,8 @@
 !/web/index.html
 !/web/style.css
 !/web/editor.js
+!/coaching.py
+!/tests/test_coaching.py
+!/web/coach.mjs
+!/practice-card.png
+!/tests/multilingual.py
