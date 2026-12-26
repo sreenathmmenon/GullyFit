@@ -7,11 +7,10 @@
 !/tests/
 !/tests/test_voice.py
 !/tests/live.py
+!/tests/roundtrip.py
 !/web/
 !/web/mark.svg
 !/web/cues.json
 !/web/index.html
 !/web/style.css
 !/web/editor.js
-
-!/tests/roundtrip.py

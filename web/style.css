@@ -451,8 +451,6 @@ dialog p {
     font-size: 14px;
   }
   #message:not(:empty) {
-    position: sticky;
-    bottom: 0;
     background: var(--paper);
     padding: 10px 0;
     font-size: 14px;
