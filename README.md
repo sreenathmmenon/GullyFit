@@ -9,7 +9,7 @@ A friend calls **“Twice to the left, twice to the right, then two high.”** Y
 | Original | ← | ← | → | → | ↑ | ↑ |
 | Edited | ← | ← | → | **↑** | ↑ | ↑ |
 
-Built for the **Sarvam Year-End Hackathon · Hit the Gym**. This release covers creating, editing and playing a practice over on one device. No sign-in or camera required.
+This release covers creating, editing and playing a practice over on one device. No sign-in or camera required.
 
 ## Run locally
 
