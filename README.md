@@ -1,8 +1,58 @@
-# GullyFit · Call an over
+# GullyFit · Strength training by ear
 
-A fielder should be watching the ball. A coach can call six directions once, change one by voice, and let the player hear the over in their own language at a pace they choose.
+**[Start a spoken set](https://sreenathmmenon.github.io/GullyFit/)** · [Download for offline use](https://github.com/sreenathmmenon/GullyFit/raw/refs/heads/main/docs/index.html) · [Explore the voice editor](#voice-editor)
 
-Start from a spoken call, a [printed practice card](practice-card.png) or a description like “catches above my head”. [Prepare a drill](#bring-a-drill-to-the-field) to add a spoken coaching note and translate it for another player.
+When both hands are on the bar, the last place you want to look is your phone. Choose a pace, listen to the last five reps in your language and record what you actually lifted. If you stop at seven out of eight, GullyFit keeps both numbers. Your training total uses seven.
+
+## Try a set in under a minute
+
+1. Choose **Tamil**, **2 reps** and **1.5 seconds** per rep. Tap **Hear a sample** to check the volume.
+2. Tap **Start set**. Three spoken counts give you time to get ready. Listen for **இரண்டு** and **ஒன்று**. For longer sets a tone marks each early rep.
+3. Select **Bench press**. Change **Actual reps** to **1**, enter **40** in **Added kg** and tap **Save set**. The log should show one rep, a target of two and **40 kg lifted**.
+4. Refresh. Edit that set to two reps. The same row now contributes **80 kg**. Export the log as CSV or delete the practice entry.
+
+<p><img src="guide/pace.png" width="245" alt="Tamil countdown on rep one of two"> <img src="guide/review.png" width="245" alt="Reviewing one completed rep against a target of two at 40 kg"></p>
+
+The timer sets a pace. You decide how many reps you completed. Use **Pause → Finish early & review** to enter the actual count, or **Log a set** to skip the timer. Switching tabs pauses the timer. For bodyweight exercises enter zero added kg. For a pair of dumbbells enter their combined weight.
+
+The [standalone page](docs/index.html) includes the audio, timer, 12 exercises, editable history and export. Open the downloaded HTML file in a modern browser for offline use. No sign-in, microphone or API key is required. Sets stay in browser storage for that site or file. Storage can be temporary in private browsing or when opening a file directly. Export before clearing storage or switching devices.
+
+## Eleven spoken languages
+
+The countdown supports **ten Indian languages and English**. Each includes five spoken numbers generated with Sarvam Bulbul. Select any voice and tap **Hear a sample**. Controls are in English.
+
+| Language | Voice code | Language | Voice code |
+|---|---|---|---|
+| Bengali · বাংলা | `bn-IN` | Gujarati · ગુજરાતી | `gu-IN` |
+| Hindi · हिन्दी | `hi-IN` | Kannada · ಕನ್ನಡ | `kn-IN` |
+| Malayalam · മലയാളം | `ml-IN` | Marathi · मराठी | `mr-IN` |
+| Odia · ଓଡ଼ିଆ | `od-IN` | Punjabi · ਪੰਜਾਬੀ | `pa-IN` |
+| Tamil · தமிழ் | `ta-IN` | Telugu · తెలుగు | `te-IN` |
+| English (India) | `en-IN` | | |
+
+[Check the audio](tests/test_spoken_sets.py) with `python3.11 -m unittest discover -s tests -p 'test_spoken_sets.py' -v`. It checks all 55 clips against the browser picker, including timing, sound data and the boundaries of each recording.
+
+## Where GullyFit uses Sarvam
+
+The strength page plays bundled Bulbul voices with the browser’s audio clock. The [local voice editor](#voice-editor) runs the live integrations below. Its input and playback languages can differ, so a coach can give an instruction in Hindi and a player can hear it in Tamil.
+
+| Product | What it does | Implementation |
+|---|---|---|
+| Bulbul v3 | Speaks the countdown in the strength page and generates direction cues in the editor. | [Playback](docs/index.html#L621) · [Synthesis](language.py#L94-L102) |
+| Saaras v4 | Turns a short spoken instruction into a transcript you can edit. | [Transcribe](language.py#L19-L42) |
+| Sarvam 105B Conversations | Interprets the transcript against the current sequence and proposes changes. | [Interpret and validate](language.py#L44-L91) |
+| Sarvam Prism | Checks the proposed edit. Disagreement or low confidence holds the change for review. | [Review](coaching.py#L116-L149) |
+| **Token Factory** · `embeddinggemma-2` | Finds a drill by meaning. The server embeds the descriptions and query separately, normalizes the vectors and ranks by similarity. Only the player’s selection changes the sequence. | [Embedding request and ranking](coaching.py#L44-L81) · [Run the check](tests/token_factory.py) |
+| Document AI | Reads the six numbered directions from a printed card for confirmation. | [Extract and check](coaching.py#L151-L223) |
+| Dictate | Converts a recorded coaching note into editable text. | [Dictate](coaching.py#L96-L114) |
+| Mayura / Sarvam Translate | Translates the reviewed note into the player’s language without changing the sequence. | [Translate](coaching.py#L83-L94) |
+
+**Verify Token Factory.** With the [local server](#run-locally) running and configured, run `python tests/token_factory.py`. It sends “catches above my head” to the editor. The server calls [EmbeddingGemma 2](https://docs.sarvam.ai/api/token-factory/models/embeddinggemma-2) at `/v2/embeddings`. The check prints three ranked matches and checks for **High catches** first. It uses API credits. The same search is available under **Prepare a drill**.
+
+## Voice editor
+
+A coach can call a sequence once, correct a single direction by voice and play the corrected sequence at the athlete’s pace. Try the spoken example below, a [printed practice card](practice-card.png) or [a search by description](#bring-a-drill-to-the-field).
+
 
 A friend calls **“Twice to the left, twice to the right, then two high.”** You decide the fourth ball should go high. Say **“Change only ball four to high.”** Check the highlighted edit and press **Play over**. The player can follow the spoken directions without looking down between calls.
 
@@ -56,7 +106,7 @@ Open [the editor](http://127.0.0.1:8791/). Stop the server with Ctrl+C and run `
 
 ## Reproduce the checks
 
-The 22 local tests need no running server or API credentials.
+The 24 local tests need no running server or API credentials.
 
 ```sh
 python -m unittest discover -s tests -v

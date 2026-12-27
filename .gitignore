@@ -19,3 +19,10 @@
 !/web/coach.mjs
 !/practice-card.png
 !/tests/multilingual.py
+!/docs/
+!/docs/index.html
+!/guide/
+!/guide/pace.png
+!/guide/review.png
+!/tests/token_factory.py
+!/tests/test_spoken_sets.py
