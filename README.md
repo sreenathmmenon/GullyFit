@@ -1,6 +1,6 @@
 # GullyFit · Strength training by ear
 
-**[Start a spoken set](https://sreenathmmenon.github.io/GullyFit/)** · [Download for offline use](https://github.com/sreenathmmenon/GullyFit/raw/refs/heads/main/docs/index.html) · [Explore the voice editor](#voice-editor)
+**[Start a spoken set](https://gullyfit-production.up.railway.app/)** · [Download for offline use](https://github.com/sreenathmmenon/GullyFit/raw/refs/heads/main/docs/index.html) · [Explore the voice editor](#voice-editor)
 
 When both hands are on the bar, the last place you want to look is your phone. Choose a pace, listen to the last five reps in your language and record what you actually lifted. If you stop at seven out of eight, GullyFit keeps both numbers. Your training total uses seven.
 
