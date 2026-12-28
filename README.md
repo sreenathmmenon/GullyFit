@@ -6,11 +6,11 @@ GullyFit is a voice-first training app for home and the gym. Tell it how much ti
 
 **11 coaching languages** · **65 exercises** · **23 interactive 3D guides** · **42 filmed demonstrations** · **20 built-in workouts**
 
-[Try the spoken set timer](https://gullyfit-production.up.railway.app/) · [Run the voice editor](#run-locally) · [Explore the eight Sarvam integrations](#where-gullyfit-uses-sarvam)
+[Try the spoken set timer](https://gullyfit-production.up.railway.app/) · [Run the voice editor](#run-locally) · [Explore the Sarvam integrations](#where-gullyfit-uses-sarvam)
 
 > **What you can run here**
 >
-> This repository contains two standalone GullyFit tools. The [strength timer](#try-a-set-in-under-a-minute) runs directly in your browser. The [coach’s voice editor](#voice-editor) runs locally with your own Sarvam key. The full training app is maintained separately.
+> Start with a set, then review your week. The [strength timer](#try-a-set-in-under-a-minute) runs directly in your browser. Export your log and use the [weekly review](#review-your-week) to compare the same days of two weeks. The [coach’s voice editor](#voice-editor) runs locally with your own Sarvam key. The full training app is maintained separately.
 
 ## Ten minutes, a chair and a wall
 
@@ -86,7 +86,7 @@ The full app associates a training profile with a browser cookie. Back up your l
 
 A spoken request can become a plan, an exercise cue or a training record. The action you choose determines which service runs. You can inspect the transcript and the proposed changes before using them.
 
-| Sarvam product | Role in GullyFit | Try the integration in the public editor |
+| Sarvam product | Role in GullyFit | Where to try it |
 | --- | --- | --- |
 | [Saaras v4](language.py#L19-L42) | Transcribes a request, a set or a recap. Word timings support replay of individual numbers. | Record “Change only ball four to high.” Check the editable transcript. |
 | [Sarvam 105B](language.py#L44-L91) · `sarvam-105b-conversations` | Extracts preferences and set details, or matches the description of a movement to the exercise library. | **Apply call** proposes an edit to the fourth direction. |
@@ -95,7 +95,9 @@ A spoken request can become a plan, an exercise cue or a training record. The ac
 | [Document AI](coaching.py#L151-L222) | Reads photographed workout sheets into rows for review. | **Read card** extracts six ordered directions from the [sample card](practice-card.png). |
 | [Dictate](coaching.py#L96-L114) | Turns a recorded training note into punctuated text. | Review the note before choosing **Add to notes**. |
 | [Mayura / Sarvam Translate](coaching.py#L83-L94) · `sarvam-translate:v1` | Translates exercise instructions and rest cues. | Translate an English note into Hindi while keeping the directions intact. |
-| [Bulbul v3](language.py#L94-L102) | Speaks exercise cues, countdowns and rest alerts. | Choose Tamil and press **Play over**. The [standalone timer](docs/index.html#L621-L642) uses bundled recordings. |
+| [Bulbul v3](language.py#L94-L102) | Speaks exercise cues, countdowns and rest alerts. | Choose Tamil and press **Play over**. The [standalone timer](docs/index.html) uses bundled recordings. |
+| [Content Studio · Dubbing](build_cues.py) | Creates Hindi and Tamil versions of an English coaching cue, with timed captions. | Open **How to log a shorter set** below the timer. Switch language and play. All three recordings work offline. |
+| [Sarvam Cowork](cowork_review.py) | A private weekly review agent compares completed sets over matching days. Planned sets stay separate. | [Review a timer export](#review-your-week). Check exactly what leaves your computer before asking for a review. |
 
 <details>
 <summary>Trace one search and one correction in the public code</summary>
@@ -136,6 +138,35 @@ The standalone timer counts down while you lift. You log the reps you actually f
 
 [The standalone page](docs/index.html) fits in a single 1.96 MB file, including the audio. Save it locally to use it offline. Entries stay in browser storage for that site or file. Export before clearing storage or changing devices. Private windows and local files may have temporary storage.
 
+## Review your week
+
+A ten-rep target and eight completed reps tell different stories. Save eight in the timer. When you export the log, the review counts this as one completed set. It compares Monday through today with those same weekdays last week using your computer’s local time. A missing previous week stays unknown.
+
+After the [Python setup](#run-locally), export your log as CSV and run this command with its path.
+
+```sh
+python weekly_csv.py GullyFit-sets.csv
+```
+
+The preview works offline. It shows the exact message derived from the file. Exercise names, weights, dates and individual rows stay on the device. Use `--language hi-IN` to request Hindi, or another code from the voice table.
+
+For an online review, create one private, owner-only agent called **GullyFit Weekly Review** in Sarvam Cowork. Disable tools and connections. Give it these instructions.
+
+> Review only the supplied totals in the requested language. Compare matching days only when both counts are available. Distinguish planned from completed sets. Give one short observation and one practical logging suggestion. Avoid medical advice, exercise prescriptions and assumptions about goals.
+
+With `SARVAM_API_KEY` set for that account, add `--send` to the command. This starts a new Cowork conversation and can use credits. The response is a suggestion. The CSV stays unchanged. The [adapter](cowork_review.py) uses the Cowork conversation service, which may change independently of the Python SDK.
+
+### Rebuild the spoken guide
+
+The timer already includes the recordings. To create a new set with your own Sarvam account, install FFmpeg, set `SARVAM_API_KEY` and run these commands from the repository root.
+
+```sh
+python build_cues.py
+python pack_cues.py
+```
+
+Bulbul produces the English source. Content Studio dubs it into Hindi and Tamil using a preset voice and exports the audio and subtitle timings. The [packer](pack_cues.py) bundles the three recordings and captions in the timer. Generation uses credits. Rerunning the first command resumes the saved job in `cue-output/`. Keep that directory local.
+
 ## Voice editor
 
 In the [local editor](#run-locally), start with the [printed practice card](practice-card.png) or speak a sequence from scratch. This editor uses **L** for left, **R** for right and **H** for high.
@@ -175,7 +206,7 @@ Open [the editor](http://127.0.0.1:8791/). Stop the server with Ctrl+C and run `
 
 ## Reproduce the checks
 
-The 24 local tests cover the server, language rules, card validation and bundled audio. They need no credentials or running server.
+The local tests cover the server, language rules, card validation and bundled audio. They need no credentials or running server.
 
 ```sh
 python -m unittest discover -s tests -v

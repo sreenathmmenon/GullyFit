@@ -26,3 +26,9 @@
 !/guide/review.png
 !/tests/token_factory.py
 !/tests/test_spoken_sets.py
+!/build_cues.py
+!/guide.js
+!/pack_cues.py
+!/cowork_review.py
+!/weekly_csv.py
+!/tests/test_review.py
