@@ -10,7 +10,7 @@ GullyFit is a voice-first training app for home and the gym. Tell it how much ti
 
 > **What you can run here**
 >
-> Start with a set, then review your week. The [strength timer](#try-a-set-in-under-a-minute) runs directly in your browser. Export your log and use the [weekly review](#review-your-week) to compare the same days of two weeks. The [coach’s voice editor](#voice-editor) runs locally with your own Sarvam key. The full training app is maintained separately.
+> Start with a set, [ask about the reps you finished](#ask-about-a-set), then review your week. The [strength timer](#try-a-set-in-under-a-minute) runs directly in your browser. Export your log and use the [weekly review](#review-your-week) to compare the same days of two weeks. The [coach’s voice editor](#voice-editor) runs locally with your own Sarvam key. The full training app is maintained separately.
 
 ## Ten minutes, a chair and a wall
 
@@ -97,6 +97,7 @@ A spoken request can become a plan, an exercise cue or a training record. The ac
 | [Mayura / Sarvam Translate](coaching.py#L83-L94) · `sarvam-translate:v1` | Translates exercise instructions and rest cues. | Translate an English note into Hindi while keeping the directions intact. |
 | [Bulbul v3](language.py#L94-L102) | Speaks exercise cues, countdowns and rest alerts. | Choose Tamil and press **Play over**. The [standalone timer](docs/index.html) uses bundled recordings. |
 | [Content Studio · Dubbing](build_cues.py) | Creates Hindi and Tamil versions of an English coaching cue, with timed captions. | Open **How to log a shorter set** below the timer. Switch language and play. All three recordings work offline. |
+| [Voice Agents · Samvaad](set_checkin.py) | Listens to a short set recap over a live audio session and returns what it heard, a reply and spoken playback when available. | [Ask about a set](#ask-about-a-set) with a short voice note. No phone number or dialler is involved. |
 | [Sarvam Cowork](cowork_review.py) | A private weekly review agent compares completed sets over matching days. Planned sets stay separate. | [Review a timer export](#review-your-week). Check exactly what leaves your computer before asking for a review. |
 
 <details>
@@ -137,6 +138,24 @@ The standalone timer counts down while you lift. You log the reps you actually f
 **Finishing early?** Choose **Pause → Finish early & review**. Enter what you completed. The timer controls pace and doesn't measure movement. Switching tabs pauses the countdown. For bodyweight exercises, enter zero added kg. Enter the combined weight for a pair of dumbbells.
 
 [The standalone page](docs/index.html) fits in a single 1.96 MB file, including the audio. Save it locally to use it offline. Entries stay in browser storage for that site or file. Export before clearing storage or changing devices. Private windows and local files may have temporary storage.
+
+## Ask about a set
+
+“I finished eight out of ten reps.” The spoken check-in should keep ten as the target and eight as the completed count. In the full app, open **Review working sets → Ask about your last set**, record or select a short clip, preview it and choose **Send voice note**. Compare the transcript to what you said. Only you can change the log.
+
+The standalone [voice check-in](set_checkin.py) accepts the same kind of clip. Use Python 3.11 and install the optional SDK with `python -m pip install sarvam-conv-ai-sdk==1.1.1`. In [Sarvam Voice Agents](https://docs.sarvam.ai/voice-agents/build/agent/versioning), create an agent with a greeting asking how many reps the person finished. Commit version 1 with these instructions.
+
+> Ask one question at a time. Keep the planned target separate from completed reps. Confirm the latest correction. If a number is unclear, ask for it. Give a short reply in the user’s language. Never claim to save a set or change a workout. Avoid medical advice.
+
+Set `GF_SAMVAAD_ORG_ID`, `GF_SAMVAAD_WORKSPACE_ID`, `GF_SAMVAAD_APP_ID` and `GF_SAMVAAD_API_KEY` in the environment of the machine running the script. This uses a separate Voice Agents credential. Keep it out of browser code. Record a short phrase and convert it to a mono 16 kHz WAV with FFmpeg.
+
+```sh
+ffmpeg -i note.m4a -ac 1 -ar 16000 -t 10 note.wav
+python set_checkin.py note.wav
+python set_checkin.py note.wav --send --output reply.wav
+```
+
+Only the last command sends audio to Sarvam and can use credits. It opens a WebSocket using a random session identifier, streams the clip after the greeting and closes the session. The SDK calls this audio mode `CALL`. It uses no telephony connection. Compare **Heard** and **Coach** before logging the set. If spoken audio is available, open the new reply file. Use `--language hi-IN` for Hindi, or any supported voice code configured on your agent.
 
 ## Review your week
 
