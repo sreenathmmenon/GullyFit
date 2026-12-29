@@ -43,6 +43,7 @@ export async function openCallAlerts({
       first_name: '',
       phone_e164: '',
       language: lang,
+      coach_style: 'calm',
       skip_if_goal_met: true,
       pause_on_life_happens: true,
       consent_given: false,
@@ -63,6 +64,7 @@ export async function openCallAlerts({
 
   function openInAppCallModal(brief) {
     const voiceLang = brief?.language || lang
+    const styleLabel = { calm: 'Calm Mentor', strict: 'Strict Spotter', energetic: 'Energetic Coach' }[brief?.coach_style || data.prefs?.coach_style || 'calm'] || 'Calm Mentor'
     const prompt = brief?.spoken_prompt || 'Welcome to your weekly GullyFit check-in.'
     let audioEl = null
     let audioUrl = null
@@ -82,7 +84,7 @@ export async function openCallAlerts({
       'Coach Check-In Call',
       `<div class="caCallModal" id="caCallModal" lang="${esc(voiceLang)}">
         <div class="caAvatar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span class="gfTickHead" style="--tick-color:var(--domain-voice)">GullyFit Voice Coach · ${esc(voiceLang === lang ? langName : voiceLang)}</span>
+        <span class="gfTickHead" style="--tick-color:var(--domain-voice)">GullyFit ${esc(styleLabel)} · ${esc(voiceLang === lang ? langName : voiceLang)}</span>
         <p class="caPrompt" id="caPrompt">${esc(prompt)}</p>
         <div class="actions" style="justify-content:center;">
           <button type="button" class="ghost" id="caPlayVoice">Play voice brief (${esc(voiceLang === lang ? langName : voiceLang)})</button>
@@ -218,6 +220,13 @@ export async function openCallAlerts({
                     `<option value="${esc(code)}" ${pr.language === code ? 'selected' : ''}>${esc(name)}</option>`).join('')}
                 </select>
               </label>
+              <label>Trainer personality
+                <select id="caStyle">
+                  <option value="calm" ${(pr.coach_style || 'calm') === 'calm' ? 'selected' : ''}>Calm Mentor (steady, encouraging)</option>
+                  <option value="strict" ${pr.coach_style === 'strict' ? 'selected' : ''}>Strict Spotter (no excuses, direct)</option>
+                  <option value="energetic" ${pr.coach_style === 'energetic' ? 'selected' : ''}>Energetic Coach (upbeat athletic hype)</option>
+                </select>
+              </label>
               <label>Delivery mode
                 <select id="caMode">
                   <option value="in_app_voice" ${pr.mode === 'in_app_voice' ? 'selected' : ''}>In-app check-in (voice playback requires a connection)</option>
@@ -323,6 +332,7 @@ export async function openCallAlerts({
         first_name: document.getElementById('caName').value.trim(),
         phone_e164: document.getElementById('caPhone').value.trim(),
         language: document.getElementById('caLang').value || lang,
+        coach_style: document.getElementById('caStyle')?.value || 'calm',
         timezone_name: Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata",
         pause_on_life_happens: document.getElementById('caPauseLife').checked,
         skip_if_goal_met: document.getElementById('caSkipGoal').checked,

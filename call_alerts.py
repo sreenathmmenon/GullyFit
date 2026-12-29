@@ -34,6 +34,7 @@ from training import Model
 
 Cadence = Literal["off", "weekly", "twice_weekly", "biweekly"]
 CallMode = Literal["in_app_voice", "samvaad_phone"]
+CoachStyle = Literal["calm", "strict", "energetic"]
 Weekday = Literal["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 E164_RE = re.compile(r"^\+[1-9][0-9]{7,14}$")
 DAY_TO_ICAL = {
@@ -58,6 +59,7 @@ class CallPrefs(Model):
     first_name: str = Field(default="", max_length=40)
     phone_e164: str = Field(default="", max_length=20)
     language: str = Field(default="en-IN", max_length=12)
+    coach_style: CoachStyle = "calm"
     skip_if_goal_met: StrictBool = True
     pause_on_life_happens: StrictBool = True
     consent_given: StrictBool = False
@@ -205,7 +207,40 @@ def build_safe_call_brief(c, owner: str, prefs: dict, today_iso: str | None = No
     sessions = brief["training_days"]
     target = brief["target_days"]
     floor_m = res.get("floor_minutes", 10) if res and res.get("active") else 10
-    if sessions >= target:
+    style = prefs.get("coach_style") or "calm"
+    if style == "strict":
+        if sessions >= target:
+            spoken = (
+                f"{greeting} {sessions} of {target} days locked in with {brief['total_sets']} confirmed sets. "
+                f"Solid discipline. Next week we add weight or reps cleanly. Ready to push?"
+            )
+        elif sessions > 0:
+            spoken = (
+                f"{greeting} {sessions} of {target} days done so far. No excuses: lock in one focused "
+                f"{floor_m}-minute session tomorrow and finish the week strong."
+            )
+        else:
+            spoken = (
+                f"{greeting} Zero sessions logged this week so far. Stop waiting for a perfect hour: "
+                f"commit to a {floor_m}-minute session today and get on the board."
+            )
+    elif style == "energetic":
+        if sessions >= target:
+            spoken = (
+                f"{greeting} Boom! {sessions} of {target} days crushed with {brief['total_sets']} sets on the board. "
+                f"Momentum is flying! How are you feeling for next week?"
+            )
+        elif sessions > 0:
+            spoken = (
+                f"{greeting} Great energy with {sessions} of {target} days logged! "
+                f"Let's grab a quick {floor_m}-minute session tomorrow and close out the week!"
+            )
+        else:
+            spoken = (
+                f"{greeting} Fresh start today! Jump into a quick {floor_m}-minute session right now "
+                f"and spark your 66-day momentum!"
+            )
+    elif sessions >= target:
         spoken = (
             f"{greeting} You completed {sessions} of {target} target days this week "
             f"with {brief['total_sets']} confirmed sets. Great steady rhythm. How is your body feeling for next week?"
@@ -226,6 +261,7 @@ def build_safe_call_brief(c, owner: str, prefs: dict, today_iso: str | None = No
     return {
         "first_name": first,
         "language": prefs.get("language", "en-IN"),
+        "coach_style": style,
         "sessions_7d": brief["sessions"],
         "training_days": sessions,
         "target_days": target,

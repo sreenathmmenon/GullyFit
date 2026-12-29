@@ -27,7 +27,19 @@ LANG_NAMES = {
     "gu-IN": "Gujarati",
     "mr-IN": "Marathi",
     "pa-IN": "Punjabi",
+    "od-IN": "Odia",
     "or-IN": "Odia",
+    "as-IN": "Assamese",
+    "brx-IN": "Bodo",
+    "doi-IN": "Dogri",
+    "kok-IN": "Konkani",
+    "ks-IN": "Kashmiri",
+    "mai-IN": "Maithili",
+    "mni-IN": "Manipuri",
+    "ne-IN": "Nepali",
+    "sa-IN": "Sanskrit",
+    "sat-IN": "Santali",
+    "sd-IN": "Sindhi",
 }
 
 

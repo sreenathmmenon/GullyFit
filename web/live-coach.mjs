@@ -5,6 +5,20 @@
 import { audioFormat, mediaHelp } from './media-access.mjs'
 import * as tactile from './tactile.mjs'
 
+const EXTRA_INDIAN_LANGS = {
+  'as-IN': 'Assamese · অসমীয়া',
+  'brx-IN': 'Bodo · बड़ो',
+  'doi-IN': 'Dogri · डोगरी',
+  'kok-IN': 'Konkani · कोंकणी',
+  'ks-IN': 'Kashmiri · कॉशुर',
+  'mai-IN': 'Maithili · मैथिली',
+  'mni-IN': 'Manipuri · মৈতৈলোন্',
+  'ne-IN': 'Nepali · नेपाली',
+  'sa-IN': 'Sanskrit · संस्कृतम्',
+  'sat-IN': 'Santali · ᱥᱟᱱᱛᱟᱲᱤ',
+  'sd-IN': 'Sindhi · سنڌي',
+}
+
 const COACH_PROMPTS = {
   'en-IN': [
     'My knees ache today, give me a 10-min chair plan',
@@ -112,7 +126,7 @@ export function openLiveCoach({
       </div>
       <div class="lcHeadRight">
         <select id="lcLang" aria-label="Coach language">
-          ${Object.entries(names || { 'en-IN': 'English' })
+          ${Object.entries({ ...(names || { 'en-IN': 'English' }), ...EXTRA_INDIAN_LANGS })
             .map(([k, v]) => `<option value="${esc(k)}" ${k === curLang ? 'selected' : ''}>${esc(v)}</option>`)
             .join('')}
         </select>

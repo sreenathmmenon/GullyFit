@@ -104,7 +104,17 @@ import {
 } from './habit-engine.mjs'
 import { paintAllAtmospheres } from './atmosphere.mjs'
 import * as tactile from './tactile.mjs'
-import { still } from './kinetics/player.mjs'
+import { still as still3d } from './kinetics/player.mjs'
+const REAL_ATHLETE_FALLBACK = {
+  squat: 'front', chair: 'front', goblet: 'front', boxsquat: 'front',
+  calf: 'calfm', march: 'walk', walk: 'walk',
+  push: 'dip', wall: 'dip', knees: 'dip', floor: 'dip', pushup: 'dip', wallpush: 'dip', kneepush: 'dip',
+  plank: 'hip', bridge: 'hip', crunch: 'hip', deadbug: 'hip', birddog: 'hip',
+  stepup: 'lunge', split: 'lunge', revlunge: 'lunge',
+  kb: 'hinge', rdl: 'hinge', goodmorning: 'hinge',
+  mshoulder: 'ohp', arnold: 'ohp',
+}
+const still = (id) => (REAL_ATHLETE_FALLBACK[id] ? `/demos/${REAL_ATHLETE_FALLBACK[id]}.jpg` : `/demos/front.jpg`)
 import { openRecords, recordHighlights } from './records.mjs'
 import { liftGoals } from './goals.mjs'
 let targets
@@ -4422,9 +4432,12 @@ function cameraModal(standalone = false) {
           <div class="camRomTrack"><div class="camRomFill" id="camRomFill" style="width:0%"></div></div>
         </div>
         <div class="camCalBox" id="camCalBox">
-          <div class="between">
+          <div class="between" style="flex-wrap:wrap;gap:6px;">
             <span class="gfTickHead" style="--tick-color:var(--domain-voice)">Personal Body Calibration</span>
-            <label class="camPhotoBtn"><input type="file" id="camPhotoCal" accept="image/*" hidden><span>Upload standing photo</span></label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <label class="camPhotoBtn"><input type="file" id="camPhotoCal" accept="image/*" hidden><span>Upload photo</span></label>
+              <button type="button" class="camPhotoBtn" id="camSamplePhoto">Try sample photo</button>
+            </div>
           </div>
           <div class="camCalRow">
             <label>Height (cm)<input type="number" id="camHeightIn" min="130" max="220" value="${cal ? cal.heightCm : 172}" /></label>
@@ -4458,6 +4471,29 @@ function cameraModal(standalone = false) {
       updateCalText(prof)
       tactile.confirm()
       notice('Body proportions calibrated locally (photo stays on device)')
+    }
+  }
+  const samplePhotoBtn = $('camSamplePhoto')
+  if (samplePhotoBtn) {
+    samplePhotoBtn.onclick = async () => {
+      const h = Number($('camHeightIn')?.value) || 172
+      samplePhotoBtn.disabled = true
+      if ($('camCalStatus')) $('camCalStatus').textContent = 'Measuring sample athlete proportions on-device...'
+      try {
+        const resp = await fetch('/demos/front.jpg')
+        const blob = await resp.blob()
+        const prof = await calibrateFromPhotoFile(blob, h)
+        saveBodyCalibration(prof)
+        updateCalText(prof)
+        tactile.confirm()
+        notice('Sample athlete proportions calibrated locally on-device')
+      } catch {
+        const prof = computeBodyProfile({ heightCm: h, femurTorso: 0.96, armTorso: 1.05, source: 'height-formula' })
+        saveBodyCalibration(prof)
+        updateCalText(prof)
+      } finally {
+        if (samplePhotoBtn.isConnected) samplePhotoBtn.disabled = false
+      }
     }
   }
   const applyH = $('camApplyHeight')
