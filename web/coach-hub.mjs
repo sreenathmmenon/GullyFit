@@ -97,7 +97,7 @@ export async function openCoachHub({ state, page, b, ic, esc, api, notice, reloa
             ${
               authInfo.signed_in
                 ? `<p>Signed in as <b>${esc(authInfo.account?.name || authInfo.account?.email || 'Google user')}</b> (${esc(authInfo.account?.email || '')}). All workouts, habits, biometrics, and Indian Fuel logs stay bound to this account across devices.</p>
-                   <button type="button" class="ghost" id="chSignout">Sign out of this browser</button>`
+                   <button type="button" class="acctLogoutBtn" id="chSignout">Log out of Google</button>`
                 : authInfo.configured
                   ? `<p>You are currently using a guest profile on this server. Sign in with Google to link your training history. Existing account settings take priority.</p>
                      <a class="primary" href="/auth/google/start">Continue with Google</a>`

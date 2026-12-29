@@ -350,4 +350,5 @@ def mount(app, db):
         device = getattr(request.state, "device_hash", request.state.me)
         with db() as c:
             c.execute("DELETE FROM account_devices WHERE device_hash=?", (device,))
-        return {"ok": True}
+        response.delete_cookie("gf", path="/", samesite="lax")
+        return {"ok": True, "signed_in": False}

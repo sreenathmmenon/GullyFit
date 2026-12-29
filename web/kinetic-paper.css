@@ -4539,3 +4539,508 @@ dialog:has(.camStudioGrid) {
     padding: 6px 11px !important;
   }
 }
+
+/* ==========================================================================
+   SWISS-GRID HOMEPAGE ALIGNMENT + INNER-PAGE CONTRAST DETOX (LIGHT & DARK)
+   ========================================================================== */
+
+/* 1. Homepage: Compact Kinetic Pulse + Flush Right-Rail Alignment Above Fold */
+.gfStageRail {
+  gap: 12px !important;
+}
+.gfStageRail .vrStrip.khCard,
+.gfStageRail .khCard {
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  align-items: center !important;
+  align-content: center !important;
+  gap: 14px !important;
+  padding: 16px 18px !important;
+}
+.gfStageRail .khDialBtn,
+.gfStageRail .khDialSvg {
+  width: 112px !important;
+  height: 112px !important;
+}
+.gfStageRail .khGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.gfStageRail .khMetric {
+  padding: 8px 10px !important;
+  gap: 5px !important;
+}
+.gfStageRail .khMetTop {
+  display: grid !important;
+  grid-template-columns: 8px minmax(0, 1fr) !important;
+  column-gap: 6px !important;
+  row-gap: 2px !important;
+  align-items: center !important;
+}
+.gfStageRail .khMetTop .khDot {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+.gfStageRail .khMetTop small {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.15 !important;
+}
+.gfStageRail .khMetTop strong {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  margin-left: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.gfStageRail .voiceStrip.aiStudioCard {
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+  padding: 18px 20px !important;
+  gap: 12px !important;
+}
+
+/* 2. Homepage: Uniform Filter Bar Pills + Left-Aligned Session Lineup Pills */
+.gfStageMain .qpActions button,
+.gfStageMain .qpActions .cpOpen {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: var(--r-pill) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--surface-0) !important;
+  color: var(--ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+.gfStageMain .qpActions button:hover,
+.gfStageMain .qpActions .cpOpen:hover {
+  border-color: var(--domain-kinetic) !important;
+  background: var(--surface-1) !important;
+}
+.gfStageMain .boardMain .targetPill {
+  margin-left: 0 !important;
+  margin-top: auto !important;
+  align-self: flex-start !important;
+}
+.rsCard {
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+.rsCard .actions {
+  margin-top: auto !important;
+  padding-top: 4px !important;
+}
+
+/* 3. Plan a Session (#cpControls / #cpResult) — Full Light & Dark Readability */
+#cpControls,
+#cpResult {
+  background: var(--surface-1) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.cpPair input,
+.cpPair select,
+#cpRequest,
+#cpControls select,
+#cpControls input:not([type='checkbox']),
+#cpControls textarea {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+#cpControls label,
+#cpControls summary,
+#cpControls .cpTick,
+#cpControls .cpSkips label,
+#cpResult strong,
+#cpResult b,
+#cpResult .cpGuide,
+#cpResult .cpGuide strong,
+#cpResult .cpMove > b,
+#cpResult .cpMetrics strong {
+  color: var(--ink-1) !important;
+}
+#cpResult .cpMetrics > div:first-child strong,
+#cpMore summary {
+  color: var(--domain-kinetic) !important;
+}
+.compose small,
+.compose p,
+#cpResult small,
+#cpResult .cpMove > small,
+#cpResult .cpSwap {
+  color: var(--ink-2) !important;
+}
+#cpResult .cpMove {
+  border-top: 1px solid var(--hairline) !important;
+}
+#cpMore {
+  border-block-color: var(--hairline) !important;
+}
+.cpThumb {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  position: relative;
+}
+.cpThumb .badge3d {
+  display: none !important;
+}
+.cpChip {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+.cpGuide img {
+  background: var(--surface-2) !important;
+}
+
+/* 4. Switch Exercise (#swPanel / .swCurrent / .swOption) — Zero White-on-White */
+#swPanel,
+#swPanel b,
+#swPanel strong,
+#swPanel h3,
+.swCurrent,
+.swCurrent b,
+.swOption,
+.swOption b,
+#swLater b {
+  color: var(--ink-1) !important;
+}
+#swPanel small,
+#swPanel p,
+.swCurrent small,
+.swOption small,
+#swLater small {
+  color: var(--ink-2) !important;
+}
+.swCurrent > strong,
+.swOption > svg {
+  color: var(--domain-kinetic) !important;
+}
+.swOption em {
+  color: var(--domain-voice) !important;
+}
+#swGear button {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+#swGear button[aria-pressed='true'] {
+  background: var(--domain-fuel-soft) !important;
+  color: var(--domain-fuel) !important;
+  border-color: var(--domain-fuel) !important;
+}
+#swOptions > p {
+  background: var(--surface-2) !important;
+  color: var(--ink-2) !important;
+}
+#swLater > div {
+  border-bottom-color: var(--hairline) !important;
+}
+.liftHeader .swButton {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+.swReturn {
+  background: var(--domain-voice-soft) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--domain-voice) !important;
+}
+.swReturn small {
+  color: var(--ink-2) !important;
+}
+
+/* 5. Finish Workout Recap (.gfStamp + .frAlert + .frReview + #wrResult + .jrWords) */
+.gfStamp {
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--surface-1) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 22px !important;
+  padding: 22px 24px !important;
+  margin: 16px 0 !important;
+  display: grid !important;
+  gap: 16px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.gfStamp > .gfAtmoCanvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0.14 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+.gfStamp > :not(.gfAtmoCanvas) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.gfStampNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-1);
+  margin: 4px 0;
+}
+.gfStampMsg {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.gfStampGroup {
+  display: grid;
+  gap: 8px;
+}
+.gfStampGroup > .mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.gfStampChips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.gfStampChip {
+  min-height: 36px !important;
+  padding: 6px 14px !important;
+  border-radius: var(--r-pill) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.gfStampChip:hover {
+  border-color: var(--domain-kinetic) !important;
+}
+.gfStampChip.on {
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  border-color: var(--btn-bg) !important;
+}
+
+/* 6. App-Wide Legacy Inner-Page & Dialog Contrast Detox (Light & Dark Safe) */
+.frAlert,
+.frAlert > div,
+#wrResult .wrLift,
+.wrCompact,
+.jrWords,
+.msgPage textarea,
+.msgDose,
+#msgClock,
+.msgWave,
+#tlForm,
+#tlMetrics,
+.tlLift,
+#slPage select,
+.slTypes,
+.slDetails,
+#slPick:not(:empty),
+.trModes,
+.trActivity,
+.trStats button,
+.trFilters label,
+#trDetails .trSource,
+.ryMonth,
+.ryLayout aside section,
+.ryControls button,
+#fpBody,
+#fpText,
+#fpToggle,
+.fpLinks button,
+.fpTools,
+.remPanel,
+.remArrival,
+.schTabs,
+#schEffect,
+.suWarning,
+.suKit label,
+#suName,
+.tmColumns :is(input, select, textarea),
+#tmStatus,
+#tmSummary,
+#ivPreview,
+#msForm input,
+#msRanges,
+.msBrowse,
+.myLiftForm :is(input[type='text'], select, textarea),
+.myImportForm,
+#psPreview,
+.psLine,
+#ps .psFooter,
+.qpDeadline,
+.qpTimes button,
+.qpMissing,
+#workoutBar:not([hidden]),
+.wbReference,
+.draftControl,
+#draftChoice .draftList > div,
+.lsNav,
+#lsEdit,
+.session #lrOpen,
+.lrBank button,
+.lrFooter,
+.lrTotal button,
+#setPad button[data-key],
+#setPad .kpInputs button,
+#setPad .kpAux button,
+#setPad .kpKeys button,
+.rcModes button,
+#rcBudget,
+.apPresets button,
+#ldPanel .ldHead,
+#ldPanel output,
+#rp input[type='date'],
+.rpPreview,
+.rpPager button,
+#vsSnippets button,
+#voiceSheet .vsValues select,
+#voiceSheet .vsAdjust input,
+#vsRest select {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border-color: var(--hairline-strong) !important;
+}
+#wrResult .wrLift,
+.ryMonth,
+.ryLayout aside section,
+.remPanel,
+.rpPreview,
+#tlForm,
+#psPreview,
+.slDetails,
+.trActivity,
+#fpBody {
+  background: var(--surface-1) !important;
+}
+.frAlert b,
+.frAlert strong,
+.frAlert label,
+.frReview li,
+.frReview li em,
+.frReview li span,
+.wrBrief strong,
+#wrResult b,
+#wrResult strong,
+.jrWords button,
+.msgWords button,
+.trLifts h3,
+.trTotal b,
+#trDetails .trResult b,
+.lsTotals b,
+.tmFace strong,
+.ryMonth > span:first-child {
+  color: var(--ink-1) !important;
+}
+.frAlert small,
+.trIntro p,
+.wrLiftTop small,
+#wrResult small {
+  color: var(--ink-2) !important;
+}
+.jrWords button,
+.msgWords button,
+#slPage .slQuick button {
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+}
+#slPage .slTypes [aria-pressed='true'],
+#slPage .slQuick [aria-pressed='true'],
+.trModes [aria-pressed='true'],
+.schTabs button[aria-pressed='true'],
+.ivMode [aria-pressed='true'],
+#msRanges [aria-pressed='true'],
+.lsNav button[aria-pressed='true'],
+.dsMode button[aria-pressed='true'],
+.apPresets [aria-pressed='true'],
+#setPad .kpInputs button[aria-pressed='true'],
+#setPad .kpRir button[aria-pressed='true'],
+.tlChoices input:checked + span,
+#tlSkips input:checked + span,
+.suKit label:has(:checked) {
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  border-color: var(--btn-bg) !important;
+}
+dialog:has(.frReview) .stats,
+dialog:has(#lsBoard),
+dialog:has(#nb),
+dialog:has(#setPad),
+dialog:has(#dsBox),
+dialog:has(#tlForm),
+dialog:has(.qpSheet) {
+  background: var(--surface-1) !important;
+  color: var(--ink-1) !important;
+}
+.qpSummary button[data-do='quickTiming'] span {
+  background: var(--domain-kinetic-soft) !important;
+  color: var(--domain-kinetic) !important;
+}
+
+/* Account Drawer: Google Switch Account + Clear Log Out Button */
+.acctAuthActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.acctSwitchBtn,
+.acctLogoutBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.acctLogoutBtn {
+  background: rgba(217, 45, 32, 0.08) !important;
+  color: #b42318 !important;
+  border: 1px solid rgba(217, 45, 32, 0.28) !important;
+}
+.acctLogoutBtn:hover {
+  background: rgba(217, 45, 32, 0.14) !important;
+  border-color: rgba(217, 45, 32, 0.5) !important;
+}
+:root[data-theme='dark'] .acctLogoutBtn {
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.34) !important;
+}
+@media (max-width: 480px) {
+  .acctAuthActions {
+    grid-template-columns: 1fr;
+  }
+}

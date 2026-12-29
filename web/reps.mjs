@@ -687,7 +687,7 @@ export async function calibrateFromPhotoFile(file, heightCm = 172) {
       worker.terminate()
       img.close()
       resolve(computeBodyProfile({ heightCm, femurTorso: 0.98, armTorso: 1.04, source: 'photo-height' }))
-    }, 8000)
+    }, 4000)
     const done = (res) => {
       clearTimeout(timer)
       worker.terminate()

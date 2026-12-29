@@ -83,13 +83,16 @@ export async function openAccountDrawer({
     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
   </svg>`
 
+  const logoutSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`
+
   const authBlock = auth.signed_in
     ? `<div class="acctMergeBanner">
         <strong>Synced with Google</strong>
         <small>${esc(auth.account?.name || 'Google user')} (${esc(auth.account?.email || '')}) · ${auth.devices_count || 1} ${(auth.devices_count || 1) === 1 ? 'browser' : 'devices'} linked. All workouts, habits, wearable tokens, call alerts, and Indian Fuel logs stay synchronized automatically.</small>
       </div>
-      <div class="actions">
-        <button type="button" class="ghost" id="acctSignout">Sign out of this browser</button>
+      <div class="acctAuthActions">
+        <a class="ghost acctSwitchBtn" href="/auth/google/start">${googleSvg} Switch Google account</a>
+        <button type="button" class="acctLogoutBtn" id="acctSignout">${logoutSvg} Log out of Google</button>
       </div>`
     : auth.configured
       ? `<p class="acctCopy">You are training in <strong>Private Guest Mode</strong> (${workoutsCount} workouts, ${checkinsCount} check-ins on this browser). Connect Google anytime to sync your workouts, habits, nutrition logs, and schedule across devices without losing history.</p>
@@ -152,15 +155,20 @@ export async function openAccountDrawer({
   const signoutBtn = document.getElementById('acctSignout')
   if (signoutBtn) {
     signoutBtn.onclick = async () => {
+      signoutBtn.disabled = true
       try {
-        await fetch('/api/auth/signout', { method: 'POST', headers: { 'X-Gullyfit': '1' } })
-        await refreshAuthStatus()
+        const res = await fetch('/api/auth/signout', { method: 'POST', headers: { 'X-Gullyfit': '1' } })
+        if (!res.ok) throw new Error('Could not log out')
+        try { localStorage.setItem('gf.cleared', String(Date.now())) } catch {}
         tactile.tick()
         close()
-        onUpdated?.(true)
-        notice('Signed out of this browser')
+        notice('Logged out of Google. Starting a fresh private session...')
+        setTimeout(() => {
+          location.replace('/')
+        }, 220)
       } catch {
-        notice('Could not sign out right now')
+        signoutBtn.disabled = false
+        notice('Could not log out right now')
       }
     }
   }

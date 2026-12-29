@@ -4965,7 +4965,7 @@ const operations = {
   browseToday: () => home(true),
   inspectDay: (ids) =>
     inspectDay({ ids: ids.split(','), history: completed(), ex, fmt, esc, ic, b, pop }),
-  rotate: () => reviseQuick({ turn: quickView?.result ? quickView.result.next : 0 }),
+  rotate: () => reviseQuick({ turn: quickView?.result ? (quickView.result.next ?? 1) : 1 }),
   quickReset: () => {
     quickQuery = null
     home(true)
