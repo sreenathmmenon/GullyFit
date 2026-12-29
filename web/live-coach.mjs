@@ -47,6 +47,7 @@ export function openLiveCoach({
   }
 
   let curLang = lang || 'en-IN'
+  let curStyle = 'calm'
   let speaking = false
   let listening = false
   let busy = false
@@ -132,6 +133,13 @@ export function openLiveCoach({
         <button type="button" class="ghost" id="lcInterrupt" hidden>Interrupt coach</button>
         <label class="lcMute"><input type="checkbox" id="lcAutoSpeak" checked> Speak replies aloud</label>
       </div>
+    </div>
+
+    <div class="lcStyleBar" role="radiogroup" aria-label="Coach personality style">
+      <span class="lcStyleLabel">Coach style</span>
+      <button type="button" class="lcStyleBtn on" data-style="calm" aria-pressed="true">Calm Mentor</button>
+      <button type="button" class="lcStyleBtn" data-style="strict" aria-pressed="false">Strict Spotter</button>
+      <button type="button" class="lcStyleBtn" data-style="energetic" aria-pressed="false">Energetic Coach</button>
     </div>
 
     <div class="lcPrompts" id="lcPrompts" aria-label="Instant coach conversation starters"></div>
@@ -295,7 +303,7 @@ export function openLiveCoach({
     try {
       const res = await api(
         'coach/turn',
-        { text: clean, lang: curLang, history: history.slice(-6), context },
+        { text: clean, lang: curLang, style: curStyle, history: history.slice(-6), context },
         'POST',
       )
       busy = false
@@ -343,6 +351,7 @@ export function openLiveCoach({
           const fd = new FormData()
           fd.append('file', blob, 'coach-turn.webm')
           fd.append('lang', curLang)
+          fd.append('style', curStyle)
           fd.append('context_json', JSON.stringify(context || {}))
           fd.append('history_json', JSON.stringify(history.slice(-6)))
           const resp = await fetch('/api/coach/voice-turn', {
@@ -404,6 +413,17 @@ export function openLiveCoach({
     onLangChange?.(curLang)
     tactile.tick()
   }
+  dlg.querySelector('.lcStyleBar')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.lcStyleBtn')
+    if (!btn) return
+    curStyle = btn.dataset.style || 'calm'
+    dlg.querySelectorAll('.lcStyleBtn').forEach((b) => {
+      const active = b === btn
+      b.classList.toggle('on', active)
+      b.setAttribute('aria-pressed', active ? 'true' : 'false')
+    })
+    tactile.tick()
+  })
   promptsEl.onclick = (e) => {
     const chip = e.target.closest('.lcPromptChip')
     if (!chip) return

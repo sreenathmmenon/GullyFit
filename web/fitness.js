@@ -1,4 +1,5 @@
 import { mediaHelp, audioFormat } from './media-access.mjs'
+import { openGuidedTour } from './tour.mjs'
 import { resultRows, resultHeader, resultList, bindResults } from './workout-result.mjs'
 import { bindPreview, formButton, formPanel, previewChoice } from './form-preview.mjs'
 import { hold, take, remap, validStops, switchPanel, returnStrip, waitingReview } from './lift-switch.mjs'
@@ -1010,40 +1011,58 @@ function home(browse = false) {
   const details = live
     ? displayLive.exercises.map((t) => [t.id, t.sets, t.target, t.logs.length])
     : p.lines
+  const realPosterFor = (id) =>
+    ex[id][4]
+      ? id
+      : ({
+          squat: 'front',
+          chair: 'front',
+          goblet: 'front',
+          calf: 'calfm',
+          march: 'walk',
+          push: 'dip',
+          wall: 'dip',
+          knees: 'dip',
+          floor: 'dip',
+        }[id] || '')
   const lineup = details
     .map(
-      ([id, sets, reps, count], i) =>
-        '<button type="button" data-do="guide:' +
-        id +
-        '" class="lineupRow">' +
-        (ex[id][4]
-          ? '<span class="miniFilm"><img src="/demos/' +
-            id +
-            '.jpg" alt="">' +
-            ic('play') +
-            '</span>'
-          : '<span class="miniFilm"><img class="stillArt" src="' +
-            still(id) +
-            '" alt="">' +
-            (ex[id].personal ? '' : '<span class="badge3d">3D</span>') +
-            '</span>') +
-        '<span class="liftName">' +
-        esc(ex[id][0]) + secondName(id) +
-        '<small>' +
-        esc(ex[id][1]) +
-        '</small></span><span class="targetPill">' +
-        (!sets
-          ? 'Skipped'
-          : count === sets
-            ? ic('tick') + ' Done'
-            : live
-              ? prescribed(displayLive.exercises[i])
-              : count?.steps?.length && !(result && q.experience)
-                ? count.steps.map((s) => s.reps).join(' / ') + ' reps'
-                : sets + ' × ' + reps) +
-        '</span>' +
-        ic('down') +
-        '</button>',
+      ([id, sets, reps, count], i) => {
+        const posterId = realPosterFor(id)
+        return (
+          '<button type="button" data-do="guide:' +
+          id +
+          '" class="lineupRow">' +
+          (posterId
+            ? '<span class="miniFilm"><img src="/demos/' +
+              posterId +
+              '.jpg" alt="">' +
+              ic('play') +
+              '</span>'
+            : '<span class="miniFilm"><img class="stillArt" src="' +
+              still(id) +
+              '" alt="">' +
+              (ex[id].personal ? '' : '<span class="badge3d">3D</span>') +
+              '</span>') +
+          '<span class="liftName">' +
+          esc(ex[id][0]) + secondName(id) +
+          '<small>' +
+          esc(ex[id][1]) +
+          '</small></span><span class="targetPill">' +
+          (!sets
+            ? 'Skipped'
+            : count === sets
+              ? ic('tick') + ' Done'
+              : live
+                ? prescribed(displayLive.exercises[i])
+                : count?.steps?.length && !(result && q.experience)
+                  ? count.steps.map((s) => s.reps).join(' / ') + ' reps'
+                  : sets + ' × ' + reps) +
+          '</span>' +
+          ic('down') +
+          '</button>'
+        )
+      },
     )
     .join('')
   quickView =
@@ -1183,6 +1202,9 @@ function home(browse = false) {
       ? '<button type="button" class="homeQuickPill demo" data-do="toggleDemoPreview">' +
         ic('bars') +
         '<span>30-day demo</span></button>'
+      : '') +
+    (!isSimple
+      ? '<button type="button" class="homeQuickPill tour" data-do="guidedTour"><span>Guided tour</span></button>'
       : '') +
     '</div></div>' +
     '<div class="calendarStrip">' +
@@ -5895,6 +5917,26 @@ const operations = {
             if ($('reps') && act.payload?.reps != null) $('reps').value = String(act.payload.reps)
           }
           notice('Set values pre-filled for your confirmation')
+        } else if (act.type === 'update_set') {
+          const curEx = work?.exercises?.find((e) => e.logs?.length)
+          if (curEx && curEx.logs.length) {
+            const idx = act.payload?.set_index ? Math.min(curEx.logs.length - 1, Math.max(0, act.payload.set_index - 1)) : curEx.logs.length - 1
+            if (act.payload?.kg != null) curEx.logs[idx].kg = Number(act.payload.kg)
+            if (act.payload?.reps != null) curEx.logs[idx].reps = Number(act.payload.reps)
+            if (work) { saveDraft(); workout() }
+            notice(`Updated set ${idx + 1} in your workout log`)
+          } else {
+            notice('Start a workout and log a set first to edit by voice')
+          }
+        } else if (act.type === 'remove_set') {
+          const curEx = work?.exercises?.slice().reverse().find((e) => e.logs?.length)
+          if (curEx && curEx.logs.length) {
+            curEx.logs.pop()
+            if (work) { saveDraft(); workout() }
+            notice('Removed the last logged set')
+          } else {
+            notice('No logged set found to remove')
+          }
         }
       },
     })
@@ -5927,6 +5969,25 @@ const operations = {
   listen: () => hearGuidance(work.exercises[index].id, $('cueText')),
   camera: () => cameraModal(false),
   poseStudio: () => cameraModal(true),
+  guidedTour: () => {
+    openGuidedTour({
+      onRunAction: (act) => {
+        if (act === 'theme') {
+          document.querySelector('button[aria-label*="Obsidian"], button[aria-label*="Daylight"], button[aria-label*="Light"]')?.click()
+        } else if (act === 'pose') {
+          operations.poseStudio()
+        } else if (act === 'coach') {
+          operations.liveCoach()
+        } else if (act === 'fuel') {
+          operations.enableFuel()
+        } else if (act === 'progress') {
+          progress()
+        } else if (act === 'demo') {
+          if (!isDemoPreview()) operations.toggleDemoPreview()
+        }
+      },
+    })
+  },
   toggleDemoPreview: () => {
     if (isDemoPreview()) {
       exitDemoPreview(state)

@@ -81,6 +81,60 @@ export const POSE_MODES = {
     up: 'Good lift: lower foot smoothly',
     partial: 'Half-rep skipped: lift knee closer to hip level',
   },
+  hinge: {
+    label: 'Deadlift / Hip Hinge',
+    setup: 'Stand sideways showing shoulder, hip, and knee. Keep your spine neutral as hips hinge back.',
+    missing: 'Show shoulder, hip, and knee from the side',
+    ready: 'Stand tall to calibrate',
+    down: 'Ready: hinge hips back smoothly',
+    up: 'Good hinge: drive hips forward to stand',
+    partial: 'Half-rep skipped: hinge slightly deeper with flat back',
+  },
+  row: {
+    label: 'Bent-Over / Cable Row',
+    setup: 'Position camera sideways showing shoulder, elbow, and wrist through the full pull.',
+    missing: 'Show shoulder, elbow, and wrist from the side',
+    ready: 'Start with arms extended',
+    down: 'Ready: pull elbows back cleanly',
+    up: 'Full squeeze: extend arms with control',
+    partial: 'Half-rep skipped: pull elbows further past torso',
+  },
+  bench: {
+    label: 'Bench / Chest Press',
+    setup: 'Place camera to the side showing shoulder, elbow, and wrist along the press path.',
+    missing: 'Show shoulder, elbow, and wrist cleanly',
+    ready: 'Start with arms locked above chest',
+    down: 'Ready: lower bar or dumbbells with control',
+    up: 'Good depth: press smoothly back to lockout',
+    partial: 'Half-rep skipped: lower closer to chest line',
+  },
+  lateral: {
+    label: 'Lateral / Side Raise',
+    setup: 'Face the camera showing hip, shoulder, and elbow with clear space on both sides.',
+    missing: 'Show hip, shoulder, and elbow facing forward',
+    ready: 'Start with arms resting at your sides',
+    down: 'Ready: raise arms smoothly to shoulder height',
+    up: 'Shoulder height reached: lower slowly',
+    partial: 'Half-rep skipped: lift arms closer to shoulder level',
+  },
+  calf: {
+    label: 'Standing Calf Raise',
+    setup: 'Stand sideways showing knee, ankle, and heel with clean floor visibility.',
+    missing: 'Show hip, knee, and ankle from the side',
+    ready: 'Stand flat-footed to calibrate',
+    down: 'Ready: rise tall onto the balls of your feet',
+    up: 'Full heel lift: lower slowly under control',
+    partial: 'Half-rep skipped: press higher onto your toes',
+  },
+  pulldown: {
+    label: 'Lat Pulldown / Pull-Up',
+    setup: 'Position camera slightly sideways showing shoulder, elbow, and wrist overhead to chest.',
+    missing: 'Show shoulder, elbow, and wrist cleanly',
+    ready: 'Start with arms extended overhead',
+    down: 'Ready: drive elbows down toward ribs',
+    up: 'Full pull: return overhead with control',
+    partial: 'Half-rep skipped: pull elbows lower toward chest level',
+  },
 }
 
 export function modeFor(id) {
@@ -90,6 +144,12 @@ export function modeFor(id) {
   if (['ohp', 'press', 'zpress', 'mshoulder'].includes(id)) return 'press'
   if (['lunge', 'revlunge', 'split', 'walk'].includes(id)) return 'lunge'
   if (['march', 'standmarch', 'stepup'].includes(id)) return 'march'
+  if (['dead', 'hinge', 'sumo', 'hip', 'rdl'].includes(id)) return 'hinge'
+  if (['row', 'bbrow', 'cable', 'face'].includes(id)) return 'row'
+  if (['bench', 'dbench', 'incline', 'inc', 'fly'].includes(id)) return 'bench'
+  if (['side', 'lateral', 'reversefly'].includes(id)) return 'lateral'
+  if (['calf', 'calfm'].includes(id)) return 'calf'
+  if (['lat', 'pull', 'hang', 'pullover'].includes(id)) return 'pulldown'
   return 'manual'
 }
 
@@ -291,6 +351,78 @@ export class March extends Cycle {
   }
 }
 
+export class Hinge extends Cycle {
+  aIdx = 11
+  bIdx = 23
+  cIdx = 25
+  position(hip) {
+    const standing = hip.angle >= 152
+    const low = hip.angle <= 108
+    const mid = !low && hip.angle <= 134
+    return { standing, low, mid }
+  }
+}
+
+export class Row extends Cycle {
+  aIdx = 11
+  bIdx = 13
+  cIdx = 15
+  position(arm) {
+    const standing = arm.angle >= 145
+    const low = arm.angle <= 88
+    const mid = !low && arm.angle <= 130
+    return { standing, low, mid }
+  }
+}
+
+export class Bench extends Cycle {
+  aIdx = 11
+  bIdx = 13
+  cIdx = 15
+  position(arm) {
+    const standing = arm.angle >= 148
+    const low = arm.angle <= 95
+    const mid = !low && arm.angle <= 130
+    return { standing, low, mid }
+  }
+}
+
+export class Lateral extends Cycle {
+  aIdx = 23
+  bIdx = 11
+  cIdx = 13
+  position(arm) {
+    const standing = arm.angle <= 35
+    const low = arm.angle >= 78
+    const mid = !low && arm.angle >= 46
+    return { standing, low, mid }
+  }
+}
+
+export class Calf extends Cycle {
+  aIdx = 23
+  bIdx = 25
+  cIdx = 27
+  position(leg) {
+    const standing = leg.angle >= 155
+    const low = leg.angle <= 122
+    const mid = !low && leg.angle <= 150
+    return { standing, low, mid }
+  }
+}
+
+export class Pulldown extends Cycle {
+  aIdx = 11
+  bIdx = 13
+  cIdx = 15
+  position(arm) {
+    const standing = arm.angle >= 148
+    const low = arm.angle <= 88
+    const mid = !low && arm.angle <= 130
+    return { standing, low, mid }
+  }
+}
+
 export function newCounter(mode) {
   if (mode === 'squat') return new Squat()
   if (mode === 'curl') return new Curl()
@@ -298,6 +430,12 @@ export function newCounter(mode) {
   if (mode === 'press') return new Press()
   if (mode === 'lunge') return new Lunge()
   if (mode === 'march') return new March()
+  if (mode === 'hinge') return new Hinge()
+  if (mode === 'row') return new Row()
+  if (mode === 'bench') return new Bench()
+  if (mode === 'lateral') return new Lateral()
+  if (mode === 'calf') return new Calf()
+  if (mode === 'pulldown') return new Pulldown()
   throw Error('Choose a supported movement.')
 }
 
@@ -306,8 +444,26 @@ export function romPercent(mode, angle) {
   if (mode === 'press') {
     return Math.max(0, Math.min(100, Math.round(((angle - 85) / (162 - 85)) * 100)))
   }
-  const top = mode === 'curl' ? 160 : mode === 'march' ? 168 : 165
-  const bot = mode === 'curl' ? 70 : mode === 'pushup' ? 92 : mode === 'lunge' ? 98 : mode === 'march' ? 102 : 95
+  if (mode === 'lateral') {
+    return Math.max(0, Math.min(100, Math.round(((angle - 22) / (88 - 22)) * 100)))
+  }
+  const top = mode === 'curl' ? 160 : mode === 'march' ? 168 : mode === 'hinge' ? 166 : 165
+  const bot =
+    mode === 'curl'
+      ? 70
+      : mode === 'pushup' || mode === 'bench'
+        ? 92
+        : mode === 'row' || mode === 'pulldown'
+          ? 82
+          : mode === 'lunge'
+            ? 98
+            : mode === 'hinge'
+              ? 100
+              : mode === 'calf'
+                ? 118
+                : mode === 'march'
+                  ? 102
+                  : 95
   return Math.max(0, Math.min(100, Math.round(((top - angle) / (top - bot)) * 100)))
 }
 
@@ -321,7 +477,7 @@ export function computeFormReport({
 }) {
   const attempts = reps + partials
   const cleanScore = attempts ? Math.round((reps / attempts) * 100) : 0
-  const peakAngle = mode === 'press' ? Math.round(maxAngle) : Math.round(minAngle)
+  const peakAngle = mode === 'press' || mode === 'lateral' ? Math.round(maxAngle) : Math.round(minAngle)
   const depthScore = reps ? romPercent(mode, peakAngle) : 0
   const avgMs = durationsMs.length
     ? durationsMs.reduce((s, v) => s + v, 0) / durationsMs.length
@@ -388,13 +544,27 @@ export function synthPose(mode, progress, aspect = 16 / 9) {
     set(11, sx, sy)
     set(13, ex, ey)
     set(15, wx, wy)
-  } else if (mode === 'pushup') {
-    // Shoulder -> Elbow -> Wrist bends from 172 deg -> 120 deg (mid) -> 80 deg (full depth)
-    const rad = ((164 - progress * 86) * Math.PI) / 180
+  } else if (mode === 'pushup' || mode === 'bench' || mode === 'row' || mode === 'pulldown') {
+    // Shoulder -> Elbow -> Wrist bends from 162 deg -> 125 deg (mid half-rep) -> 76 deg (full depth/pull)
+    const rad = ((162 - progress * 86) * Math.PI) / 180
     const ex = 0.5, ey = 0.54, len = 0.22
     set(11, ex, ey - len)
     set(13, ex, ey)
     set(15, ex + (Math.sin(rad) * len) / aspect, ey - Math.cos(rad) * len)
+  } else if (mode === 'lateral') {
+    // Hip -> Shoulder -> Elbow raises from 22 deg (at sides) -> 56 deg (mid) -> 88 deg (shoulder height)
+    const rad = ((22 + progress * 68) * Math.PI) / 180
+    const sx = 0.5, sy = 0.34, len = 0.24
+    set(23, sx, sy + len)
+    set(11, sx, sy)
+    set(13, sx + (Math.sin(rad) * len) / aspect, sy + Math.cos(rad) * len)
+  } else if (mode === 'calf') {
+    // Ankle/knee rise moves cleanly from 170 deg -> 136 deg (mid) -> 114 deg (peak heel lift)
+    const rad = ((170 - progress * 56) * Math.PI) / 180
+    const kx = 0.48, ky = 0.58, len = 0.24
+    set(23, kx, ky - len)
+    set(25, kx, ky)
+    set(27, kx + (Math.sin(rad) * len) / aspect, ky - Math.cos(rad) * len)
   } else if (mode === 'press') {
     // Shoulder -> Elbow -> Wrist presses from 76 deg (below shoulder) -> 128 deg (mid) -> 168 deg (locked overhead)
     const rad = ((84 + progress * 88) * Math.PI) / 180
@@ -459,6 +629,12 @@ export const DEMO_VIDEOS = {
   press: { video: '/demos/ohp.mp4', poster: '/demos/ohp.jpg' },
   lunge: { video: '/demos/lunge.mp4', poster: '/demos/lunge.jpg' },
   march: { video: '/demos/walk.mp4', poster: '/demos/walk.jpg' },
+  hinge: { video: '/demos/dead.mp4', poster: '/demos/dead.jpg' },
+  row: { video: '/demos/bbrow.mp4', poster: '/demos/bbrow.jpg' },
+  bench: { video: '/demos/bench.mp4', poster: '/demos/bench.jpg' },
+  lateral: { video: '/demos/side.mp4', poster: '/demos/side.jpg' },
+  calf: { video: '/demos/calfm.mp4', poster: '/demos/calfm.jpg' },
+  pulldown: { video: '/demos/lat.mp4', poster: '/demos/lat.jpg' },
 }
 
 const CAL_KEY = 'gfBodyCalibrationV1'

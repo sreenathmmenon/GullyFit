@@ -31,9 +31,17 @@ LANG_NAMES = {
 }
 
 
+COACH_STYLES = {
+    "calm": "steady, warm, reassuring mentor",
+    "strict": "no-excuses gym spotter: crisp, direct, challenges excuses and pushes clean progressive overload",
+    "energetic": "upbeat athletic coach: high-energy, punchy cues",
+}
+
+
 class CoachTurnRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=600)
     lang: str = "en-IN"
+    style: str = "calm"
     history: list[dict[str, str]] = Field(default_factory=list, max_length=12)
     context: dict[str, Any] = Field(default_factory=dict)
 
@@ -83,9 +91,21 @@ def _grounded_facts(ctx: dict[str, Any]) -> list[str]:
     return facts
 
 
-def deterministic_coach_turn(text: str, lang: str, ctx: dict[str, Any]) -> dict[str, Any]:
+def _style_prefix(style: str, lang: str) -> str:
+    if lang != "en-IN":
+        return ""
+    if style == "strict":
+        return "No excuses, stay locked in. "
+    if style == "energetic":
+        return "Let's go! "
+    return ""
+
+
+def deterministic_coach_turn(text: str, lang: str, ctx: dict[str, Any], style: str = "calm") -> dict[str, Any]:
     """Fast, grounded, zero-hallucination coach reply + executable app action."""
     t = text.lower()
+    style = style if style in COACH_STYLES else "calm"
+    pre = _style_prefix(style, lang)
     facts = _grounded_facts(ctx)
     wk_done = int(ctx.get("weekly_days") or 0)
     wk_goal = int(ctx.get("weekly_goal") or 3)
@@ -93,6 +113,40 @@ def deterministic_coach_turn(text: str, lang: str, ctx: dict[str, Any]) -> dict[
     prot_eaten = int(ctx.get("protein_eaten") or 0)
     prot_target = int(ctx.get("protein_target") or 90)
     prot_gap = max(0, prot_target - prot_eaten)
+
+    # 0. Spoken mid-set edit / update / remove / replace (hands-free gym control)
+    if any(k in t for k in ("delete last set", "remove last set", "undo last set", "drop last set")):
+        reply = f"{pre}Got it. Tap below to remove your most recent logged set cleanly."
+        return {
+            "reply": _clean_prose(reply),
+            "action": {"type": "remove_set", "label": "Remove last logged set"},
+            "grounded": True,
+            "facts": facts + ["Voice command: remove last set"],
+            "engine": "deterministic",
+            "style": style,
+        }
+    if any(k in t for k in ("change set", "update set", "edit set", "update last set", "change last set", "fix set")):
+        nums = _extract_set_numbers(text)
+        set_m = re.search(r"set\s*(\d{1,2})", t)
+        set_idx = int(set_m.group(1)) if set_m else None
+        if nums:
+            kg, reps = nums["kg"], nums["reps"]
+            spec = (f"{kg:g} kg x {reps} reps" if (kg is not None and reps is not None)
+                    else f"{reps} reps" if reps is not None else f"{kg:g} kg")
+            target_lbl = f"set {set_idx}" if set_idx else "last set"
+            reply = f"{pre}Updating {target_lbl} to {spec}. Confirm below to apply it to your log."
+            return {
+                "reply": _clean_prose(reply),
+                "action": {
+                    "type": "update_set",
+                    "label": f"Update {target_lbl} to {spec}",
+                    "payload": {**nums, "set_index": set_idx},
+                },
+                "grounded": True,
+                "facts": facts + [f"Correction: {target_lbl} -> {spec}"],
+                "engine": "deterministic",
+                "style": style,
+            }
 
     # 1. Pain, knee/back discomfort, senior/chair request
     if any(k in t for k in ("knee", "pain", "hurt", "ache", "back", "chair", "senior", "gentle", "stiff", "dard", "ghutn", "കാൽമുട്ട്", "വേദന", "കസേര")):
@@ -170,13 +224,14 @@ def deterministic_coach_turn(text: str, lang: str, ctx: dict[str, Any]) -> dict[
 
     # 5. Camera form / pose / squat depth
     if any(k in t for k in ("form", "pose", "camera", "depth", "posture", "squat check", "count rep", "half rep")):
-        reply = "Open the on-device Pose Check Studio and place your phone sideways. It tracks your joint angles locally with zero video upload and skips shallow half-reps."
+        reply = f"{pre}Open the on-device 12-movement Pose Check Studio and place your phone sideways. It tracks joint angles locally with zero video upload and skips shallow half-reps."
         return {
             "reply": _clean_prose(reply),
-            "action": {"type": "open_pose", "label": "Open 6-move Pose Check Studio"},
+            "action": {"type": "open_pose", "label": "Open 12-move Pose Check Studio"},
             "grounded": True,
             "facts": facts,
             "engine": "deterministic",
+            "style": style,
         }
 
     # 6. Progress / summary / consistency check
@@ -209,17 +264,19 @@ def deterministic_coach_turn(text: str, lang: str, ctx: dict[str, Any]) -> dict[
 
 def _sarvam_coach_turn(req: CoachTurnRequest) -> dict[str, Any]:
     """Call Sarvam 105B with strict JSON schema and fact-grounding; fallback cleanly on any error."""
-    base = deterministic_coach_turn(req.text, req.lang, req.context)
+    style = req.style if req.style in COACH_STYLES else "calm"
+    base = deterministic_coach_turn(req.text, req.lang, req.context, style=style)
     if not lang_mod.client:
         return base
     lang_name = LANG_NAMES.get(req.lang, "Indian English")
     facts = _grounded_facts(req.context)
+    style_desc = COACH_STYLES[style]
     sys_prompt = (
-        "You are GullyFit, a concise, grounded, human fitness and habit coach for India. "
+        f"You are GullyFit, a concise, grounded fitness and habit coach for India acting as a {style_desc}. "
         f"Reply in natural spoken {lang_name} in at most 2 short sentences (under 40 words). "
         "Never invent workout numbers, weights, or calories outside the verified facts provided. "
         "Never use em-dashes, en-dashes, or double-dashes. "
-        "Return strict JSON: {\"reply\": \"...\", \"action_type\": \"none|gentle_chair|floor_rescue|open_fuel|open_pose|open_progress|start_today|log_set\"}."
+        "Return strict JSON: {\"reply\": \"...\", \"action_type\": \"none|gentle_chair|floor_rescue|open_fuel|open_pose|open_progress|start_today|log_set|update_set|remove_set\"}."
     )
     msgs = [{"role": "system", "content": sys_prompt}]
     for h in req.history[-4:]:
@@ -247,20 +304,22 @@ def _sarvam_coach_turn(req: CoachTurnRequest) -> dict[str, Any]:
         act_type = parsed.get("action_type")
         base_type = base["action"]["type"] if base.get("action") else None
         action = base["action"]
-        if base_type in ("gentle_chair", "log_set", "open_fuel", "floor_rescue", "open_pose", "open_progress"):
+        if base_type in ("gentle_chair", "log_set", "update_set", "remove_set", "open_fuel", "floor_rescue", "open_pose", "open_progress"):
             # Preserve exact deterministic intent action when the user explicitly asked for a specific tool/flow
             action = base["action"]
         elif act_type == "none":
             action = None
-        elif act_type in ("gentle_chair", "floor_rescue", "open_fuel", "open_pose", "open_progress", "start_today", "log_set"):
+        elif act_type in ("gentle_chair", "floor_rescue", "open_fuel", "open_pose", "open_progress", "start_today", "log_set", "update_set", "remove_set"):
             labels = {
                 "gentle_chair": "Start 10-min gentle chair workout",
                 "floor_rescue": "Start 10-min Floor Rescue",
                 "open_fuel": "Open 274-dish Indian Fuel",
-                "open_pose": "Open 6-move Pose Check Studio",
+                "open_pose": "Open 12-move Pose Check Studio",
                 "open_progress": "Open Progress & Proof Card",
                 "start_today": f"Start {req.context.get('today_title') or 'today’s workout'}",
                 "log_set": "Open workout to confirm set",
+                "update_set": "Update set in active log",
+                "remove_set": "Remove last logged set",
             }
             payload = base["action"].get("payload") if (base.get("action") and base["action"].get("type") == act_type) else None
             action = {"type": act_type, "label": labels[act_type], **({"payload": payload} if payload else {})}
@@ -270,6 +329,7 @@ def _sarvam_coach_turn(req: CoachTurnRequest) -> dict[str, Any]:
             "grounded": True,
             "facts": facts,
             "engine": "sarvam-105b",
+            "style": style,
         }
     except Exception:
         return base
@@ -284,13 +344,14 @@ def mount(app, db, sarvam):
                 return {**out, "tts_available": True}
             except Exception:
                 pass
-        return {**deterministic_coach_turn(req.text, req.lang, req.context), "tts_available": bool(lang_mod.client)}
+        return {**deterministic_coach_turn(req.text, req.lang, req.context, style=req.style), "tts_available": bool(lang_mod.client)}
 
     @app.post("/api/coach/voice-turn")
     async def coach_voice_turn(
         request: Request,
         file: UploadFile = File(...),
         lang: str = Form("en-IN"),
+        style: str = Form("calm"),
         context_json: str = Form("{}"),
         history_json: str = Form("[]"),
     ):
@@ -322,6 +383,6 @@ def mount(app, db, sarvam):
                 "facts": _grounded_facts(ctx),
                 "engine": "fallback",
             }
-        req = CoachTurnRequest(text=transcript, lang=lang, history=hist, context=ctx)
-        res = _sarvam_coach_turn(req) if lang_mod.client else deterministic_coach_turn(transcript, lang, ctx)
+        req = CoachTurnRequest(text=transcript, lang=lang, style=style, history=hist, context=ctx)
+        res = _sarvam_coach_turn(req) if lang_mod.client else deterministic_coach_turn(transcript, lang, ctx, style=style)
         return {"transcript": transcript, **res, "tts_available": bool(lang_mod.client)}

@@ -42,13 +42,13 @@ GullyFit is a voice-first training, biomechanics, nutrition, and habit-building 
 * **2 to 12 week training programs**, calendar drag/rescheduling, Hevy/Strong/GullyFit CSV import, and PDF/PNG progress reports.
 
 ### 2. Real-Person On-Device Pose Studio & 1-Photo Body Calibration
-* **Zero stick figures or synthetic mannequins:** Every movement preview uses real filmed athlete HD video (`web/demos/front.mp4`, `curl.mp4`, `dip.mp4`, `ohp.mp4`, `lunge.mp4`, `walk.mp4`) overlaid with a translucent AR joint-angle protractor HUD.
-* **Strict rep validation:** Tracks full controlled range-of-motion cycles across 6 movement families (Squats / Sit-to-Stand, Biceps / Hammer Curls, Push-Ups / Wall Push-Ups, Overhead Press, Lunges / Split Squats, Standing March), counts full reps, flags shallow half-reps, and computes deterministic form scores.
+* **Zero stick figures or synthetic mannequins:** Every movement preview uses real filmed athlete HD video (`web/demos/front.mp4`, `curl.mp4`, `dip.mp4`, `ohp.mp4`, `lunge.mp4`, `walk.mp4`, `dead.mp4`, `bbrow.mp4`, `bench.mp4`, `side.mp4`, `calfm.mp4`, `lat.mp4`) overlaid with a translucent AR joint-angle protractor HUD.
+* **Strict rep validation:** Tracks full controlled range-of-motion cycles across 12 movement families (Squats / Sit-to-Stand, Biceps / Hammer Curls, Push-Ups / Wall Push-Ups, Overhead Press, Lunges / Split Squats, Standing March, Deadlift / Hip Hinge, Bent-Over / Cable Row, Bench / Chest Press, Lateral Raise, Standing Calf Raise, and Lat Pulldown / Pull-Up), counts full reps, flags shallow half-reps, and computes deterministic form scores.
 * **Personal Body-Proportion Calibration (100% On-Device):** Upload a standing photo or enter height in cm. MediaPipe (`pose.task`) runs locally in the browser worker (photos and camera video never leave the device) to measure femur-to-torso and arm-to-torso proportions and calibrate personal target depth angles.
 * **Immediate safety boundary:** One-tap **I feel pain, stop** halts tracking immediately and recommends a comfortable variation.
 
 ### 3. Live Sarvam Voice Coach & Scheduled Check-In Calls
-* **Talk to GullyFit (`coach_live.py`, `web/live-coach.mjs`):** Conversational two-way voice coach in 11 Indian languages with barge-in interrupt, fact-grounded provenance, and 1-tap executable UI actions (opening Indian Fuel, swapping a workout, starting Pose Studio, or logging sets).
+* **Talk to GullyFit (`coach_live.py`, `web/live-coach.mjs`):** Conversational two-way voice coach in 11 Indian languages with 3 selectable coach styles (Calm Mentor, Strict Spotter, Energetic Coach), barge-in interrupt, spoken mid-set edit/delete commands, fact-grounded provenance, and 1-tap executable UI actions (opening Indian Fuel, swapping a workout, starting Pose Studio, or logging sets).
 * **Scheduled Accountability Calls (`call_alerts.py`, `web/call-alerts.mjs`):** Weekly or bi-weekly coach check-ins plus an in-app spoken check-in history.
 
 ### 4. Indian Fuel (274 Dishes + Natural-Language Meal Parser) & Wearables HUD
@@ -115,6 +115,6 @@ Open [docs/index.html](docs/index.html) directly in any browser (or visit https:
 # Backend & API unit tests (training, nutrition, live coach, wearables, resolutions, spoken sets, cowork, voice check-in)
 python3.11 -m unittest discover -s tests -p 'test_*.py' -v
 
-# Biomechanical pose validation tests (all 6 movement families, full-rep & half-rep detection, deterministic form report)
+# Biomechanical pose validation tests (all 12 movement families, full-rep & half-rep detection, deterministic form report)
 node tests/pose_validation.mjs
 ```

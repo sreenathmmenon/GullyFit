@@ -10,7 +10,7 @@ function pose3(aIdx, bIdx, cIdx, a, b, c) {
   return [arr]
 }
 
-test('modeFor maps all 6 biomechanical movement families cleanly', () => {
+test('modeFor maps all 12 biomechanical movement families cleanly', () => {
   assert.equal(modeFor('squat'), 'squat')
   assert.equal(modeFor('chair'), 'squat')
   assert.equal(modeFor('curl'), 'curl')
@@ -19,6 +19,12 @@ test('modeFor maps all 6 biomechanical movement families cleanly', () => {
   assert.equal(modeFor('ohp'), 'press')
   assert.equal(modeFor('lunge'), 'lunge')
   assert.equal(modeFor('march'), 'march')
+  assert.equal(modeFor('dead'), 'hinge')
+  assert.equal(modeFor('bbrow'), 'row')
+  assert.equal(modeFor('bench'), 'bench')
+  assert.equal(modeFor('side'), 'lateral')
+  assert.equal(modeFor('calf'), 'calf')
+  assert.equal(modeFor('lat'), 'pulldown')
   assert.equal(modeFor('unknown_lift'), 'manual')
 })
 
@@ -105,9 +111,9 @@ test('computeFormReport scores depth, tempo, and half-rep penalties deterministi
   assert.ok(mixed.cue.includes('2 shallow half-reps'))
 })
 
-test('5-rep AI scan trajectory counts exactly 5 full reps and catches 1 half-rep across all 6 modes', () => {
+test('5-rep AI scan trajectory counts exactly 5 full reps and catches 1 half-rep across all 12 modes', () => {
   const totalDur = DEMO_SEGMENTS.reduce((s, x) => s + x.dur, 0)
-  for (const mode of ['squat', 'curl', 'pushup', 'press', 'lunge', 'march']) {
+  for (const mode of ['squat', 'curl', 'pushup', 'press', 'lunge', 'march', 'hinge', 'row', 'bench', 'lateral', 'calf', 'pulldown']) {
     const c = newCounter(mode)
     for (let t = 40; t <= totalDur; t += 40) {
       c.update(synthPose(mode, demoProgressAt(t), 16 / 9), 100 + t, 16 / 9)
