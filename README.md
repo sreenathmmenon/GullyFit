@@ -8,7 +8,7 @@
 [![Tests](https://img.shields.io/badge/Verified-1400%2B%20UX%20%7C%2045%20FVT%20%7C%2018%20Live%20E2E-22c55e?style=for-the-badge)](#verification--test-coverage)
 
 **Try it live right now (zero sign-up wall):** https://gullyfit-app-production.up.railway.app/  
-Click **`30-day demo`** in the top bar to explore 30 days of training logs, muscle maps, habit curves, and shareable Proof Cards in one tap, or click **`Guided tour`** for a 6-stop interactive walkthrough.
+Use the top-right **`Demo users`** menu to explore 4 pre-seeded isolated test accounts (**Arjun**, **Meera**, **Rohan**, and **Priya**) with real workouts, glowing Kinetic Pulse rings, Indian Fuel logs, and Wearables biometrics without affecting your own session, or click **`Guided tour`** for a 6-stop interactive walkthrough.
 
 ---
 
@@ -149,4 +149,4 @@ All suites run against the real server and real Chromium browser with zero mocke
 
 ## License & Third-Party Notices
 
-See [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) for bundled open-source libraries, fonts, and MediaPipe model attributions.
+See [web/credits.html](web/credits.html) for bundled open-source libraries, fonts, and MediaPipe model attributions.
