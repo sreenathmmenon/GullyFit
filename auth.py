@@ -233,6 +233,8 @@ def mount(app, db):
         return {
             "configured": is_configured(),
             "signed_in": bool(acct),
+            "demo_mode": bool(getattr(request.state, "demo_id", None)),
+            "demo_id": getattr(request.state, "demo_id", None),
             "display_name": custom_name or (acct["name"] if acct else ""),
             "devices_count": devices_count,
             "redirect_uri": redirect_uri,
@@ -343,7 +345,9 @@ def mount(app, db):
                 picture=str(info.get("picture") or ""),
             )
         migrated_n = int(merged.get("migrated") or 0)
-        return RedirectResponse(f"/?signed_in=1&merged={migrated_n}", status_code=302)
+        redir = RedirectResponse(f"/?signed_in=1&merged={migrated_n}", status_code=302)
+        redir.delete_cookie("gf_demo", path="/", samesite="lax")
+        return redir
 
     @app.post("/api/auth/signout")
     def signout(request: Request, response: Response):

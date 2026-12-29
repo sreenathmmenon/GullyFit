@@ -5044,3 +5044,198 @@ dialog:has(.qpSheet) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Top-Right Demo User Switcher Menu (Clean, Non-Intrusive, Light & Dark Safe) */
+.demoWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.demoPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 11px !important;
+  border-radius: var(--r-pill) !important;
+  background: var(--surface-1) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.demoPill:hover {
+  border-color: var(--domain-kinetic) !important;
+}
+.demoPill.on {
+  border-color: var(--domain-kinetic) !important;
+  background: var(--domain-kinetic-soft) !important;
+  color: var(--domain-kinetic) !important;
+}
+.demoDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--domain-voice);
+  flex-shrink: 0;
+}
+.demoPill.on .demoDot {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+.demoCaret {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.demoMobIcon {
+  display: none;
+  flex-shrink: 0;
+}
+.demoPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  width: min(350px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface-1) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.2) !important;
+  display: grid;
+  gap: 10px;
+}
+.demoPopover[hidden] {
+  display: none !important;
+}
+.demoHead {
+  display: grid;
+  gap: 4px;
+}
+.demoHead small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.demoList {
+  display: grid;
+  gap: 6px;
+}
+.demoItem {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: start !important;
+  text-align: left !important;
+  width: 100% !important;
+  padding: 9px 10px !important;
+  border-radius: 12px !important;
+  background: var(--surface-2) !important;
+  color: var(--ink-1) !important;
+  border: 1px solid var(--hairline) !important;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.demoItem:hover {
+  border-color: var(--domain-kinetic) !important;
+  background: var(--surface-1) !important;
+}
+.demoItem.on {
+  border-color: var(--domain-kinetic) !important;
+  background: var(--domain-kinetic-soft) !important;
+}
+.demoAv {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.demoInfo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.demoRowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.demoRowTop strong {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink-1) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demoTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--domain-kinetic);
+  border: 1px solid var(--hairline);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.demoInfo small {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-2) !important;
+}
+.demoFoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hairline);
+}
+.demoFoot button {
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .demoPill {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    position: relative;
+  }
+  .demoLabel,
+  .demoCaret {
+    display: none !important;
+  }
+  .demoMobIcon {
+    display: block !important;
+  }
+  .demoDot {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 6px;
+    height: 6px;
+  }
+  .demoPopover {
+    right: -38px;
+    width: min(330px, calc(100vw - 16px));
+  }
+}

@@ -155,13 +155,26 @@ async def private(req: Request, call_next):
         return Response(status_code=413)
     cookie = req.cookies.get("gf")
     token = cookie or secrets.token_urlsafe(32)
-    req.state.device_hash = actor = digest(token)
-    req.state.me = actor
+    demo_cookie = (req.cookies.get("gf_demo") or "").strip().lower()
+    active_demo = (
+        demo_cookie
+        if demo_cookie in demo_accounts.PROFILES
+        and not req.url.path.startswith("/api/demo-users")
+        and req.url.path != "/api/auth/signout"
+        else None
+    )
+    req.state.demo_id = active_demo
+    if active_demo:
+        req.state.device_hash = actor = demo_accounts.owner_for(active_demo)
+        req.state.me = actor
+    else:
+        req.state.device_hash = actor = digest(token)
+        req.state.me = actor
     scope = None
     owner_scoped = req.url.path in ("/api/training", "/api/program", "/api/resolutions") or req.url.path.startswith(
         ("/api/training/", "/api/nutrition/", "/api/integrations/", "/api/coach/", "/api/resolutions/", "/api/calls/")
     )
-    if owner_scoped and not is_shortcuts:
+    if owner_scoped and not is_shortcuts and not active_demo:
         try:
             req.state.me = await run_in_threadpool(training_owner, actor)
         except sqlite3.Error:
@@ -176,7 +189,7 @@ async def private(req: Request, call_next):
             companions.binding.reset(scope)
     # Mint the canonical browser session cookie ONLY on bootstrap/training/mutating calls,
     # never on secondary parallel GETs like /api/auth/status (prevents first-visit cookie race!).
-    if not cookie and (req.url.path == "/api/training" or req.method != "GET"):
+    if not cookie and not active_demo and (req.url.path == "/api/training" or req.method != "GET"):
         result.set_cookie(
             "gf",
             token,
@@ -1105,10 +1118,12 @@ assets = LazyAssets(web, CSS_BUNDLE_ORDER)
 
 import offline
 import coach_live
+import demo_accounts
 
 offline.mount(app, db, web, assets)
 companions.mount(app, db)
 coach_live.mount(app, db, sarvam)
+demo_accounts.mount(app, db)
 
 
 @app.get("/demos/{name}")

@@ -59,6 +59,12 @@ import {
   openAccountDrawer,
 } from './account-drawer.mjs'
 import {
+  refreshDemoAccounts,
+  getDemoInfo,
+  demoMenuButtonHTML,
+  bindDemoMenu,
+} from './demo-menu.mjs'
+import {
   simpleModeEnabled,
   setSimpleMode,
   readGuards,
@@ -659,8 +665,10 @@ function top(where) {
     '</button>' +
     b('offlineInfo', ic('offline'), 'icon', 'aria-label="Offline training" id="offlineBtn"') +
     icon('prefs', 'pencil', 'Training preferences') +
+    demoMenuButtonHTML(getDemoInfo(), simple, esc) +
     accountPillHTML(getAuthInfo(), simple, esc) +
     '</div></div>'
+  bindDemoMenu({ esc, notice })
   const dock = $('bottomDock')
   if (dock) {
     dock.hidden = where === 'session'
@@ -6307,6 +6315,7 @@ try {
       .then((r) => r.json())
       .catch(() => ({})),
     refreshAuthStatus(),
+    refreshDemoAccounts(),
     reload(),
   ])
   try {
