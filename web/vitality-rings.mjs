@@ -18,9 +18,9 @@ import { resolutionDayNumber } from './resolution.mjs'
 
 export function fuelEnabled() {
   try {
-    return localStorage.getItem('gfFuelEnabled') === '1'
+    return localStorage.getItem('gfFuelEnabled') !== '0'
   } catch {
-    return false
+    return true
   }
 }
 

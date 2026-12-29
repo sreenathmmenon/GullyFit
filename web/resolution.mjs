@@ -165,9 +165,9 @@ export function resolutionTodayHTML({ state, lang = "en-IN", esc, ic, signedIn =
       ${
         loggedCount === 0
           ? `<div class="rsHorizon" aria-label="66-day habit horizon">
-              <div class="rsPhase active"><span>PHASE 1 · DAYS 1 TO 14</span><b>Spark</b><small>Build the cue · Day 1 active</small></div>
-              <div class="rsPhase"><span>PHASE 2 · DAYS 15 TO 35</span><b>Rhythm</b><small>Protected rest · Zero streak guilt</small></div>
-              <div class="rsPhase"><span>PHASE 3 · DAYS 36 TO 66</span><b>Identity</b><small>Automaticity · Proof Card ready</small></div>
+              <div class="rsPhase active"><span>PHASE 1 · D1 TO D14</span><b>Spark</b><small>Build the cue · Day 1 active</small></div>
+              <div class="rsPhase"><span>PHASE 2 · D15 TO D35</span><b>Rhythm</b><small>Protected rest · Zero streak guilt</small></div>
+              <div class="rsPhase"><span>PHASE 3 · D36 TO D66</span><b>Identity</b><small>Automaticity · Proof Card ready</small></div>
             </div>`
           : matrix
       }

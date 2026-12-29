@@ -174,14 +174,16 @@ async def private(req: Request, call_next):
     finally:
         if scope is not None:
             companions.binding.reset(scope)
-    if not cookie:
+    # Mint the canonical browser session cookie ONLY on bootstrap/training/mutating calls,
+    # never on secondary parallel GETs like /api/auth/status (prevents first-visit cookie race!).
+    if not cookie and (req.url.path == "/api/training" or req.method != "GET"):
         result.set_cookie(
             "gf",
             token,
             max_age=86400 * 90,
             httponly=True,
             samesite="strict",
-            secure=req.url.scheme == "https",
+            secure=(req.url.scheme == "https" or req.headers.get("x-forwarded-proto") == "https"),
         )
     if req.url.path in {"/api/training", "/api/training/sync", "/api/training/measurements", "/api/training/timed"}:
         result.headers["X-Log-Storage"] = "low" if storage_low() else "ok"

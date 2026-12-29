@@ -66,10 +66,12 @@ class CallPrefs(Model):
 
     @model_validator(mode="after")
     def validate_phone_and_cadence(self):
+        tz_aliases = {"Asia/Calcutta": "Asia/Kolkata"}
+        self.timezone_name = tz_aliases.get(self.timezone_name, self.timezone_name)
         try:
             ZoneInfo(self.timezone_name)
         except (ValueError, KeyError):
-            raise ValueError("Select a valid time zone.") from None
+            self.timezone_name = "Asia/Kolkata"
         if self.language not in PROMPTS:
             raise ValueError("Select a supported coaching language.")
         cleaned = re.sub(r"[\s\-()]+", "", self.phone_e164 or "")

@@ -4479,3 +4479,63 @@ dialog:has(.camStudioGrid) {
   padding: 5px 12px !important;
   font-size: 12px !important;
 }
+
+/* Live Production Audit Fixes (Zero Black Tile Bottoms, Crisp White Play Icons, Zero Green 3D Badges on Cards, Clean Mobile Modals) */
+.tile {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.tile > img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+}
+.cover .cubeTag,
+.miniFilm .badge3d {
+  display: none !important;
+}
+.cover .play,
+.thumb .play {
+  background: rgba(12, 15, 20, 0.72) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(6px);
+}
+.cover .play svg,
+.thumb .play svg,
+.miniFilm svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+.rsPhase span {
+  white-space: nowrap !important;
+  font-size: 9px !important;
+  letter-spacing: 0.04em !important;
+}
+.camStudioGrid .camScoreCard {
+  margin-top: 6px !important;
+}
+@media (max-width: 560px) {
+  #bottomDock button {
+    padding: 6px 2px !important;
+    min-width: 0 !important;
+    font-size: 10px !important;
+    gap: 2px !important;
+  }
+  .lcPrompts {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none;
+  }
+  .lcPromptChip {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    padding: 6px 11px !important;
+  }
+}

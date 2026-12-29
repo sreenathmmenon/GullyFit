@@ -629,10 +629,7 @@ function top(where) {
         ['moves', t(lang, 'moves'), 'dumb'],
         ['progress', t(lang, 'progress'), 'bars'],
       ]
-  const dockItems =
-    !simple && navItems.length > 5
-      ? navItems.filter(([id]) => id !== 'program')
-      : navItems
+  const dockItems = navItems
   const theme = currentTheme()
   const themeSvg =
     theme === 'dark'
@@ -654,9 +651,9 @@ function top(where) {
     ic('down') +
     '</label>' +
     '<button type="button" class="icon" id="themeBtn" aria-label="' +
-    (theme === 'dark' ? 'Switch to Warm Mineral Paper' : 'Switch to Deep Obsidian') +
+    (theme === 'dark' ? 'Switch to Silk Gallery Light' : 'Switch to Evening Slate Dark') +
     '" title="' +
-    (theme === 'dark' ? 'Warm Mineral Paper' : 'Deep Obsidian') +
+    (theme === 'dark' ? 'Silk Gallery Light' : 'Evening Slate Dark') +
     '">' +
     themeSvg +
     '</button>' +
@@ -4413,6 +4410,7 @@ function cameraModal(standalone = false) {
           <button type="button" class="ghost camPainBtn" id="camPain">I feel pain, stop</button>
           ${b(poseInSession ? 'clipLog' : 'reviewClip', 'Review clip', 'link')}
         </div>
+        <div id="camScoreCard" class="camScoreCard" hidden></div>
       </div>
       <div class="camRightCol">
         <div class="camTopRow">
@@ -4449,7 +4447,6 @@ function cameraModal(standalone = false) {
               : 'Optional: upload a standing photo or enter height to calibrate target joint angles to your limb proportions on-device.'
           }</small>
         </div>
-        <div id="camScoreCard" class="camScoreCard" hidden></div>
       </div>
     </div>`,
   )

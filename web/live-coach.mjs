@@ -160,7 +160,7 @@ export function openLiveCoach({
 
     <div class="lcFeed" id="lcFeed" role="log" aria-live="polite">
       <div class="lcMsg coach">
-        <p>Ask me anything about today’s workout, joint comfort, spoken sets, or Indian protein. Tap a starter above or speak in any of 11 Indian languages.</p>
+        <p>Ask me anything about today’s workout, joint comfort, spoken sets, or Indian protein. Tap a starter above or speak in any of 22 Indian languages.</p>
       </div>
     </div>
 

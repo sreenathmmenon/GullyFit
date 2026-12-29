@@ -1,6 +1,15 @@
 import { personal, personalArt } from '../personal.mjs'
+const REAL_DEMO_STILL = {
+  squat: 'front', chair: 'front', goblet: 'front', boxsquat: 'front',
+  rdl: 'hinge', kb: 'hinge', goodmorning: 'hinge',
+  calf: 'calfm', march: 'walk', walk: 'walk',
+  push: 'dip', wall: 'dip', knees: 'dip', floor: 'dip', pushup: 'dip', wallpush: 'dip', kneepush: 'dip',
+  plank: 'hip', bridge: 'hip', crunch: 'hip', deadbug: 'hip', birddog: 'hip', clams: 'hip', heel: 'hip', raise: 'hip',
+  stepup: 'lunge', split: 'lunge', revlunge: 'lunge',
+  mshoulder: 'ohp', arnold: 'ohp',
+}
 export const still = (id, phase = 'peak') =>
-  personal(id) ? personalArt(personal(id)) : '/kinetics/stills/' + id + '-' + phase + '.jpg'
+  personal(id) ? personalArt(personal(id)) : '/demos/' + (REAL_DEMO_STILL[id] || 'front') + '.jpg'
 export const oneSide = (id) =>
   personal(id)?.each ?? ['clams', 'raise', 'heel', 'split'].includes(id)
 
