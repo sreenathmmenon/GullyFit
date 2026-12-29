@@ -1,0 +1,181 @@
+/* Interactive Front & Back Muscle Volume Heatmap + Active Session Auto-Progression Banner */
+:root {
+  --mm-zero: rgba(255, 255, 255, 0.12);
+  --mm-mid: #5ec8f2;
+  --mm-opt: #c6ff5e;
+  --mm-high: #f59e0b;
+}
+:root[data-theme='light'] {
+  --mm-zero: #dedcd2;
+  --mm-mid: #3b82c4;
+  --mm-opt: #4d7c0f;
+  --mm-high: #d97706;
+}
+.mmCard {
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.mmCard h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+.mmLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.mmLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mmLegend i,
+.mmChip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mmBodyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+  width: 100%;
+}
+.mmFig {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  text-align: center;
+}
+.mmFig svg {
+  width: 116px !important;
+  height: 210px !important;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+.mmFig figcaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+.mmBase {
+  fill: var(--hairline-strong);
+  opacity: 0.45;
+}
+.mmPart {
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.mmPart:hover {
+  opacity: 0.85;
+}
+.mmChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mmChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.mmChip b {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.mmChip.on {
+  background: var(--ink-1);
+  color: var(--surface-0);
+  border-color: var(--ink-1);
+}
+.mmChip.on b {
+  color: var(--surface-0);
+}
+.mmDetail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+.mmDetail strong {
+  display: block;
+  font-size: 15px;
+}
+.mmDetail small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.mmHint {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+/* Active Session Double-Progression Coach & 1-Tap Warm-Up Strip */
+.pgCoach {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid var(--domain-kinetic);
+}
+.pgCoach.protect,
+.pgCoach.deload {
+  border-left-color: var(--domain-recovery);
+}
+.pgCoach strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-1);
+}
+.pgCoach small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.pgBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Hide pro gym complexity in Simple Mode */
+:root[data-simple='1'] .mmCard,
+:root[data-simple='1'] .pgCoach {
+  display: none !important;
+}

@@ -1,0 +1,258 @@
+/* Phase 10: Universal Simple & Calm Mode (Ages 16 to 85+), Joint & Comfort Guards,
+   Functional Longevity Routines, Giant Zero-Typing Runner, and Post-Meal Walk Timer */
+
+/* 1-Tap Simple Mode Activation (WCAG AAA Calm Typography & 3-Tab Focused Shell) */
+:root[data-simple='1'] {
+  font-size: 18px;
+}
+:root[data-simple='1'] body {
+  font-size: 17.5px;
+  line-height: 1.62;
+}
+:root[data-simple='1'] h1 {
+  font-size: clamp(32px, 6vw, 44px);
+}
+:root[data-simple='1'] h2,
+:root[data-simple='1'] h3 {
+  font-size: clamp(22px, 4.5vw, 28px);
+}
+:root[data-simple='1'] button.primary,
+:root[data-simple='1'] button.ghost {
+  min-height: 54px;
+  font-size: 16.5px;
+}
+/* Hide dense pro-gym controls in Simple Mode so older adults & beginners feel zero clutter */
+:root[data-simple='1'] .qpControls,
+:root[data-simple='1'] .shortcuts,
+:root[data-simple='1'] .quickLog,
+:root[data-simple='1'] .homeAnalytics,
+:root[data-simple='1'] .homeExplore,
+:root[data-simple='1'] .suRail,
+:root[data-simple='1'] .cpOpen,
+:root[data-simple='1'] .calendarStrip,
+:root[data-simple='1'] .hbLifeRow,
+:root[data-simple='1'] [data-do='plates'],
+:root[data-simple='1'] [data-do='pair'],
+:root[data-simple='1'] [data-do='gearLive'] {
+  display: none !important;
+}
+
+/* Calm & Clear Universal Longevity Card on Today */
+.cmCard {
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.cmCard h2,
+.cmCard h3 {
+  margin: 0;
+}
+.cmToggleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cmSwitch {
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--ink-1);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.cmSwitch.on {
+  background: var(--domain-kinetic);
+  color: #ffffff;
+  border-color: transparent;
+}
+:root[data-theme='dark'] .cmSwitch.on {
+  color: #0e1305;
+}
+.cmRoutines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.cmPlan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--domain-kinetic);
+  text-align: left;
+}
+.cmPlan.walk {
+  border-left-color: var(--domain-recovery);
+}
+.cmPlan b {
+  font-size: 15px;
+  color: var(--ink-1);
+}
+.cmPlan small {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.cmGuardRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.cmGuardChip {
+  padding: 7px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.cmGuardChip.on {
+  background: var(--ink-1);
+  color: var(--surface-0);
+  border-color: var(--ink-1);
+}
+
+/* Giant Zero-Typing Simple Guided Runner Dialog */
+dialog:has(#cmRunner) {
+  width: min(96vw, 480px);
+  padding: 20px;
+}
+#cmRunner {
+  display: grid;
+  gap: 14px;
+}
+.cmRunHero {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+.cmRunHero img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: #14161b;
+}
+.cm3dStage .movement {
+  margin: 0;
+}
+.cm3dStage .modelStage {
+  height: 190px;
+  min-height: 190px;
+  border-radius: var(--r-sm);
+}
+.cm3dStage .modelActions {
+  margin-top: 6px;
+}
+.cm3dStage .modelView {
+  margin-top: 4px;
+}
+.cm3dStage .modelInfo {
+  display: none;
+}
+.cmRunHero h3 {
+  font-size: 24px;
+  margin: 0;
+}
+.cmBreath {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: rgba(37, 99, 166, 0.1);
+  border-left: 3px solid var(--domain-recovery);
+  font-size: 14px;
+  color: var(--ink-1);
+}
+.cmBigYes {
+  width: 100%;
+  min-height: 62px;
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 18px;
+  font-weight: 800;
+}
+.cmSubBtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cmSubBtns button {
+  min-height: 50px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-1);
+  color: var(--ink-1);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Post-Meal Walk Timer Dialog */
+#cmWalk {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+}
+.cmWalkClock {
+  font-family: var(--font-display);
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.cmWalkDurs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Senior-Safe Hydration Tracker in Fuel */
+.cmHydro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--domain-recovery);
+}
+.cmHydroGlass {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.calmActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-block:12px; }
+.calmActions button { white-space:normal; overflow-wrap:anywhere; }
+.calmGroup { margin-block:10px; border:1px solid currentColor; border-radius:16px; padding:0 14px; }
+.calmGroup summary { padding:16px 0; font-weight:650; cursor:pointer; }
+:root[data-simple='1'] .calmGroup[open] .hbLifeRow { display:flex !important; flex-wrap:wrap; }
+:root[data-simple='1'] .dateHead { margin-block:8px; }
+:root[data-simple='1'] .heroContent { padding:16px; }
+:root[data-simple='1'] .feature { min-height:0; }
+:root[data-simple='1'] .heroContent h2 { font-size:clamp(24px,6vw,36px); }
+:root[data-theme] .qpSummary button[data-do='quickTiming'],
+:root[data-theme] .qpSummary button[data-do='quickTiming'] span { color:#e0ffac !important; background:#1d221a !important; }
+
+.vrStrip .vrDate { grid-column:1/-1; justify-self:end; font-size:12px; font-variant-numeric:tabular-nums; }
+.calmActions button:focus-visible, .qpSummary button:focus-visible { outline:3px solid currentColor; outline-offset:3px; }

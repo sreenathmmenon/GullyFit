@@ -1,0 +1,176 @@
+.frReview,
+.frAlert {
+  margin: 15px 0;
+  border: 1px solid #393d43;
+  background: #14161a;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.frAlert {
+  border-color: #7a6138;
+  color: #ffda98;
+  background: #2c2419;
+  padding: 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.frAlert > div {
+  color: #ffefda;
+  margin: 4px 0 10px;
+}
+.frAlert .ghost {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #ae8f61;
+  color: #ffedcf;
+}
+.frAlert label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin: 6px 0 -5px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+}
+.frAlert label input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ceff73;
+  flex: none;
+}
+.frAlert small {
+  display: block;
+  margin-top: 4px;
+  color: #ffcd92;
+}
+.frReview summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 50px;
+  padding: 12px 14px;
+  font-size: 14px;
+  list-style: none;
+}
+.frReview summary::-webkit-details-marker {
+  display: none;
+}
+.frReview summary span {
+  color: var(--lime);
+  white-space: nowrap;
+}
+.frReview summary span:after {
+  content: ' +';
+}
+.frReview[open] summary span:after {
+  content: ' −';
+}
+.frReview ol {
+  list-style: none;
+  padding: 0 14px;
+  margin: 0;
+}
+.frReview li {
+  border-top: 1px solid #383c43;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.frReview li div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.frReview li div + div {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.frReview li strong,
+.frReview li em {
+  font-weight: 600;
+  color: #c6cbd5;
+  text-align: right;
+  flex: none;
+  font-size: 12px;
+}
+.frReview li em {
+  font-style: normal;
+  color: #ffce88;
+}
+.frReview li span {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #292c32;
+}
+.frReview li .link {
+  min-height: 40px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+dialog:has(.frReview) .stats {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 0;
+  background: #101215;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+}
+dialog:has(.frReview) .stats div {
+  background: none;
+  min-width: 0;
+  padding: 12px 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+dialog:has(.frReview) .stats strong {
+  margin-top: 5px;
+  font-size: clamp(14px, 3.8vw, 18px);
+}
+dialog:has(.frReview) .stats small {
+  font-size: 12px;
+}
+dialog:has(.frReview) > label {
+  font-size: 14px;
+}
+dialog:has(.frReview) #note {
+  min-height: 70px;
+  font-size: 16px;
+  padding: 11px;
+}
+dialog:has(.frReview) > .actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+dialog:has(.frReview) > .actions button {
+  min-height: 48px;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+.frReview li div + div em + em:before {
+  content: '· ';
+  color: #888f9d;
+}
+@media (max-width: 374px) {
+  dialog:has(.frReview) .stats div {
+    padding: 10px 5px;
+  }
+  dialog:has(.frReview) .stats small {
+    font-size: 11px;
+  }
+  dialog:has(.frReview) > .actions button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}

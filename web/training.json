@@ -1,0 +1,724 @@
+{
+  "moves": {
+    "squat": [
+      "Bodyweight squat",
+      "Legs",
+      "Bodyweight",
+      "Keep your feet planted. Move your hips back and down within your comfortable range, then stand tall."
+    ],
+    "push": [
+      "Push-up",
+      "Chest",
+      "Bodyweight",
+      "Keep your body in a straight line. Bend your elbows, lower with control, then press back up."
+    ],
+    "bench": [
+      "Bench press",
+      "Chest",
+      "Barbell",
+      "Use safeties or a spotter. Keep both feet planted. Lower the bar under control, then press it up.",
+      true
+    ],
+    "row": [
+      "Bent-over row",
+      "Back",
+      "Dumbbells",
+      "Hinge at the hips. Keep your back steady as you draw the weights toward your ribs.",
+      true
+    ],
+    "press": [
+      "Shoulder press",
+      "Shoulders",
+      "Dumbbells",
+      "Start at shoulder height. Press up without leaning back, then return with control.",
+      true
+    ],
+    "dead": [
+      "Deadlift",
+      "Back & legs",
+      "Barbell",
+      "Keep the bar close. Brace, push through the floor and let your shoulders and hips rise together. Lower with control.",
+      true
+    ],
+    "goblet": [
+      "Goblet squat",
+      "Legs",
+      "Dumbbells",
+      "Hold one dumbbell close to your chest. Sit back into a comfortable squat, then stand."
+    ],
+    "bridge": [
+      "Glute bridge",
+      "Glutes",
+      "Bodyweight",
+      "Lie on your back, knees bent and feet flat. Raise your hips gently, pause, then lower."
+    ],
+    "curl": [
+      "Biceps curl",
+      "Arms",
+      "Dumbbells",
+      "Keep your elbows close to your sides. Lift the weights toward your shoulders and lower slowly.",
+      true
+    ],
+    "calf": [
+      "Calf raise",
+      "Calves",
+      "Bodyweight",
+      "Use stable support if needed. Lift both heels, pause, then lower them slowly."
+    ],
+    "wall": [
+      "Wall push-up",
+      "Chest",
+      "Bodyweight",
+      "Stand facing a clear wall. Place your palms at chest height, bend your elbows, then press away."
+    ],
+    "chair": [
+      "Sit to stand",
+      "Legs",
+      "Chair",
+      "Use a sturdy chair against a wall. Lean slightly forward, stand, then slowly sit back down."
+    ],
+    "pull": [
+      "Pull-up",
+      "Back",
+      "Pull-up bar",
+      "Use a secure bar. Pull up under control without swinging. Lower steadily.",
+      true
+    ],
+    "lat": [
+      "Lat pulldown",
+      "Back",
+      "Cable",
+      "Keep your torso steady. Bring the bar towards your upper chest and return slowly.",
+      true
+    ],
+    "leg": [
+      "Leg press",
+      "Legs",
+      "Machine",
+      "Set the safety stops first. Keep your back against the pad and avoid locking your knees.",
+      true
+    ],
+    "cable": [
+      "Seated cable row",
+      "Back",
+      "Cable",
+      "Sit tall, pull the handle towards your waist and return with control.",
+      true
+    ],
+    "floor": [
+      "Floor press",
+      "Chest",
+      "Dumbbells",
+      "Lie on the floor. Press the weights above your chest and lower until your upper arms gently touch down."
+    ],
+    "side": [
+      "Lateral raise",
+      "Shoulders",
+      "Dumbbells",
+      "With elbows slightly bent, raise both arms out to the sides within a comfortable range, then lower.",
+      true
+    ],
+    "hinge": [
+      "Romanian deadlift",
+      "Hamstrings",
+      "Dumbbells",
+      "Soften your knees. Move your hips back, keeping the weights close, then stand tall.",
+      true
+    ],
+    "front": [
+      "Barbell squat",
+      "Legs",
+      "Barbell",
+      "Use an appropriate rack with safety arms. Stay balanced over your feet and move through a comfortable range.",
+      true
+    ],
+    "rdl": [
+      "Barbell Romanian deadlift",
+      "Hamstrings",
+      "Barbell",
+      "Start standing with the bar against your thighs. Hinge at the hips with soft knees. Stop within a comfortable range and bring your hips forward."
+    ],
+    "dbench": [
+      "Dumbbell bench press",
+      "Chest",
+      "Dumbbells",
+      "Lie on a stable flat bench with a weight in each hand. Keep wrists stacked over elbows. Lower with control and press back up.",
+      true
+    ],
+    "fly": [
+      "Dumbbell fly",
+      "Chest",
+      "Dumbbells",
+      "Lie on a stable bench. Keep a soft bend in your elbows as you open your arms, then bring the weights together over your chest.",
+      true
+    ],
+    "hammer": [
+      "Hammer curl",
+      "Arms",
+      "Dumbbells",
+      "Stand with palms facing each other. Keep upper arms still as you bend your elbows. Lower slowly.",
+      true
+    ],
+    "face": [
+      "Face pull",
+      "Shoulders",
+      "Cable",
+      "Set the rope at face height. Draw it toward your face with elbows out. Pause briefly and return without rocking.",
+      true
+    ],
+    "ham": [
+      "Seated leg curl",
+      "Hamstrings",
+      "Machine",
+      "Align your knees with the machine pivot. Pull the pad down with your heels, pause and return with control.",
+      true
+    ],
+    "chest": [
+      "Machine chest press",
+      "Chest",
+      "Machine",
+      "Set the seat so the handles are near chest level. Keep your back supported. Press forward, then slowly return."
+    ],
+    "ohp": [
+      "Barbell overhead press",
+      "Shoulders",
+      "Barbell",
+      "Set the rack just below shoulder height. Brace without leaning back. Press overhead with control, then return to shoulder height.",
+      true
+    ],
+    "bbrow": [
+      "Barbell row",
+      "Back",
+      "Barbell",
+      "Hinge forward with soft knees. Hold the torso still, draw the bar toward your lower ribs and lower smoothly.",
+      true
+    ],
+    "hack": [
+      "Hack squat",
+      "Legs",
+      "Machine",
+      "Check the safety catches before starting. Keep your feet planted and your back supported. Bend and extend your knees through a comfortable range.",
+      true
+    ],
+    "sumo": [
+      "Sumo deadlift",
+      "Back & legs",
+      "Barbell",
+      "Take a wide comfortable stance. Grip the bar inside your knees. Stand with the bar close, then lower it under control.",
+      true
+    ],
+    "reversefly": [
+      "Bent-over reverse fly",
+      "Shoulders",
+      "Dumbbells",
+      "Hinge forward. Keep a slight bend at the elbows. Open your arms to the sides without shrugging, then lower.",
+      true
+    ],
+    "kick": [
+      "Triceps kickback",
+      "Arms",
+      "Dumbbells",
+      "Hinge forward and keep the working upper arm close to your side. Extend the elbow, pause and return. Count both sides as one rep.",
+      true
+    ],
+    "pushdown": [
+      "Rope pushdown",
+      "Arms",
+      "Cable",
+      "Hold the rope with elbows close to your sides. Extend your arms, pause and return without letting your elbows drift forward.",
+      true
+    ],
+    "shrug": [
+      "Dumbbell shrug",
+      "Back",
+      "Dumbbells",
+      "Hold the weights at your sides. Lift your shoulders straight up, pause and lower without rolling them.",
+      true
+    ],
+    "inc": [
+      "Incline dumbbell press",
+      "Chest",
+      "Dumbbells",
+      "Rest your back on an incline bench. Keep wrists above elbows. Lower the weights slowly, then press up.",
+      true
+    ],
+    "lunge": [
+      "Dumbbell lunge",
+      "Legs",
+      "Dumbbells",
+      "Step forward into a balanced stance. Bend both knees as far as comfortable. Return to standing. Complete both sides for each rep.",
+      true
+    ],
+    "adduct": [
+      "Seated hip adduction",
+      "Legs",
+      "Machine",
+      "Adjust the pads to a comfortable width. Bring the knees in gently, pause and return with control.",
+      true
+    ],
+    "abduct": [
+      "Seated hip abduction",
+      "Glutes",
+      "Machine",
+      "Keep the torso still against the support. Open both knees against the pads. Return without dropping the stack.",
+      true
+    ],
+    "tri": [
+      "Overhead triceps extension",
+      "Arms",
+      "Dumbbells",
+      "Keep your upper arms still. Bend your elbows to lower the weight behind your head, then extend with control.",
+      true
+    ],
+    "pullover": [
+      "Dumbbell pullover",
+      "Back",
+      "Dumbbells",
+      "Use a stable bench and a secure grip. With softly bent elbows, lower the weight behind your head within a comfortable range. Bring it back above your chest.",
+      true
+    ],
+    "hip": [
+      "Barbell hip thrust",
+      "Glutes",
+      "Barbell",
+      "Secure the bench and pad the bar across your hips. Press through your feet and raise your hips until your torso is level. Lower with control.",
+      true
+    ],
+    "ez": [
+      "EZ bar extension",
+      "Arms",
+      "Barbell",
+      "Lie on a stable bench. Keep upper arms steady as you bend the elbows and lower the bar with control. Extend the elbows to return.",
+      true
+    ],
+    "preach": [
+      "Preacher curl",
+      "Arms",
+      "Barbell",
+      "Support your upper arms on the pad. Curl the bar with a steady grip, then lower it under control.",
+      true
+    ],
+    "machine": [
+      "Machine shoulder press",
+      "Shoulders",
+      "Machine",
+      "Choose a seat height with the handles around shoulder level. Keep your back supported. Press up and lower smoothly.",
+      true
+    ],
+    "dip": [
+      "Parallel bar dip",
+      "Chest",
+      "Parallel bars",
+      "Start supported on secure bars. Keep shoulders steady and lower only within a comfortable range. Press back up.",
+      true
+    ],
+    "calfm": [
+      "Standing calf machine",
+      "Calves",
+      "Machine",
+      "Check the machine stops and set pad height. With the front of each foot supported, raise both heels, pause and lower.",
+      true
+    ],
+    "zpress": [
+      "Front squat",
+      "Legs",
+      "Barbell",
+      "Use a rack and safety arms. Rest the bar across the front of your shoulders and keep elbows lifted. Squat to a comfortable depth, then stand.",
+      true
+    ],
+    "walk": [
+      "Walking lunge",
+      "Legs",
+      "Dumbbells",
+      "Hold the weights at your sides. Step into a controlled lunge and step through into the next one. Count a left and right step together.",
+      true
+    ],
+    "bird": [
+      "Bird dog",
+      "Core",
+      "Bodyweight",
+      "From hands and knees extend the opposite arm and leg without tipping your hips. Return and switch sides. Count both sides together."
+    ],
+    "bug": [
+      "Dead bug",
+      "Core",
+      "Bodyweight",
+      "Lie on your back with knees bent and arms up. Lower the opposite arm and leg slowly. Return and switch sides. Count a pair as one rep."
+    ],
+    "reverse": [
+      "Reverse lunge",
+      "Legs",
+      "Bodyweight",
+      "Step one foot back. Bend both knees through a comfortable range. Return to standing and switch. Count both sides together."
+    ],
+    "knees": [
+      "Knee push-up",
+      "Chest",
+      "Bodyweight",
+      "Support yourself on your hands and knees. Keep hips and shoulders in line as you lower your chest and press up."
+    ],
+    "touch": [
+      "Shoulder tap",
+      "Core",
+      "Bodyweight",
+      "From a stable high plank, tap one shoulder with the other hand. Switch sides while keeping your hips still. Count both sides together."
+    ],
+    "clams": [
+      "Clamshell",
+      "Glutes",
+      "Bodyweight",
+      "Lie on your side with knees bent and heels touching. Lift your top knee without rolling your pelvis. Do the logged reps on each side."
+    ],
+    "swim": [
+      "Prone W raise",
+      "Back",
+      "Bodyweight",
+      "Lie face down with arms bent in a W. With your eyes toward the floor lift your hands and elbows slightly. Lower slowly."
+    ],
+    "raise": [
+      "Side leg raise",
+      "Glutes",
+      "Bodyweight",
+      "Lie on your side. Keeping the top leg straight, raise it gently and lower it with control. Do the logged reps on each side."
+    ],
+    "split": [
+      "Split squat",
+      "Legs",
+      "Bodyweight",
+      "Take a staggered stance and keep your feet planted. Bend both knees through a comfortable range and stand. Repeat the logged reps on both sides."
+    ],
+    "march": [
+      "Standing march",
+      "Legs",
+      "Bodyweight",
+      "Stand near a stable support. Raise one knee and lower, then switch. Count a left and right step together."
+    ],
+    "seated": [
+      "Seated knee extension",
+      "Legs",
+      "Chair",
+      "Sit upright in a stable chair. Straighten one knee, pause, then lower. Alternate legs. Count both sides together."
+    ],
+    "curlbar": [
+      "Barbell curl",
+      "Arms",
+      "Barbell",
+      "Hold the bar with palms up. Curl without rocking or moving your elbows forward. Lower with control.",
+      true
+    ],
+    "incline": [
+      "Incline bench press",
+      "Chest",
+      "Barbell",
+      "Use safety arms or a spotter. Settle onto an incline bench and lower the bar toward your upper chest. Press with control.",
+      true
+    ],
+    "hang": [
+      "Alternating curl",
+      "Arms",
+      "Dumbbells",
+      "With palms facing forward curl one arm at a time. Keep elbows close. Count a left and right curl together.",
+      true
+    ],
+    "taps": [
+      "Heel taps",
+      "Core",
+      "Bodyweight",
+      "Lie on your back with knees bent. Reach your right hand toward the right heel, then switch sides. Count both sides together."
+    ],
+    "heel": [
+      "Single-leg calf raise",
+      "Calves",
+      "Bodyweight",
+      "Use a stable support. Raise one heel slowly and lower it with control. Do the logged reps on each side."
+    ]
+  },
+  "plans": [
+    {
+      "id": "strength",
+      "title": "Full body strength",
+      "image": 0,
+      "gear": "Gym",
+      "minutes": 35,
+      "rest": 90,
+      "lines": [
+        ["squat", 2, 10],
+        ["dead", 3, 5],
+        ["bench", 3, 8],
+        ["row", 3, 10],
+        ["calf", 2, 12]
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Upper body power",
+      "image": 5,
+      "gear": "Dumbbells",
+      "minutes": 25,
+      "rest": 75,
+      "lines": [
+        ["floor", 3, 8],
+        ["row", 3, 10],
+        ["press", 2, 8],
+        ["curl", 2, 10]
+      ]
+    },
+    {
+      "id": "lower",
+      "title": "Leg day",
+      "image": 7,
+      "gear": "Gym",
+      "minutes": 30,
+      "rest": 90,
+      "lines": [
+        ["squat", 2, 8],
+        ["front", 3, 6],
+        ["hinge", 3, 8],
+        ["leg", 2, 10],
+        ["calf", 2, 12]
+      ]
+    },
+    {
+      "id": "home",
+      "title": "No equipment",
+      "image": 3,
+      "gear": "Bodyweight",
+      "minutes": 15,
+      "rest": 60,
+      "lines": [
+        ["squat", 2, 8],
+        ["push", 2, 6],
+        ["bridge", 2, 10],
+        ["calf", 2, 10]
+      ]
+    },
+    {
+      "id": "back",
+      "title": "Back & biceps",
+      "image": 6,
+      "gear": "Gym",
+      "minutes": 25,
+      "rest": 75,
+      "lines": [
+        ["pull", 2, 5],
+        ["cable", 3, 8],
+        ["lat", 2, 10],
+        ["curl", 2, 10]
+      ]
+    },
+    {
+      "id": "quick",
+      "title": "Quick reset",
+      "image": 2,
+      "gear": "Bodyweight",
+      "minutes": 8,
+      "rest": 45,
+      "lines": [
+        ["wall", 2, 8],
+        ["squat", 2, 8],
+        ["calf", 2, 8]
+      ]
+    },
+    {
+      "id": "db",
+      "title": "Dumbbell circuit",
+      "image": 1,
+      "gear": "Dumbbells",
+      "minutes": 20,
+      "rest": 60,
+      "lines": [
+        ["goblet", 2, 8],
+        ["row", 2, 8],
+        ["floor", 2, 8],
+        ["hinge", 2, 8],
+        ["side", 2, 8]
+      ]
+    },
+    {
+      "id": "base",
+      "title": "Chair & wall",
+      "image": 9,
+      "gear": "Chair",
+      "minutes": 10,
+      "rest": 60,
+      "lines": [
+        ["chair", 2, 6],
+        ["wall", 2, 6],
+        ["calf", 2, 8]
+      ]
+    },
+    {
+      "id": "core",
+      "title": "Core control",
+      "image": 3,
+      "gear": "Bodyweight",
+      "minutes": 12,
+      "rest": 45,
+      "lines": [
+        ["bug", 2, 6],
+        ["bird", 2, 6],
+        ["touch", 2, 6],
+        ["taps", 2, 8]
+      ]
+    },
+    {
+      "id": "uppergym",
+      "title": "Push day",
+      "image": 5,
+      "gear": "Gym",
+      "minutes": 35,
+      "rest": 90,
+      "lines": [
+        ["bench", 3, 8],
+        ["machine", 3, 8],
+        ["inc", 3, 8],
+        ["side", 3, 10],
+        ["pushdown", 3, 10]
+      ]
+    },
+    {
+      "id": "pullgym",
+      "title": "Pull day",
+      "image": 6,
+      "gear": "Gym",
+      "minutes": 30,
+      "rest": 75,
+      "lines": [
+        ["lat", 3, 8],
+        ["cable", 3, 8],
+        ["face", 3, 10],
+        ["hammer", 3, 10],
+        ["curl", 3, 8]
+      ]
+    },
+    {
+      "id": "posterior",
+      "title": "Posterior chain",
+      "image": 0,
+      "gear": "Gym",
+      "minutes": 30,
+      "rest": 90,
+      "lines": [
+        ["bridge", 3, 10],
+        ["rdl", 3, 8],
+        ["hip", 3, 8],
+        ["ham", 3, 10],
+        ["calf", 3, 12]
+      ]
+    },
+    {
+      "id": "dbupper",
+      "title": "Arms & shoulders",
+      "image": 5,
+      "gear": "Dumbbells",
+      "minutes": 20,
+      "rest": 60,
+      "lines": [
+        ["press", 2, 8],
+        ["hammer", 2, 10],
+        ["side", 2, 10],
+        ["tri", 2, 8]
+      ]
+    },
+    {
+      "id": "legs",
+      "title": "Lower body",
+      "image": 2,
+      "gear": "Bodyweight",
+      "minutes": 15,
+      "rest": 60,
+      "lines": [
+        ["squat", 2, 10],
+        ["reverse", 2, 6],
+        ["bridge", 2, 10],
+        ["calf", 2, 12]
+      ]
+    },
+    {
+      "id": "chair2",
+      "title": "Seated strength",
+      "image": 9,
+      "gear": "Chair",
+      "minutes": 12,
+      "rest": 60,
+      "lines": [
+        ["march", 2, 8],
+        ["chair", 2, 6],
+        ["seated", 2, 8],
+        ["wall", 2, 6]
+      ]
+    },
+    {
+      "id": "gymstart",
+      "title": "Gym essentials",
+      "image": 1,
+      "gear": "Gym",
+      "minutes": 25,
+      "rest": 75,
+      "lines": [
+        ["leg", 2, 8],
+        ["chest", 2, 8],
+        ["cable", 2, 8],
+        ["ham", 2, 8]
+      ]
+    },
+    {
+      "id": "kneel",
+      "title": "Floor session",
+      "image": 3,
+      "gear": "Bodyweight",
+      "minutes": 15,
+      "rest": 60,
+      "lines": [
+        ["knees", 2, 6],
+        ["bird", 2, 6],
+        ["bridge", 2, 10],
+        ["swim", 2, 8]
+      ]
+    },
+    {
+      "id": "hingeday",
+      "title": "Dumbbell legs",
+      "image": 7,
+      "gear": "Dumbbells",
+      "minutes": 25,
+      "rest": 75,
+      "lines": [
+        ["goblet", 2, 8],
+        ["hinge", 2, 8],
+        ["lunge", 2, 6],
+        ["bridge", 2, 10],
+        ["calf", 2, 12]
+      ]
+    },
+    {
+      "id": "mix",
+      "title": "Full body circuit",
+      "image": 0,
+      "gear": "Gym",
+      "minutes": 45,
+      "rest": 90,
+      "lines": [
+        ["goblet", 3, 10],
+        ["bench", 3, 8],
+        ["lat", 3, 10],
+        ["rdl", 3, 8],
+        ["press", 3, 8],
+        ["bug", 3, 6]
+      ]
+    },
+    {
+      "id": "short",
+      "title": "Desk break",
+      "image": 2,
+      "gear": "Bodyweight",
+      "minutes": 8,
+      "rest": 45,
+      "lines": [
+        ["march", 2, 8],
+        ["wall", 2, 8],
+        ["calf", 2, 10]
+      ]
+    }
+  ]
+}

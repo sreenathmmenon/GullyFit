@@ -1,0 +1,372 @@
+.suRail,
+.suRail > div,
+.suToggles,
+.suBar,
+.suGear,
+.suFirst {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.suRail {
+  margin: 0 0 17px;
+  min-width: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.suRail > div {
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 8px;
+  padding: 4px 0 4px 14px;
+}
+.suRail button {
+  font-size: 14px;
+  min-height: 40px;
+  white-space: nowrap;
+  background: #191a1e;
+  color: var(--sub);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  flex: none;
+  max-width: 48vw;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.suRail .suListButton {
+  display: flex;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--fg);
+  padding-left: 0;
+  gap: 7px;
+}
+.suListButton span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.suRail .suActive {
+  border-color: #729440;
+  color: var(--lime);
+  background: #191e14;
+}
+.suRail button:hover,
+.suItem:hover {
+  color: var(--lime);
+}
+.suWarning {
+  margin-bottom: 1em;
+  color: #ffe59c;
+}
+.suList {
+  display: grid;
+  gap: 8px;
+}
+.suItem {
+  border: 1px solid var(--border);
+  background: #131417;
+  text-align: left;
+  justify-content: space-between;
+  padding: 14px 16px;
+  line-height: 1.45;
+  border-radius: 14px;
+  white-space: normal;
+}
+.suItem span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.suItem svg {
+  flex: none;
+}
+.suItem em {
+  color: var(--lime);
+  margin-left: 10px;
+  font-size: 12px;
+  font-style: normal;
+}
+.suItem small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.suKit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 10px 0;
+  max-height: min(45dvh, 470px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.suKit label,
+.suFirst {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.suKit label {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #15161a;
+  color: var(--sub);
+  padding: 8px;
+}
+.suKit label:has(:checked) {
+  border-color: #668638;
+  color: var(--lime);
+  background: #1b2115;
+}
+.suKit input,
+.suFirst input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+}
+.suKit input {
+  margin: 0;
+}
+.suToggles {
+  justify-content: space-between;
+}
+.suGear,
+.suBar {
+  justify-content: space-between;
+}
+.suGear {
+  margin-top: -6px;
+}
+.suGear small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.suGear button,
+.suBar button {
+  flex: none;
+  font-size: 13px;
+  min-height: 40px;
+}
+.suBar {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.suBar button {
+  padding: 8px 15px;
+}
+.suSave {
+  margin-top: 16px;
+}
+.suSave label:first-child,
+.suSave strong {
+  display: block;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.suSave strong {
+  color: var(--lime);
+  margin-top: 12px;
+}
+#suName {
+  background: #101115;
+  border: 1px solid #42444c;
+  width: 100%;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 9px 12px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.suSave .actions,
+#suRemove {
+  margin-top: 16px;
+}
+#suRemove {
+  color: #ffaba6;
+}
+.compose .cpHead h1,
+.feature .heroContent h2,
+.dayNext h3 {
+  overflow-wrap: anywhere;
+}
+.compose .cpHead > div {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  .suRail {
+    margin: 0 0 12px;
+  }
+  .suRail button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .suRail .suListButton {
+    font-size: 13px;
+    padding-right: 10px;
+  }
+  .suRail > div {
+    padding-left: 10px;
+  }
+  .suKit label {
+    font-size: 13px;
+  }
+  .suSave .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 374px) {
+  .suKit {
+    grid-template-columns: 1fr;
+  }
+  .suRail .suListButton svg {
+    display: none;
+  }
+  .suBar button {
+    padding: 8px 10px;
+  }
+}
+
+.suRail > div button {
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.suDelta {
+  background: #141617;
+  border: 1px solid #3c4431;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 2px;
+}
+.suDelta summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+.suDelta summary::-webkit-details-marker {
+  display: none;
+}
+.suDelta summary strong,
+.suNext b {
+  font-size: 15px;
+  color: var(--lime);
+  line-height: 1.5;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.suDelta summary svg {
+  flex: none;
+}
+.suDelta[open] summary svg {
+  transform: rotate(180deg);
+}
+.suCompare {
+  display: grid;
+  margin: 12px 0;
+}
+.suCompare > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 5px;
+  font-size: 13px;
+  color: var(--sub);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  line-height: 1.4;
+}
+.suCompare b,
+.suCompare strong {
+  color: var(--fg);
+}
+.suCompare strong,
+.suCompare span {
+  text-align: right;
+}
+.suCompare > div:first-child span:first-child {
+  text-align: left;
+}
+.suCompare small {
+  grid-column: 1/-1;
+}
+.suDelta button {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.suNext {
+  margin: 4px 0 14px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #111412;
+  line-height: 1.6;
+}
+.suNext small {
+  color: #ced3cc;
+  font-weight: 650;
+}
+.suNext b {
+  font-size: 20px;
+}
+
+.today .boardMain .heroContent h2.suLong {
+  font-size: clamp(35px, 4.2vw, 58px);
+  line-height: 1.03;
+  max-width: 13em;
+}
+.suRail > div button:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 480px) {
+  .today:has(.suRail) .dateHead {
+    margin-bottom: 7px;
+  }
+  .today .boardMain .heroContent h2.suLong {
+    font-size: 32px;
+    margin: 12px 0;
+  }
+}
+@media (max-width: 374px) {
+  .today:has(.suRail) .dateHead {
+    row-gap: 6px;
+  }
+  .today .boardMain .heroContent h2.suLong {
+    font-size: 26px;
+  }
+  .today:has(.suRail) .heroContent .facts {
+    gap: 7px 10px;
+  }
+  .today:has(.suRail) .heroContent .facts span {
+    font-size: 11px;
+  }
+  .today:has(.suRail) .heroContent .actions {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .today:has(.suRail) .boardMain .feature {
+    min-height: 248px;
+  }
+  .today:has(.suRail) .heroContent {
+    padding: 16px;
+  }
+  .today:has(.suRail) .heroContent .actions button {
+    min-height: 44px;
+  }
+  .today:has(.suRail) .kicker {
+    letter-spacing: 0.09em;
+  }
+}

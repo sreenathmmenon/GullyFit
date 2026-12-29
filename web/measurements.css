@@ -1,0 +1,429 @@
+#msRoot,
+#msForm {
+  font-variant-numeric: tabular-nums;
+}
+.msTop,
+.msPair,
+.msReadout,
+.msBrowse,
+.msDates,
+.msLift,
+.msTitle,
+.msDate,
+.msPrivate,
+.msWeight,
+.msTape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.msTop {
+  margin: 4px 0 24px;
+  flex-wrap: wrap;
+}
+#msColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#msColumns > *,
+.msLeft > * {
+  min-width: 0;
+}
+.msLeft {
+  display: grid;
+  gap: 20px;
+}
+#msRoot small,
+#msForm small,
+.msPrivate {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#msRoot p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c7cbd2;
+  margin-top: 12px;
+}
+#msRoot h2 {
+  font-size: 22px;
+}
+#msRoot select,
+#msForm select,
+#msForm input {
+  font-size: 16px;
+  min-height: 46px;
+  border: 1px solid #41444b;
+  background: #101114;
+  color: var(--fg);
+  padding: 8px 12px;
+  min-width: 0;
+  border-radius: 12px;
+  max-width: 100%;
+}
+.msPair select:first-child {
+  flex: 1;
+  font-weight: 750;
+}
+#msDisplay,
+#msForm select {
+  width: 84px;
+  flex: none;
+}
+#msRanges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px;
+  background: #111216;
+  border-radius: 13px;
+  margin: 18px 0;
+}
+#msRanges button {
+  font-size: 14px;
+  min-height: 40px;
+  color: var(--sub);
+  border-radius: 9px;
+}
+#msRanges [aria-pressed='true'] {
+  background: #303337;
+  color: var(--fg);
+}
+.msReadout {
+  margin-bottom: 16px;
+  align-items: end;
+}
+.msReadout strong {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.15;
+}
+.msReadout b {
+  font-size: 20px;
+  line-height: 1.75;
+}
+.msReadout i {
+  font-style: normal;
+  color: var(--sub);
+  font-size: 0.58em;
+}
+.msReadout > div:last-child {
+  text-align: right;
+}
+.msStage {
+  display: flex;
+  align-items: stretch;
+  height: clamp(140px, 19vw, 215px);
+}
+#msTrack {
+  position: relative;
+  flex: 1;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#msTrack svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#msTrack i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #191a1e;
+}
+#msCursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #c0fa5659;
+}
+#msCursor i {
+  width: 13px;
+  height: 13px;
+  box-shadow:
+    0 0 0 4px #111413,
+    0 0 0 7px #c0fa563b;
+}
+.msAxis {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-self: center;
+  text-align: right;
+  font-size: 12px;
+  color: var(--sub);
+  padding-left: 10px;
+  height: calc(78% + 17px);
+}
+.msAxis:has(span:only-child) {
+  justify-content: center;
+}
+.msDates {
+  margin-block: 8px 16px;
+}
+.msBrowse {
+  background: #111216;
+  border-radius: 15px;
+  padding: 4px;
+  gap: 3px;
+}
+.msBrowse button {
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 24px;
+  min-width: 42px;
+}
+#msPoint {
+  font-size: 14px;
+  flex: 1;
+  gap: 8px;
+  text-align: center;
+}
+#msPoint svg,
+.msDate svg {
+  height: 16px;
+  width: 16px;
+}
+#msPoint b {
+  color: var(--fg);
+}
+#msMean {
+  margin-top: 12px;
+}
+.msLift[data-origin] b {
+  color: var(--lime);
+}
+.msWeight em {
+  display: none;
+}
+#msForm .msWeight input {
+  padding-right: 9px;
+}
+.msTitle {
+  justify-content: start;
+}
+.msTitle svg,
+.msEmpty svg {
+  color: var(--lime);
+}
+#msLift {
+  margin: 18px 0 10px;
+  width: 100%;
+}
+.msLift,
+.msDate {
+  border-top: 1px solid var(--border);
+  padding-block: 14px;
+  width: 100%;
+  font-size: 15px;
+  text-align: left;
+}
+#msLiftList,
+.msDate:first-of-type {
+  margin-top: 16px;
+}
+.msLift strong {
+  font-size: 23px;
+  margin-left: auto;
+  color: #b3caff;
+}
+.msLift .ghost {
+  min-height: 42px;
+  width: 42px;
+  padding: 0;
+}
+#msRelative summary,
+#msForm summary {
+  cursor: pointer;
+  padding-block: 14px;
+  color: var(--lime);
+  font-size: 14px;
+  font-weight: 740;
+}
+.msDate small,
+.msLift small {
+  margin-top: 4px;
+}
+.msDate svg {
+  color: #9b9ea8;
+}
+#msHistory .between span {
+  background: #303136;
+  color: #d9dbe2;
+  padding: 4px 11px;
+  border-radius: 18px;
+  font-size: 13px;
+}
+.msPrivate {
+  display: flex;
+  margin: 14px 6px;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.msPrivate svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.msEmpty {
+  text-align: center;
+  padding: 24px 8px;
+}
+.msEmpty svg {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 16px;
+}
+.msEmpty small {
+  margin: 15px auto 0;
+  max-width: 340px;
+}
+#msForm label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 680;
+  color: #c9cbd0;
+  display: block;
+}
+#msForm label span {
+  position: relative;
+  display: block;
+}
+#msForm label em {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  color: var(--sub);
+  font-size: 13px;
+  pointer-events: none;
+}
+#msForm input {
+  display: block;
+  margin: 5px 0;
+  width: 100%;
+  padding-right: 36px;
+}
+#msForm #msDay {
+  padding-right: 10px;
+  appearance: none;
+}
+#msForm .msTape {
+  margin-top: 19px;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--border);
+}
+.msTape h3 {
+  font-size: 17px;
+}
+.msWeight {
+  margin-top: 16px;
+  align-items: flex-end;
+}
+.msWeight select {
+  margin-bottom: 5px;
+}
+.msWeight label {
+  flex: 1;
+}
+.msFields {
+  display: grid;
+  gap: 8px 12px;
+  grid-template-columns: 1fr 1fr;
+}
+#msForm details {
+  margin: 10px 0 4px;
+  border-top: 1px solid var(--border);
+}
+.msEnd {
+  position: sticky;
+  bottom: -1px;
+  background: #1a1b20;
+  padding-top: 8px;
+  z-index: 1;
+}
+#msError {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #ffb19f;
+  margin-bottom: 10px;
+}
+#msRemove {
+  width: 100%;
+  color: #ffb19f;
+  margin-top: 4px;
+}
+@media (max-width: 820px) {
+  #msColumns {
+    grid-template-columns: 1fr;
+  }
+  #msRoot .box {
+    padding: 18px;
+  }
+  .msLeft,
+  #msColumns {
+    gap: 14px;
+  }
+  .msTop {
+    margin-bottom: 16px;
+  }
+  .msTop h1 {
+    font-size: 27px;
+  }
+  #msRoot h2 {
+    font-size: 20px;
+  }
+  #msRanges button {
+    font-size: 13px;
+  }
+  #msAdd {
+    min-height: 44px;
+  }
+}
+@media (max-width: 420px) {
+  #msRanges button,
+  #msPoint {
+    font-size: 12px;
+  }
+  #msRoot small {
+    font-size: 12px;
+  }
+  .msDates {
+    gap: 5px;
+  }
+  .msReadout b,
+  .msLift strong {
+    font-size: 17px;
+  }
+  #msRoot .box {
+    padding: 14px;
+  }
+  #msForm input {
+    padding-left: 9px;
+    padding-right: 30px;
+  }
+  #msForm label em {
+    right: 8px;
+  }
+  #msPoint svg {
+    display: none;
+  }
+  .msBrowse button {
+    min-width: 38px;
+  }
+  .msTop h1 {
+    font-size: 25px;
+  }
+  .msReadout strong {
+    font-size: 29px;
+  }
+}

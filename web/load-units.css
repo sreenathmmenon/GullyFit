@@ -1,0 +1,158 @@
+.weightHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+#loadUnit {
+  width: 52px;
+  padding: 0 3px 0 9px;
+  height: 25px;
+  margin: -5px 0 -3px;
+  cursor: pointer;
+  color: var(--lime);
+  background: #24292a;
+  font-size: 13px;
+  font-weight: 750;
+  border-color: #414849;
+  border-radius: 8px;
+}
+#lbEq {
+  font-variant-numeric: tabular-nums;
+  color: #c6cbd4;
+  margin: 0;
+}
+#lbEq:not([hidden]) ~ #origin.quietOrigin {
+  display: none;
+}
+.session #lb.longNumber {
+  font-size: 19px;
+}
+#mix {
+  display: grid;
+  gap: 15px;
+}
+#mix .barControls {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 10px;
+}
+#mix .barControls :is(input, select) {
+  height: 46px;
+}
+#mix .mixPresets {
+  display: flex;
+  gap: 8px;
+}
+#mix .mixPresets button,
+#mix .mixGroup button {
+  flex: 1;
+  background: #292c34;
+  border-radius: 10px;
+  min-height: 43px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 2px;
+}
+#mix .mixPresets [aria-pressed='true'] {
+  background: #323c2d;
+  color: var(--lime);
+  box-shadow: inset 0 0 0 1px #758a56;
+}
+#mix .mixView {
+  padding: 16px 10px 12px;
+  text-align: center;
+  border-radius: 14px;
+  background: #0e0f12;
+}
+#mixResult {
+  font-size: clamp(18px, 5.8vw, 26px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+#mixShaft {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  position: relative;
+}
+#mixShaft:before {
+  content: '';
+  height: 7px;
+  background: linear-gradient(#b8bfc8, #646976);
+  position: absolute;
+  inset-inline: 1%;
+  border-radius: 3px;
+}
+#mixShaft span {
+  width: 31%;
+  border-inline: 5px solid #868e99;
+  height: 19px;
+  position: relative;
+}
+#mixShaft div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+#mixShaft div:first-child {
+  flex-direction: row-reverse;
+}
+#mixShaft i {
+  width: 11px;
+  border-radius: 3px;
+  background: currentColor;
+  box-shadow: inset 0 0 0 0.7px #151821;
+}
+#mix .lb {
+  color: #91c5fa;
+}
+#mix .kg {
+  color: var(--lime);
+}
+#mix .between b {
+  margin-right: auto;
+}
+#mix .mixGroup {
+  display: grid;
+  grid-template-columns: 22px repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+}
+#mix .mixGroup button {
+  color: inherit;
+}
+#mix small {
+  margin: 0;
+  line-height: 1.4;
+}
+@media (max-width: 430px) {
+  #mix .mixGroup {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #mix .mixGroup b {
+    text-align: center;
+  }
+  #mix {
+    gap: 10px;
+  }
+}
+@media (max-width: 380px) {
+  #loadTitle {
+    font-size: 11px;
+  }
+  #loadUnit {
+    width: 44px;
+    padding-left: 5px;
+    height: 23px;
+  }
+  .session #lb.longNumber {
+    font-size: 15px;
+  }
+  .session .measure > div:has(#lb.longNumber:not([hidden])) button {
+    width: 24px;
+  }
+}

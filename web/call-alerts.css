@@ -1,0 +1,173 @@
+/* Coach Check-In Calls (Sarvam Samvaad + In-App Voice Call Fallback) */
+.caWrap {
+  display: grid;
+  gap: 18px;
+}
+.caHero {
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--domain-voice);
+  display: grid;
+  gap: 12px;
+}
+.caHero h2 {
+  margin: 4px 0 6px;
+  font-size: clamp(22px, 3vw, 28px);
+}
+.caHero p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  max-width: 66ch;
+}
+.caGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .caGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.caCard {
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.caCard h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.caForm {
+  display: grid;
+  gap: 12px;
+}
+.caForm > label {
+  color: var(--ink-1) !important;
+  font-weight: 600;
+}
+.caCheck {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink-1) !important;
+  text-align: left;
+}
+.caCheck input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+}
+.caDays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.caDay {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 650;
+}
+.caDay.on {
+  background: var(--ink-1);
+  color: var(--surface-0);
+  border-color: var(--ink-1);
+}
+.caBriefBox {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
+  display: grid;
+  gap: 6px;
+}
+.caBriefBox p {
+  margin: 0;
+  color: var(--ink-1);
+  line-height: 1.5;
+}
+.caStatusNote {
+  padding: 10px 12px;
+  border-radius: var(--r-xs);
+  background: rgba(37, 99, 166, 0.1);
+  border-left: 3px solid var(--domain-recovery);
+  font-size: 13px;
+  color: var(--ink-1);
+}
+.caLogRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.caLogRow b {
+  display: block;
+  font-size: 13.5px;
+  text-transform: capitalize;
+}
+.caLogRow small {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+.caCallModal {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.caAvatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.14);
+  border: 2px solid var(--domain-voice);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.caAvatar span {
+  width: 5px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--domain-voice);
+}
+.caAvatar span:nth-child(2) {
+  height: 32px;
+}
+.caPrompt {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink-1);
+}
+.caChoices {
+  display: grid;
+  gap: 8px;
+}

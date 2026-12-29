@@ -1,0 +1,240 @@
+#workoutBar:not([hidden]) {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 22;
+  background: #151719;
+  border-block: 1px solid #323730;
+  box-shadow: 0 5px 16px #0003;
+}
+html:has(#workoutBar:not([hidden])) {
+  scroll-padding-top: 82px;
+}
+#workoutBar button {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+#workoutBar .wbTitle {
+  min-width: 0;
+  flex: 1;
+}
+#workoutBar :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#workoutBar strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+#workoutBar small {
+  font-size: 13px;
+  font-weight: 650;
+  color: #c0c6cd;
+}
+#workoutBar .wbTime {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+  line-height: 1.4;
+}
+#wbBreak,
+#workoutBar #wbBreak[hidden] + small {
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 800;
+}
+#workoutBar .wbGo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--lime);
+  border-radius: 24px;
+  padding: 10px 16px;
+  color: #0e1307;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.wbRing {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  flex: none;
+}
+.wbRing svg {
+  grid-area: 1/1;
+}
+.wbRing svg:first-child {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #363b36;
+  stroke-width: 3;
+  transform: rotate(-90deg);
+}
+.wbRing svg:first-child circle + circle {
+  stroke: var(--lime);
+  stroke-linecap: round;
+}
+.session .heading .wbLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.session .heading .wbBrowse {
+  border-radius: 24px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 15px;
+  font-size: 13px;
+  gap: 7px;
+  display: flex;
+  align-items: center;
+}
+.session .wbBrowse svg {
+  width: 18px;
+}
+@media (max-width: 700px) {
+  .session .heading .wbLeft {
+    gap: 8px;
+  }
+  .session .heading .wbBrowse {
+    padding: 0;
+  }
+  .session .heading .wbBrowse span,
+  .session .wbLeft .link svg,
+  #workoutBar .wbGo span,
+  #wbStep span {
+    display: none;
+  }
+  #workoutBar button {
+    gap: 9px;
+    min-height: 61px;
+  }
+  #workoutBar strong {
+    font-size: 15px;
+  }
+  #workoutBar small {
+    font-size: 12px;
+  }
+  #wbBreak,
+  #workoutBar #wbBreak[hidden] + small {
+    font-size: 14px;
+  }
+  #workoutBar .wbGo {
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    margin-left: 0;
+  }
+  .wbRing {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 370px) {
+  .session .heading .wbLeft {
+    gap: 5px;
+  }
+  .session .heading .wbBrowse {
+    min-height: 34px;
+    min-width: 34px;
+  }
+  .session .heading .wbLeft .link {
+    font-size: 12px;
+  }
+  .session .heading .clock {
+    gap: 1px;
+  }
+  .session .heading .watch {
+    padding-inline: 0;
+    font-size: 12px;
+    gap: 1px;
+  }
+  .session .heading .primary {
+    padding-inline: 10px;
+  }
+  #workoutBar button {
+    gap: 6px;
+  }
+  .wbRing {
+    width: 29px;
+    height: 29px;
+  }
+  .wbRing svg + svg {
+    width: 15px;
+  }
+  #workoutBar .wbGo {
+    width: 27px;
+    height: 27px;
+  }
+}
+.wbReference {
+  margin: 16px 0 20px;
+  border: 1px solid #3b4932;
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(130deg, #232b1b, #1c201b);
+}
+.wbReference h3 {
+  margin: 0;
+  color: var(--lime);
+  font-size: 17px;
+}
+.wbReference ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.wbReference li {
+  display: grid;
+  gap: 2px;
+  padding: 0 14px 0 0;
+  border-right: 1px solid #ffffff26;
+}
+.wbReference li:last-child {
+  border: 0;
+}
+.wbReference li strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+}
+.wbReference small {
+  display: block;
+  color: #c5cbbf;
+  font-size: 12px;
+}
+.wbReference p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.wbReference + #chart {
+  margin-top: 0;
+}
+@media (max-width: 540px) {
+  .wbReference {
+    padding: 13px;
+  }
+  .wbReference li {
+    flex: 1 0 37%;
+    padding: 0;
+  }
+  .wbReference li:nth-child(2n) {
+    border: 0;
+  }
+}
+#atWeight > .link {
+  margin-right: 16px;
+}

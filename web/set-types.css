@@ -1,0 +1,381 @@
+dialog:has(#dsBox) {
+  width: min(96%, 580px);
+  max-height: 94dvh;
+  padding: 20px;
+  background: #141519;
+}
+dialog:has(#dsBox) > .between {
+  margin-bottom: 6px;
+}
+dialog:has(#dsBox) h2 {
+  font-size: 22px;
+}
+#dsBox {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dsTitle,
+.dsMode,
+.dsTools,
+.dsLast,
+#dsResult,
+#dsExtend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dsTitle {
+  color: var(--lime);
+}
+.dsTitle small {
+  white-space: nowrap;
+}
+#dsBox p,
+#dsHint,
+.dsPrior {
+  font-size: 13px;
+  line-height: 1.42;
+  margin: 9px 0;
+  color: var(--sub);
+}
+.dsPrior {
+  color: #cabfff;
+}
+.dsMode {
+  border-radius: 14px;
+  padding: 4px;
+  gap: 3px;
+  background: #090b0e;
+  margin: 14px 0 9px;
+}
+.dsMode button {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 6px 9px;
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 13px;
+  background: transparent;
+  border-radius: 10px;
+}
+.dsMode button[aria-pressed='true'] {
+  color: white;
+  background: #34373e;
+}
+.dsLast {
+  background: #22242a;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  gap: 4px 12px;
+}
+.dsLast span {
+  color: var(--sub);
+}
+#dsBox .link {
+  font-size: 13px;
+  min-height: 42px;
+}
+.dsColumns,
+.dsRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1.4fr) minmax(0, 1fr) minmax(58px, 1fr) 36px;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+.dsColumns {
+  margin: 17px 0 0;
+  color: var(--sub);
+  font-size: 12px;
+  padding-bottom: 6px;
+}
+.dsRow {
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+.dsRow input,
+.dsRow select,
+.dsRow button {
+  width: 100%;
+  min-width: 0;
+  padding: 0 4px;
+  height: 46px;
+  border-radius: 11px;
+  margin: 0;
+  font-size: 17px;
+  text-align: center;
+}
+.dsRow select {
+  padding-left: 5px;
+}
+.dsRow b {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.dsRow small {
+  display: block;
+  font-size: 11px;
+  color: #c5b8ff;
+}
+.dsRow:first-child small {
+  color: var(--lime);
+}
+.dsRow button {
+  background: transparent;
+  color: var(--sub);
+}
+.dsTools {
+  justify-content: flex-end;
+}
+#dsAdd {
+  margin-right: auto;
+}
+#dsReset {
+  color: var(--sub);
+}
+.dsCommit {
+  background: #141519;
+  position: sticky;
+  bottom: -20px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+#dsResult {
+  font-size: 14px;
+  min-height: 32px;
+  margin: 0 0 6px;
+  flex-wrap: wrap;
+}
+#dsResult.dsInvalid {
+  color: #ffcca0;
+  font-size: 13px;
+}
+#dsExtend {
+  justify-content: start;
+  padding: 7px 0 13px;
+  font-size: 13px;
+}
+#dsExtend input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: var(--lime);
+}
+#dsBox [hidden] {
+  display: none;
+}
+#dsSave {
+  min-height: 48px;
+}
+.dsReceipt {
+  background: #23282a;
+  padding: 10px 13px;
+  margin-top: 12px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.dsReceipt .link {
+  min-height: 42px;
+}
+.dsReceipt small {
+  display: block;
+  color: var(--sub);
+}
+.dsType {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.dsType select {
+  padding: 6px 10px;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  font-size: 14px;
+}
+@media (max-width: 470px) {
+  dialog:has(#dsBox) {
+    padding: 14px;
+  }
+  .dsCommit {
+    bottom: -14px;
+  }
+  .dsColumns,
+  .dsRow {
+    gap: 5px;
+    grid-template-columns: 32px minmax(0, 1.35fr) minmax(0, 1fr) 60px 33px;
+  }
+  .dsMode button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .dsRow input,
+  .dsRow select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .dsColumns,
+  .dsRow {
+    gap: 3px;
+    grid-template-columns: 30px minmax(0, 1.35fr) minmax(0, 1fr) 53px 30px;
+  }
+  .dsRow input {
+    padding: 0 2px;
+  }
+}
+@media (max-height: 750px) {
+  .dsCommit {
+    position: static;
+  }
+}
+
+.dsStart {
+  display: flex;
+  min-height: 42px;
+  gap: 6px;
+  font-size: 13px;
+  color: #c3b8ff;
+  margin: 4px auto 0;
+}
+.dsLabels summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 10px 0;
+  color: #c3b8ff;
+}
+.dsLabels:has(select) {
+  margin: 5px 0 0;
+}
+#dsResult.dsInvalid {
+  color: #e2c7ab;
+}
+
+@media (max-height: 680px) {
+  .dsRow {
+    padding: 5px 0;
+  }
+  #dsBox p {
+    margin: 4px 0;
+  }
+  .dsMode {
+    margin: 8px 0 5px;
+  }
+  .dsColumns {
+    margin-top: 9px;
+  }
+  .dsLast {
+    padding: 5px 8px;
+    margin: 7px 0;
+  }
+  .dsLast span {
+    font-size: 11px;
+  }
+}
+
+.dsQuick summary {
+  font-size: 13px;
+  color: #c3b8ff;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 10px 0;
+}
+.dsQuick input {
+  margin-top: 6px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+}
+.dsQuick label {
+  font-size: 13px;
+}
+#dsError {
+  display: block;
+  color: #ffcca0;
+  margin: 5px 0;
+}
+.dsColumns {
+  margin-top: 4px;
+}
+.dsLast {
+  gap: 2px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 7px 12px;
+  margin-bottom: 4px;
+}
+.dsLast span,
+.dsLast b {
+  grid-column: 1;
+}
+.dsLast button {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.dsTitle small {
+  color: var(--lime);
+}
+
+#dsBox .dsQuick[open] ~ * {
+  display: none;
+}
+#dsLineSummary {
+  display: block;
+  color: var(--lime);
+  font-size: 14px;
+  margin: 16px 0;
+}
+#dsLineSummary:empty,
+#dsError:empty {
+  display: none;
+}
+#dsParse {
+  margin: 12px 0 4px;
+}
+.historyRow.dsHistory {
+  display: block;
+}
+.historyRow.dsHistory > span {
+  max-width: 100%;
+  text-align: left;
+  margin-top: 8px;
+}
+.dsHistory .dsLineItem {
+  max-width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--fg);
+}
+.dsLineItem + .dsLineItem {
+  border-top: 1px solid var(--border);
+}
+.dsHistory .dsLineItem i {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--sub);
+}
+.dsLineItem strong {
+  background: #302b46;
+  color: #d7ccff;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 12px;
+}

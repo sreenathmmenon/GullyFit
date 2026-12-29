@@ -1,0 +1,192 @@
+.rkOptions {
+  margin-top: 10px;
+  background: #111316;
+  border: 1px solid #32353b;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.rkOptions summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 46px;
+  padding: 9px 12px;
+  line-height: 1.35;
+  font-size: 14px;
+  list-style: none;
+}
+.rkOptions summary::-webkit-details-marker {
+  display: none;
+}
+.rkOptions summary b {
+  flex: 1;
+}
+.rkOptions summary span {
+  font-size: 12px;
+  color: #c9bdff;
+  font-weight: 650;
+}
+.rkOptions summary:after {
+  content: '+';
+  color: #c9bdff;
+  margin-left: auto;
+  font-size: 16px;
+}
+.rkOptions[open] > summary:after,
+.rkEdit[open] > summary:after {
+  content: '−';
+}
+.rkInner {
+  padding: 5px 12px 12px;
+}
+.rkInner label,
+.rkEdit > span {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  margin: 4px 0 10px;
+}
+.rkInner select,
+.rkInner textarea,
+.rkInner input[type='number'] {
+  margin-top: 6px;
+  width: 100%;
+  font-size: 16px;
+  min-height: 42px;
+  padding: 9px;
+  background: #1d2025;
+}
+.rkInner .nextCheck {
+  display: flex;
+  color: var(--fg);
+  min-height: 42px;
+  margin: 5px 0;
+  align-items: center;
+  gap: 8px;
+}
+.rkInner .nextCheck input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.rkMode,
+.rkActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rkMode button,
+.rkActions button {
+  flex: 1 0 80px;
+  font-size: 13px;
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 5px;
+}
+.rkMode button {
+  background: #25282d;
+}
+.rkMode button[aria-pressed='true'] {
+  background: #d0fc79;
+  color: #101112;
+}
+.rkEdit {
+  border-top: 1px solid var(--border);
+}
+.rkEdit > summary {
+  padding-left: 0;
+  color: var(--sub);
+  font-weight: 650;
+  font-size: 13px;
+}
+.rkDiscs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 9px;
+}
+.rkDiscs label {
+  margin: 0;
+}
+.rkDiscs input {
+  text-align: center;
+}
+.rkActions {
+  margin: 10px 0;
+}
+.rkInner small,
+.rkProof small,
+.rkPlan small {
+  font-weight: 450;
+  display: block;
+  line-height: 1.45;
+  font-size: 13px;
+  color: var(--sub);
+  margin: 3px 0 0;
+}
+.rkInner [data-rk-msg] {
+  color: #d1c5ff;
+}
+.rkProof,
+.rkPlan {
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 14px;
+  line-height: 1.35;
+  background: #23291e;
+  color: var(--lime);
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.rkProof:has(.rkBad),
+.rkPlan:has(.rkBad) {
+  background: #31261e;
+}
+.rkBad {
+  color: #ffcca2;
+}
+.rkProof .link,
+.rkPlan .link {
+  font-size: 14px;
+  min-height: 40px;
+  text-align: left;
+}
+.rkProof > div + div,
+.rkPlan > div + div {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.rkPlan {
+  grid-column: 1/-1;
+  width: 100%;
+  text-align: left;
+}
+.rkPlan small,
+.rkProof small {
+  color: #d5d8cf;
+}
+.rkOptions summary:focus-visible {
+  outline-offset: -4px;
+}
+#gfNext .gfLift:last-child {
+  margin-bottom: 14px;
+}
+#gfNext :is(button, input, select, textarea, summary) {
+  scroll-margin-bottom: 102px;
+}
+@media (max-width: 360px) {
+  .rkOptions summary {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rkOptions summary span {
+    font-size: 11px;
+  }
+  .rkMode,
+  .rkActions {
+    gap: 4px;
+  }
+}

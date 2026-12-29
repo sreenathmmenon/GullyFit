@@ -1,0 +1,136 @@
+dialog:has(#ldPanel) {
+  width: min(94%, 502px);
+  padding: 22px;
+  max-height: 94dvh;
+}
+#ldPanel {
+  display: grid;
+  gap: 13px;
+}
+#ldPanel .ldHead {
+  padding: 18px;
+  background: linear-gradient(135deg, #242831, #202228);
+  border: 1px solid #393e47;
+  border-radius: 16px;
+}
+.ldHead > div:first-child,
+.ldList > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ldHead > div:first-child > span {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--lime);
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+#ldPanel h3 {
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+#ldPanel p {
+  font-size: 14px;
+  color: #c7cbd4;
+  margin: 10px 0 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#ldPanel small {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #bec2ce;
+  display: block;
+}
+#ldPanel input {
+  width: 100%;
+  font-size: 16px;
+  min-height: 48px;
+  margin: 7px 0;
+}
+#ldPanel label {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+  margin: 12px 0;
+}
+#ldPanel button {
+  min-height: 44px;
+  font-size: 14px;
+}
+#ldPanel output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0;
+  background: #111316;
+  border: 1px solid #3b4048;
+  border-radius: 12px;
+  font:
+    700 clamp(22px, 5.8vw, 31px)/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.075em;
+  padding: 20px 6px;
+  color: var(--lime);
+  user-select: text;
+}
+#ldCode,
+#ldCheck {
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-family: ui-monospace, monospace;
+}
+#ldPanel .ldList h3 {
+  font-size: 15px;
+  color: var(--sub);
+}
+#ldPanel .ldList > div {
+  border-top: 1px solid #ffffff13;
+  padding: 10px 0;
+}
+.ldList > div > div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#ldTime {
+  font-variant-numeric: tabular-nums;
+}
+#ldPanel .ldHow {
+  border-top: 1px solid #ffffff14;
+  padding-top: 9px;
+}
+#ldPanel summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 2.4;
+}
+@media (max-width: 375px) {
+  dialog:has(#ldPanel) {
+    padding: 14px;
+  }
+  #ldPanel .ldHead {
+    padding: 12px;
+  }
+  #ldPanel h3 {
+    font-size: 19px;
+  }
+  #ldPanel output {
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+  #ldPanel button {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}
+
+#err.ldSuccess {
+  color: var(--lime);
+}

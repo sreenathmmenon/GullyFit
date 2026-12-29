@@ -1,0 +1,184 @@
+/* Phase 3: Compassionate Habit Strength & Daily Readiness OS */
+.hbCard {
+  margin: 14px 0 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+  transition: opacity 0.15s;
+}
+.hbCard.hbBusy {
+  opacity: 0.65;
+}
+.hbTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hbTop > div {
+  display: grid;
+  gap: 2px;
+}
+.hbEyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  font-weight: 800;
+}
+.hbTop strong {
+  font-size: 16px;
+}
+.hbTop small {
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.hbRest {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #121317;
+  color: var(--sub);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.hbRest.on {
+  border-color: rgba(130, 218, 255, 0.5);
+  background: rgba(130, 218, 255, 0.14);
+  color: #8ce0ff;
+}
+.hbReadiness {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.hbFeel {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #121317;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.hbFeel b {
+  font-size: 13px;
+  color: var(--fg);
+}
+.hbFeel small {
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.hbFeel.on {
+  border-color: var(--lime);
+  background: rgba(192, 250, 86, 0.12);
+}
+.hbFeel.on b {
+  color: var(--lime);
+}
+.hbGentle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(192, 250, 86, 0.08);
+  border: 1px solid rgba(192, 250, 86, 0.25);
+  font-size: 13px;
+}
+.hbGentle.ok {
+  background: rgba(130, 218, 255, 0.08);
+  border-color: rgba(130, 218, 255, 0.28);
+  color: #bceeff;
+}
+.hbRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hbChip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #121317;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 650;
+  gap: 6px;
+}
+.hbChip svg {
+  width: 14px;
+  height: 14px;
+}
+.hbChip.on {
+  background: var(--lime);
+  color: #101214;
+  border-color: var(--lime);
+}
+.hbProgress {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.hbStage {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(192, 250, 86, 0.14);
+  color: var(--lime);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.hbSub {
+  color: var(--sub);
+  font-size: 13.5px;
+}
+.hbAutoTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: #121317;
+  overflow: hidden;
+}
+.hbAutoFill {
+  height: 100%;
+  background: linear-gradient(90deg, #8ce0ff, var(--lime));
+  border-radius: 999px;
+}
+.hbBars {
+  display: grid;
+  gap: 8px;
+}
+.hbBar {
+  display: grid;
+  grid-template-columns: 140px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.hbBar meter {
+  width: 100%;
+  height: 8px;
+}
+.hbBar b {
+  text-align: right;
+  color: var(--lime);
+}
+.hbNote {
+  color: var(--sub);
+  font-size: 12.5px;
+}
+@media (max-width: 560px) {
+  .hbReadiness {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hbBar {
+    grid-template-columns: 118px 1fr 40px;
+  }
+}

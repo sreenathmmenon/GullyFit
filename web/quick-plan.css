@@ -1,0 +1,411 @@
+.qpControls,
+.qpSummary,
+.qpLine,
+.qpTimes,
+.qpTotal,
+.qpParts,
+.qpMissing > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qpControls {
+  margin: 18px 0 14px;
+  flex-wrap: wrap;
+}
+.qpSelect {
+  position: relative;
+  min-width: 0;
+  display: block;
+}
+.qpSelect select {
+  font-weight: 650;
+  font-size: 14px;
+  margin: 0 !important;
+  field-sizing: content;
+  background: #181a1e;
+  border: 1px solid #3b3d43;
+  appearance: none;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 9px 35px 9px 14px;
+  cursor: pointer;
+}
+.qpSelect svg {
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  color: var(--sub);
+}
+.qpClock,
+.qpShuffle {
+  color: #d3d5db;
+  font-weight: 650;
+  min-height: 44px;
+  font-size: 14px;
+  gap: 7px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.qpClock:hover,
+.qpShuffle:hover,
+.qpClock.qpOn {
+  background: #242b1c;
+  color: var(--lime);
+}
+.qpClock {
+  border: 1px solid #40424a;
+}
+.qpShuffle {
+  margin-left: auto;
+}
+.qpControls .qpReset {
+  font-size: 13px;
+  color: var(--sub);
+}
+.qpSummary {
+  justify-content: space-between;
+  margin: -10px 0 4px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.qpSummary button.link {
+  color: var(--lime);
+  font-size: 14px;
+  text-align: left;
+  min-height: 42px;
+}
+.qpSummary svg {
+  width: 16px;
+  flex: none;
+}
+.qpSummary > span {
+  white-space: nowrap;
+}
+.qpMissing {
+  padding: 24px;
+  background: #181a1e;
+  border-radius: 18px;
+}
+.qpMissing h2 {
+  font-size: 22px;
+}
+.qpMissing > div {
+  flex-wrap: wrap;
+}
+.qpMissing button {
+  font-size: 14px;
+  padding: 0 14px;
+  min-height: 44px;
+}
+dialog:has(.qpSheet) {
+  width: min(94%, 475px);
+  background: #151619;
+}
+.qpSheet {
+  font-variant-numeric: tabular-nums;
+}
+.qpSheet small {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.qpSheet .wide {
+  margin-top: 15px;
+}
+.qpSheet p {
+  font-size: 14px;
+}
+.qpTotal,
+.qpLine {
+  justify-content: space-between;
+}
+.qpLine {
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.qpSheet h3 {
+  margin: 24px 0 4px;
+}
+.qpLine b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.qpTotal strong {
+  font-size: 32px;
+}
+.qpTotal span,
+#qpFeedback {
+  color: var(--lime);
+  font-weight: 650;
+  font-size: 15px;
+}
+.qpParts {
+  gap: 3px;
+  margin: 16px 0 10px;
+}
+.qpParts i {
+  height: 8px;
+  border-radius: 2px;
+  background: #808592;
+}
+.qpParts i:nth-child(2) {
+  background: #81d8fe;
+}
+.qpParts i:nth-child(3) {
+  background: var(--lime);
+}
+.qpParts i:nth-child(4) {
+  background: #b4a4ff;
+}
+.qpTimes {
+  gap: 6px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.qpTimes button {
+  background: #2c2e35;
+  border-radius: 10px;
+  min-height: 44px;
+  flex: 1 1 64px;
+  font-size: 13px;
+  padding: 4px;
+}
+#qpTime {
+  font-size: 28px;
+  text-align: center;
+  padding: 14px;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  color-scheme: dark;
+}
+.qpActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.qpActions .cpOpen {
+  color: var(--lime);
+  font-size: 14px;
+  font-weight: 700;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.qpActions .qpClock {
+  order: -1;
+}
+.qpActions svg {
+  width: 18px;
+}
+.qpControls .qpReset {
+  min-height: 42px;
+  min-width: 40px;
+  justify-content: center;
+}
+@media (max-width: 930px) {
+  .qpControls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 5px;
+    margin: 12px 0 5px;
+  }
+  .qpSelect select {
+    field-sizing: fixed;
+    width: 100%;
+    font-size: 13px;
+    padding: 6px 21px 6px 11px;
+    border-radius: 10px;
+  }
+  .qpSelect svg {
+    right: 6px;
+    width: 13px;
+  }
+  .qpActions {
+    grid-column: 1/-1;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .qpActions button,
+  .qpActions .cpOpen {
+    font-size: 13px;
+    padding: 0 4px;
+    min-height: 42px;
+  }
+  .qpActions .qpClock {
+    order: 0;
+    border: none;
+    color: var(--sub);
+  }
+  .qpActions .qpShuffle {
+    margin-left: auto;
+    min-width: 42px;
+  }
+  .qpShuffle span {
+    display: none;
+  }
+  .qpSummary {
+    margin: -1px 0 6px;
+  }
+  .qpSummary > span {
+    display: none;
+  }
+  .qpSummary button.link {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 13px;
+    min-height: 38px;
+    padding: 4px 8px;
+    background: #1d221a;
+    border-radius: 10px;
+  }
+  .qpSummary button span {
+    flex: 1;
+  }
+  .today:has(.qpControls) .dateHead {
+    margin: 13px 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .today:has(.qpControls) .calendarStrip {
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  .qpControls ~ .boardMain .feature {
+    min-height: 262px;
+  }
+  .qpControls ~ .boardMain .heroContent {
+    padding: 18px 16px;
+  }
+  .qpControls ~ .boardMain .heroContent h2 {
+    font-size: clamp(41px, 12.5vw, 60px);
+  }
+  .qpControls ~ .boardMain .heroContent .actions {
+    margin-top: 16px;
+  }
+  .qpControls ~ .boardMain .heroContent .facts {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 370px) {
+  .qpControls {
+    gap: 4px;
+  }
+  .qpSelect select {
+    font-size: 12px;
+    padding-left: 6px;
+    padding-right: 13px;
+  }
+  .qpSelect svg {
+    width: 11px;
+    right: 4px;
+  }
+  .qpActions {
+    gap: 3px;
+  }
+  .qpActions button,
+  .qpActions .cpOpen {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 2px;
+  }
+  .qpActions svg {
+    width: 16px;
+  }
+  .qpActions .qpShuffle,
+  .qpControls .qpReset {
+    min-width: 36px;
+  }
+  .qpSheet .qpTimes button {
+    flex-basis: 42%;
+  }
+  .today:has(.qpControls) .dateHead .kicker {
+    max-width: 86px;
+  }
+  .qpControls ~ .boardMain .feature {
+    min-height: 220px;
+  }
+  .qpControls ~ .boardMain .heroContent .facts {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+
+.qpDeadline {
+  background: #21251d;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+}
+.qpDeadline strong {
+  color: var(--lime);
+}
+.qpDeadline #qpGap {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.qpDeadline div:last-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 15px;
+  justify-content: space-between;
+}
+.qpDeadline .link {
+  min-height: 44px;
+  font-size: 13px;
+}
+.qpDeadline #qpDetach {
+  color: var(--sub);
+}
+@media (max-width: 420px) {
+  .today .qpControls ~ .boardMain .heroContent .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+  .today .qpControls ~ .boardMain .heroContent .actions button {
+    font-size: 13px;
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .today .qpControls ~ .boardMain .heroContent .actions button svg {
+    width: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .today .qpControls ~ .boardMain .heroContent .actions button {
+    font-size: 12px;
+  }
+  .qpControls ~ .boardMain .heroContent .actions {
+    margin-top: 12px;
+  }
+  .qpControls ~ .boardMain .heroContent {
+    padding: 14px;
+  }
+  .qpControls ~ .boardMain .heroContent h2 {
+    font-size: 39px;
+  }
+  .qpControls ~ .boardMain .heroContent .facts span {
+    font-size: 11px;
+  }
+}
+
+.dayNext .qpReturn {
+  margin-top: 6px;
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: #d7dbe2;
+}

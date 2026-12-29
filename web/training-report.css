@@ -1,0 +1,283 @@
+#rp {
+  max-width: 1020px;
+  margin: auto;
+}
+#rp [hidden] {
+  display: none !important;
+}
+.rpGrid {
+  display: grid;
+  grid-template-columns: minmax(310px, 0.9fr) minmax(330px, 1.12fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 28px);
+}
+.rpGrid > * {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  margin: 0;
+  padding: clamp(16px, 2vw, 25px);
+}
+.rpTitle,
+.rpTitle small,
+.rpActions,
+.rpPager,
+.rpTick,
+.rpLang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rpTitle {
+  margin: 10px 0 22px;
+  flex-wrap: wrap;
+}
+.rpTitle small {
+  justify-content: start;
+}
+.rpTitle svg {
+  color: var(--lime);
+}
+#rp legend {
+  float: left;
+  width: 100%;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 14px;
+}
+.rpDates,
+#rpPicker {
+  clear: both;
+}
+.rpDates {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px;
+}
+#rp label {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+#rp select,
+#rp input[type='date'] {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  background-color: #101113;
+  border-radius: 10px;
+  min-height: 44px;
+  border: 1px solid #3d4147;
+  padding: 4px 8px;
+  font: inherit;
+}
+.rpDates select,
+.rpDates input {
+  display: block;
+  margin-top: 6px;
+}
+#rp summary {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--lime);
+  padding: 13px 0;
+  cursor: pointer;
+}
+#rpRows {
+  max-height: 225px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#rpRows label {
+  padding: 9px 6px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.rpTick {
+  min-height: 43px;
+  justify-content: start;
+  cursor: pointer;
+}
+#rp .rpTick input {
+  width: 19px;
+  height: 19px;
+  min-height: 19px;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+.rpTick:has(:disabled) {
+  opacity: 0.55;
+}
+.rpOptions {
+  padding: 9px 0;
+  border-block: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 9px;
+}
+.rpOptions label:last-child {
+  grid-column: 1/-1;
+}
+.rpLang {
+  margin: 15px 0 9px;
+}
+#rp .rpLang select {
+  width: 54%;
+}
+.rpNote {
+  padding-top: 13px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.rpPreview {
+  background: linear-gradient(145deg, #292e30, #181a1d 65%);
+  padding-top: 12px;
+  padding-bottom: 6px;
+}
+.rpPager {
+  margin: 0 0 12px;
+}
+.rpPager button {
+  height: 44px;
+  width: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #111316;
+  color: var(--lime);
+}
+.rpPager label {
+  flex: 1;
+  text-align: center;
+}
+#rp .rpPager select {
+  max-width: 270px;
+  text-align: center;
+  background: transparent;
+  border-color: transparent;
+}
+.rpFrame {
+  min-height: 124px;
+  position: relative;
+}
+#rpPaper {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 7px 21px #0005;
+}
+#rpEmpty {
+  padding: 14px;
+}
+#rpAlt {
+  font-size: 14px;
+}
+.rpActions {
+  margin: 17px 0 3px;
+}
+.rpActions button {
+  flex: 1;
+  min-height: 48px;
+  padding: 8px;
+  font-size: 14px;
+}
+#rpMessage:not(:empty) {
+  display: block;
+  font-size: 14px;
+  margin: 10px 0;
+  color: var(--lime);
+}
+#rp button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#rpAccessible summary {
+  color: var(--sub);
+}
+@media (max-width: 735px) {
+  .rpGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rpTitle {
+    display: block;
+    margin: 8px 0 15px;
+  }
+  .rpTitle small {
+    margin-top: 6px;
+  }
+  .rpTick {
+    min-height: 44px;
+  }
+  #rp .rpTick {
+    font-size: 13px;
+  }
+  .rpGrid > * {
+    padding: 14px;
+  }
+  .rpPreview {
+    padding: 9px;
+  }
+  #rp .rpDates input {
+    font-size: 13px;
+  }
+  .rpActions button {
+    font-size: 13px;
+  }
+}
+
+#rp label.rpTick,
+#rp label.rpLang {
+  display: flex;
+}
+#rp label.rpTick:has(input:checked) {
+  color: white;
+}
+#rpEdit {
+  display: none;
+}
+@media (max-width: 735px) {
+  #rpEdit {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+    min-height: 43px;
+  }
+  #rp .rpTitle {
+    display: flex;
+    margin-bottom: 12px;
+  }
+  #rp .rpTitle small {
+    margin: 0;
+  }
+  .rpGrid {
+    gap: 9px;
+  }
+}
+
+#rpFrame {
+  overflow: auto;
+  border-radius: 6px;
+  overscroll-behavior: contain;
+}
+#rpZoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+#rpZoom:focus-visible {
+  outline-offset: -4px;
+}
+#rpZoom[aria-pressed='true'] {
+  min-width: 930px;
+  cursor: zoom-out;
+}
+#rpFrame:has(#rpZoom[aria-pressed='true']) {
+  height: min(75vh, 680px);
+}

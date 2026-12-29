@@ -1,0 +1,229 @@
+.remTotals {
+  margin-top: 16px;
+  border-inline-start: 3px solid #c6baff;
+  padding: 6px 0 6px 14px;
+}
+.remTotals strong {
+  font-size: 13px;
+  color: #d4caff;
+}
+.remTotals div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 4px;
+  font-weight: 800;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.remTotals span {
+  font-size: clamp(14px, 4vw, 19px);
+}
+.remPanel {
+  background: linear-gradient(120deg, #242733, #1b2028);
+  border: 1px solid #414653;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin: 18px 0 12px;
+}
+.remPanel > small:first-child,
+.remHeading small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #cec5ff;
+  text-transform: uppercase;
+}
+.remPanel h3 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.remPanel p,
+#remChoose p {
+  color: #bbc2ca;
+  line-height: 1.45;
+  margin: 6px 0 14px;
+  font-size: 14px;
+}
+.remPanel button {
+  margin: 0;
+}
+.remJump,
+.remHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.remJump {
+  width: 100%;
+  min-height: 54px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.remJump small,
+.remHeading strong,
+.remArrival small,
+#fitResult small {
+  display: block;
+  margin-top: 4px;
+}
+.remJump small {
+  color: var(--lime);
+  font-weight: 750;
+}
+.remSource.link {
+  white-space: normal;
+  text-align: left;
+}
+.remWarn {
+  display: block;
+  font-size: 13px;
+  color: #ffd09d;
+}
+.remHeading strong {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+#remChoose fieldset {
+  border: 1px solid #3f424a;
+  border-radius: 15px;
+  min-inline-size: 0;
+  margin: 14px 0;
+  padding: 4px 12px 6px;
+}
+#remChoose legend {
+  font-size: 16px;
+  font-weight: 800;
+  padding: 0 5px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#remChoose small {
+  font-size: 13px;
+  line-height: 1.45;
+  display: block;
+  color: #bec4d2;
+}
+#remChoose label {
+  margin: 6px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 45px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid #363840;
+  color: #b4bbc5;
+  cursor: pointer;
+  font-size: 14px;
+}
+#remChoose label:has(:checked) {
+  background: #242e23;
+  border-color: #53653c;
+  color: #e3efdc;
+}
+#remChoose label strong {
+  margin-left: auto;
+  text-align: right;
+  font-size: 15px;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+#remChoose label input {
+  height: 19px;
+  min-height: 0;
+  width: 19px;
+  flex: none;
+  margin: 0;
+}
+#remChoose footer {
+  display: block;
+  position: sticky;
+  bottom: -28px;
+  padding: 14px 0;
+  background: #1a1b20;
+  z-index: 1;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+#remChoose footer button {
+  margin: 0;
+}
+.remTime.link {
+  font-size: 13px;
+  color: #d0caff;
+  margin: 0 0 4px;
+  min-height: 40px;
+}
+.apLines:has(+ .remTime) {
+  margin-bottom: 2px;
+}
+.remArrival {
+  padding: 12px 14px;
+  border: 1px solid #4b475c;
+  background: #262335;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.remArrival b {
+  font-size: 16px;
+}
+#remEnd {
+  margin-top: 10px;
+  border: 1px solid #787486;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  width: 100%;
+  min-height: 42px;
+  background: #323044;
+}
+#remEnd[aria-pressed='true'] {
+  color: #e2dfff;
+  border-color: #bbaaff;
+  background: #4c4364;
+}
+#fitResult > small {
+  line-height: 1.45;
+}
+@media (min-width: 850px) {
+  .apAgenda .remTime {
+    grid-column: 1;
+    margin-left: 62px;
+    width: max-content;
+  }
+  .apAgenda .apCard:has(.remTime) .apActions {
+    grid-row: 1/4;
+  }
+}
+@media (max-width: 480px) {
+  #remChoose footer {
+    bottom: -20px;
+  }
+  #remChoose label strong {
+    font-size: 13px;
+  }
+  #remChoose label {
+    padding: 8px;
+    gap: 7px;
+  }
+  .remPanel {
+    padding: 14px;
+  }
+}
+
+#fitConfirm label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#fitDiscard {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--lime);
+}

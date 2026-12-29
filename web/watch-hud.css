@@ -1,0 +1,278 @@
+/* Pure OLED Black (#000000) Watch-Like Live Tracking Display (Watch HUD)
+   Concentric SVG rings, Wake Lock, giant single-thumb steppers, live BLE HR, and PiP mini-watch. */
+
+dialog.oledDialog {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 30px;
+  padding: 18px 18px 20px;
+  width: min(96vw, 420px);
+  max-height: 96dvh;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+}
+dialog.oledDialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+}
+dialog.oledDialog > .between {
+  margin: 0 0 8px;
+}
+dialog.oledDialog > .between h2 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 600;
+}
+dialog.oledDialog .icon {
+  background: #14161b;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.whRoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.whTopBar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.whMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+.whHrBtn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 113, 133, 0.38);
+  background: rgba(251, 113, 133, 0.14);
+  color: #fb7185;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  gap: 5px;
+}
+.whHrBtn[data-live='false'] {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #12141a;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.whDial {
+  position: relative;
+  width: clamp(212px, 58vw, 260px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.whDial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.whDial circle {
+  transition: stroke-dashoffset 260ms var(--ease);
+}
+.whCenter {
+  text-align: center;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+}
+.whPhase {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+.whRoot[data-ready='true'] .whPhase {
+  color: #c0fa56;
+}
+.whClock {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(46px, 12vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+.whSub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.whLift {
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.whLift strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.whLift small {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.whSteppers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.whStep {
+  background: #101216;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.whStep button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  flex: none;
+}
+.whStep button:active {
+  transform: scale(0.92);
+}
+.whVal {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.whVal em {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.56);
+  display: block;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.whConfirm {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  background: #c0fa56;
+  color: #0b0e04;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.whConfirm:disabled {
+  background: #22252d;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.whRestRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.whRestRow button {
+  min-height: 40px;
+  border-radius: 12px;
+  background: #101216;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.whFooter {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.58);
+}
+.whFooter button {
+  color: #c0fa56;
+  font-size: 12px;
+  font-weight: 700;
+}
+.whNote {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #bceeff;
+  min-height: 16px;
+}
+
+/* Floating PiP Mini-Watch */
+body.whMini {
+  margin: 0;
+  background: #000000;
+  color: #ffffff;
+  font: 600 14px/1.3 system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.whMini strong {
+  display: block;
+  font-size: 46px;
+  color: #c0fa56;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.whMini small {
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.whMini .whMiniBtns {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.whMini button {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #14161b;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}

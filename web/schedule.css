@@ -1,0 +1,211 @@
+.schTools {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin: 12px 0 16px;
+}
+.schTools button {
+  min-height: 44px;
+}
+dialog:has(#sch) {
+  width: min(94vw, 570px);
+  max-height: 94dvh;
+}
+#sch [hidden] {
+  display: none !important;
+}
+#sch {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+#sch :is(label, select, input) {
+  min-width: 0;
+  max-width: 100%;
+}
+#sch label {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+}
+#sch select,
+#sch input:not([type='checkbox']) {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  min-height: 46px;
+  margin-top: 5px;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+#sch .schCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-top: 6px;
+}
+#sch .schCheck input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--lime);
+  margin: 0;
+}
+#sch p,
+#sch small {
+  display: block;
+  line-height: 1.48;
+  font-size: 13px;
+  color: #c4c8ca;
+  margin: 8px 0 2px;
+}
+.schDates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 0 10px;
+}
+.schTabs {
+  display: flex;
+  background: #0e0f12;
+  border-radius: 14px;
+  padding: 4px;
+  gap: 2px;
+}
+.schTabs button {
+  flex: 1;
+  min-height: 43px;
+  background: none;
+  border: 0;
+  border-radius: 11px;
+  font-size: 14px;
+  padding: 6px 3px;
+  color: #babec4;
+  white-space: normal;
+}
+.schTabs button[aria-pressed='true'] {
+  background: #2d3036;
+  color: var(--lime);
+}
+#schEffect {
+  border-radius: 14px;
+  background: #101115;
+  margin: 16px 0 14px;
+  padding: 14px 15px;
+  border: 1px solid #35373d;
+  font-size: 15px;
+}
+#schEffect ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: min(32dvh, 300px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#schEffect li {
+  border-top: 1px solid #2f3138;
+  margin: 0;
+  padding: 12px 0 10px;
+  font-size: 15px;
+  line-height: 1.42;
+}
+#schEffect small {
+  margin: 2px 0 0;
+}
+#schEffect .schImpact strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.schNew {
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.schNew s {
+  color: #b6bac2;
+  text-decoration-color: #8f9399;
+}
+#sch .schCaution,
+#schEffect em {
+  display: block;
+  color: #ffcb8b;
+  font-size: 13px;
+  font-style: normal;
+}
+#schManage {
+  margin-top: 8px;
+}
+#schManage summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.schException {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  text-align: left;
+  border: none;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 9px 2px;
+}
+.schException b {
+  color: var(--lime);
+}
+.monthDates button.dayAway span,
+.dayAway:not(.done) span {
+  text-decoration: line-through;
+  text-decoration-color: #dcad7e;
+  text-decoration-thickness: 2px;
+}
+.monthLegend span.awayKey:last-child:before {
+  background: #dcad7e;
+}
+.monthLegend:has(.awayKey) {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.monthLegend span:nth-child(3):before {
+  content: '';
+  background: #b79cff;
+}
+.schAway {
+  border-left: 3px solid #dcad7e;
+  padding-left: 10px;
+}
+@media (max-width: 520px) {
+  .schTools button {
+    flex: 1;
+    font-size: 13px;
+    padding: 8px;
+  }
+  .schTabs button {
+    font-size: 13px;
+  }
+  dialog:has(#sch) {
+    padding: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .schDates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #schEffect {
+    padding: 11px;
+  }
+  #schEffect ol {
+    max-height: 25dvh;
+  }
+  .schTabs button {
+    font-size: 12px;
+  }
+}

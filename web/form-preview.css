@@ -1,0 +1,199 @@
+#fpToggle,
+.fpTools button,
+.fpLinks button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3f4f7;
+  gap: 5px;
+  font-size: 13px;
+  background: transparent;
+  padding: 0;
+  min-height: 40px;
+  font-weight: 700;
+  border: 0;
+}
+#fpToggle {
+  flex: none;
+  width: 49px;
+  height: 50px;
+  border-radius: 13px;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 0;
+  background: #292c32;
+  border: 1px solid #424953;
+}
+#fpToggle[aria-expanded='true'] {
+  color: var(--lime);
+  background: #232b1b;
+  border-color: #596c35;
+}
+#fpToggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+#fpBody[hidden],
+#fpBody [hidden] {
+  display: none;
+}
+#fpBody {
+  margin: 14px 0 0;
+  padding: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #22252b;
+}
+#fpBody button:focus-visible {
+  outline-offset: -3px;
+}
+.fpGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+}
+.fpCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 12px 2px 15px;
+  overflow-wrap: anywhere;
+}
+#fpText {
+  margin: auto 0;
+  line-height: 1.45;
+  font-size: 15px;
+  color: #f0f1f4;
+}
+.fpCopy small {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #d6d9e1;
+}
+.fpLinks,
+.fpTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.fpLinks button {
+  color: var(--lime);
+  text-align: left;
+  margin-top: 3px;
+}
+.fpLinks .fpFull {
+  color: #e4e6ef;
+  min-width: 40px;
+  flex: none;
+}
+.fpLinks svg,
+.fpTools svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.fpDemo {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  background: #181b21;
+}
+.fpStage {
+  position: relative;
+  min-height: 112px;
+  background: #14171e;
+}
+.fpStage > :is(img, video, .movement) {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  object-fit: contain;
+}
+#fpBody .movement > :not(.modelStage),
+#fpBody .modelStage span {
+  display: none;
+}
+#fpBody .modelStage,
+#fpBody .modelStage :is(canvas, img) {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.fpTools {
+  background: #303642;
+}
+.fpTools button {
+  min-width: 40px;
+  flex: 1;
+  border-radius: 0;
+}
+.fpTools #fpRate {
+  color: #e4e9f4;
+  flex: none;
+  border-left: 1px solid #494e59;
+}
+.fpTools #fpRate[aria-pressed='true'] {
+  color: var(--lime);
+  background: #252d1c;
+}
+#fpNote:not(:empty) {
+  padding: 10px;
+  color: #dbdff0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#fpNote .coachPlayer {
+  margin: 0;
+}
+#fpBody:not([hidden]) ~ .liftTools [data-do='listen'] {
+  display: none;
+}
+@media (max-width: 550px) {
+  #fpBody {
+    margin-top: 10px;
+  }
+  .fpCopy {
+    padding: 9px 6px 0 11px;
+  }
+  #fpText {
+    font-size: 14px;
+    line-height: 1.36;
+  }
+  .fpStage {
+    min-height: 97px;
+  }
+  .fpTools button,
+  .fpLinks button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #fpToggle {
+    height: 46px;
+    width: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .fpGrid {
+    grid-template-columns: minmax(0, 41%) minmax(0, 1fr);
+  }
+  .fpTools #fpPlay svg {
+    display: none;
+  }
+  #fpBody .fpLinks button {
+    font-size: 12px;
+  }
+  .fpLinks .fpFull {
+    min-width: 34px;
+  }
+  .fpCopy {
+    padding: 8px 4px 0 8px;
+  }
+}
+
+.fpStage {
+  overflow: hidden;
+}
+.fpStage video {
+  min-height: 0;
+}

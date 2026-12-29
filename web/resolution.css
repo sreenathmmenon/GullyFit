@@ -1,0 +1,69 @@
+/* 66-Day Resolution Contract (WOOP), Minimum Viable Floor, Milestone Letters & Hybrid Weekly Brief */
+.rsCard {
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rsCard h2,
+.rsCard h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.rsRescue {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border-left: 2.5px solid var(--domain-kinetic);
+}
+.rsMilestone {
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: rgba(85, 60, 123, 0.08);
+  border: 1px solid rgba(85, 60, 123, 0.24);
+  display: grid;
+  gap: 6px;
+}
+.rsForm {
+  display: grid;
+  gap: 10px;
+}
+.rsForm label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.rsForm input,
+.rsForm select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+}
+.rsBriefList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.rsRec {
+  padding: 10px 12px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  border-left: 2.5px solid var(--domain-voice);
+  font-size: 13.5px;
+  color: var(--ink-1);
+}

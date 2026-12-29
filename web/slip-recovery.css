@@ -1,0 +1,103 @@
+/* Slip-Recovery Bounce-Back Card & 66-Day Automaticity Journey Map */
+.srCard {
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--domain-recovery);
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.srCard h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+.srCard p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.srGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.srGrid .srBtn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.srBtn {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-2);
+  color: var(--ink-1);
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  justify-items: start;
+}
+.srBtn:hover {
+  border-color: var(--domain-kinetic);
+}
+.srBtn b {
+  font-size: 13.5px;
+}
+.srBtn small {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.jmCard {
+  border-left-color: var(--domain-voice);
+}
+.jmGrid {
+  display: grid;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  gap: 5px;
+  max-width: 680px;
+}
+@media (max-width: 640px) {
+  .jmGrid {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+}
+.jmDot {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  display: block;
+}
+.jmDot.active {
+  background: var(--domain-kinetic);
+  border-color: var(--domain-kinetic);
+}
+.jmDot.rest {
+  background: var(--domain-recovery);
+  border-color: var(--domain-recovery);
+}
+.jmDot.today {
+  background: var(--ink-1);
+  border-color: var(--ink-1);
+}
+.jmDot.open {
+  background: var(--hairline);
+}
+.jmLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.jmLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.jmLegend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}

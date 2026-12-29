@@ -1,0 +1,780 @@
+.quickLog .tmLaunch svg,
+.tmLaunch svg {
+  background: #293545;
+  color: #a0ceff;
+}
+.trLinks .tmLaunch {
+  grid-column: 1/-1;
+  background: var(--panel);
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+}
+.trLinks .tmLaunch svg {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.tmLaunch small {
+  display: block;
+  margin-top: 3px;
+}
+.tmPage {
+  max-width: 1020px;
+  margin: auto;
+  font-variant-numeric: tabular-nums;
+}
+.tmHeading,
+.tmLine,
+.tmRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.tmHeading {
+  margin: 4px 0 18px;
+}
+.tmHeading span {
+  display: flex;
+  gap: 7px;
+  color: var(--sub);
+  align-items: center;
+}
+.tmColumns {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.tmColumns > * {
+  min-width: 0;
+}
+.tmColumns .box {
+  margin: 0 0 14px;
+  padding: 22px;
+}
+.tmColumns label,
+.tmColumns small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sub);
+  display: block;
+}
+.tmColumns :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #393d46;
+  background: #101214;
+  border-radius: 12px;
+  margin-top: 5px;
+}
+.tmColumns .tmLine :is(select, input) {
+  width: auto;
+  max-width: 54%;
+  margin: 0;
+  min-height: 40px;
+  font-size: 14px;
+}
+.tmColumns h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.tmPick,
+.tmConfig {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1.3fr;
+  margin: 16px 0;
+}
+.tmPick > *,
+.tmConfig > * {
+  min-width: 0;
+}
+.tmFace {
+  position: relative;
+  isolation: isolate;
+  width: min(254px, 76%);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  margin: 12px auto 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #262e22, #131617 75%);
+}
+.tmFace svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 5;
+  stroke: #35393b;
+}
+#tmRing {
+  stroke: var(--lime);
+  stroke-linecap: round;
+}
+.tmFace strong {
+  display: block;
+  font-size: clamp(36px, 6vw, 54px);
+  letter-spacing: -0.06em;
+  line-height: 1.24;
+  color: white;
+  margin: 4px 0;
+}
+.tmFace small {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lime);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.tmFace span {
+  display: block;
+  color: #d5d9de;
+  font-size: 14px;
+}
+.tmMain,
+.tmBottom {
+  display: flex;
+  gap: 8px;
+}
+.tmMain button,
+.tmBottom button {
+  min-height: 48px;
+  padding: 10px 16px;
+}
+.tmMain .primary {
+  flex: 1;
+}
+.tmMain .ghost {
+  min-width: 22%;
+}
+.tmBottom {
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+.tmBottom .link {
+  padding: 5px;
+  color: #c8cbd3;
+  font-size: 13px;
+}
+#tmDelete {
+  color: #ffb69a;
+}
+.tmConfig {
+  grid-template-columns: 1fr 1fr;
+  margin: 16px 0 8px;
+}
+#tmTip {
+  font-size: 12px;
+}
+.tmRounds {
+  border-top: 1px solid #36383d;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.tmGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 20px repeat(var(--tm-cols), minmax(0, 1fr)) 42px;
+  gap: 6px;
+  margin: 14px 0;
+}
+.tmGrid b {
+  font-size: 12px;
+  color: #adb2bb;
+}
+.tmGrid .link {
+  padding: 0;
+  min-height: 42px;
+  color: #b1b6bf;
+  font-size: 12px;
+}
+.tmGrid input {
+  margin: 0;
+  padding: 7px;
+}
+#tmError,
+#tmStatus {
+  display: block;
+  margin: 10px 0;
+  color: #ffcb91;
+  font-size: 14px;
+}
+#tmStatus {
+  color: var(--lime);
+}
+#tmError:empty,
+#tmStatus:empty {
+  display: none;
+}
+#tmSummary {
+  background: #262d21;
+  color: var(--lime);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.tmWeek > strong {
+  display: block;
+  font-size: 34px;
+  letter-spacing: -0.05em;
+  margin: 8px 0 0;
+}
+.tmBars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+  margin: 15px 0 0;
+}
+.tmBars > button {
+  display: grid;
+  justify-content: stretch;
+  padding: 0;
+  min-width: 0;
+  min-height: 44px;
+  background: none;
+  gap: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--sub);
+}
+.tmBars > button > div {
+  border-radius: 7px;
+  height: 88px;
+  display: flex;
+  align-items: end;
+  background: #26282d;
+}
+.tmBars i {
+  display: block;
+  background: var(--lime);
+  width: 100%;
+  border-radius: 7px;
+}
+.tmLog p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tmLog article {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+.tmRow {
+  width: 100%;
+  padding: 14px 0 6px;
+  justify-content: space-between;
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.tmRow strong {
+  display: block;
+  font-size: 17px;
+  margin: 3px 0;
+}
+.tmRow > span > span {
+  color: #d3d7e1;
+  font-size: 14px;
+}
+.tmRow b {
+  color: var(--lime);
+}
+.tmRow svg {
+  flex: none;
+}
+.tmRow[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.tmLogBody {
+  background: #111315;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.tmLogBody div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.tmLogBody p {
+  color: #bcc4d0;
+}
+.tmLogBody span {
+  margin-left: auto;
+}
+.tmPage :focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .tmColumns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tmColumns .box {
+    padding: 16px;
+  }
+  .tmHeading span {
+    display: none;
+  }
+  .tmHeading h1 {
+    font-size: 29px;
+  }
+  .tmFace {
+    width: 195px;
+  }
+  .tmFace strong {
+    font-size: 41px;
+  }
+  .tmFace:has(.tmLong) strong {
+    font-size: 32px;
+  }
+  .tmPage {
+    max-width: 580px;
+  }
+  .quickLog:has(.tmLaunch) button {
+    flex-direction: column;
+    text-align: center;
+    font-size: 12px;
+    gap: 6px;
+    padding: 10px 2px;
+  }
+  .quickLog .tmLaunch small {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .tmGrid {
+    gap: 4px;
+    grid-template-columns: 14px repeat(var(--tm-cols), minmax(0, 1fr)) 32px;
+  }
+  .tmGrid input {
+    padding: 8px 3px;
+    font-size: 16px;
+  }
+  .tmGrid label {
+    font-size: 12px;
+  }
+  .tmColumns .box {
+    padding: 12px;
+  }
+  .tmMain button {
+    padding: 10px;
+  }
+  .tmColumns h2 {
+    font-size: 17px;
+  }
+  .tmColumns .tmLine :is(input, select) {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .tmBars {
+    gap: 5px;
+  }
+  .tmPick,
+  .tmConfig {
+    gap: 7px;
+  }
+  .tmPick {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tmBars button[aria-pressed='true'] > div {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.tmBars + .tmLine {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.tmBars button:disabled {
+  opacity: 1;
+}
+.tmBars button:hover:not(:disabled) > div {
+  background: #404449;
+}
+.ivMode,
+.ivQuick,
+.ivFields {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ivMode {
+  background: #0e1012;
+  padding: 4px;
+  border-radius: 13px;
+  margin-bottom: 14px;
+}
+.ivMode button,
+.ivQuick button {
+  font-size: 14px;
+  color: var(--sub);
+  border-radius: 10px;
+  min-height: 42px;
+  min-width: 0;
+  padding: 4px;
+  background: none;
+}
+.ivMode [aria-pressed='true'] {
+  color: var(--lime);
+  background: #292d32;
+}
+.ivQuick {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ivQuick button {
+  background: #25292e;
+  color: #ebedf3;
+  font-size: 13px;
+  border: 1px solid #393d46;
+}
+.ivQuick button:hover {
+  border-color: var(--lime);
+}
+.ivFields {
+  margin: 14px 0 8px;
+  grid-template-columns: 1fr 1fr 1fr 1.12fr;
+}
+.ivFields label {
+  min-width: 0;
+}
+.ivFields input {
+  padding: 8px 5px;
+  text-align: center;
+  font-weight: 750;
+}
+.ivFields label:first-child {
+  color: var(--lime);
+}
+.ivFields label:nth-child(2) {
+  color: #93cdff;
+}
+.ivBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#ivPreview {
+  margin: 14px 0;
+  border: 1px solid #32383c;
+  background: #101214;
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#ivPreview strong {
+  font-size: 17px;
+  color: white;
+}
+.ivTrack {
+  display: flex;
+  height: 21px;
+  border-radius: 5px;
+  overflow: hidden;
+  gap: 1px;
+  margin: 12px 0;
+}
+.ivTrack i {
+  background: #868995;
+}
+.ivTrack .work {
+  background: var(--lime);
+}
+.ivTrack .rest {
+  background: #81bfff;
+}
+#tmIntervals .ivSound {
+  display: flex;
+  margin-bottom: 12px;
+}
+#tmIntervals .ivSound select {
+  width: 50%;
+  margin: 0;
+}
+#ivStart {
+  min-height: 50px;
+  margin-bottom: 10px;
+}
+#tmEditor:has(#tmIntervals) #tmSave,
+#tmEditor.ivLive > :is(.tmLine, .tmPick, .tmBottom, .ivMode) {
+  display: none;
+}
+.ivName {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+.ivName strong {
+  overflow-wrap: anywhere;
+}
+.ivName span {
+  white-space: nowrap;
+  color: var(--sub);
+  font-size: 14px;
+}
+.ivStage {
+  --accent: var(--lime);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 30px) 14px;
+  background: #111416;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 11%, #101214), #101214 72%);
+  text-align: center;
+}
+.ivStage[data-phase='rest'] {
+  --accent: #91ceff;
+}
+.ivStage[data-phase='prepare'] {
+  --accent: #ffcc76;
+}
+#ivLabel {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#ivClock {
+  display: block;
+  line-height: 1.28;
+  font-size: clamp(65px, 19vw, 112px);
+  letter-spacing: -0.022em;
+}
+#ivClock.ivLong {
+  font-size: clamp(42px, 13vw, 76px);
+}
+.ivMeter {
+  background: #30363a;
+  border-radius: 16px;
+  height: 9px;
+  overflow: hidden;
+  margin: 6px 0 20px;
+}
+.ivMeter i {
+  display: block;
+  background: var(--accent);
+  height: 100%;
+  transform-origin: left;
+}
+#ivNext {
+  color: #e7eaf0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.ivStats {
+  color: var(--sub);
+  margin: 16px 0;
+  font-size: 14px;
+}
+#tmIntervals .tmMain button {
+  min-height: 54px;
+  min-width: 37%;
+}
+#ivSkip {
+  width: 100%;
+  color: #91ceff;
+  margin-top: 8px;
+  min-height: 44px;
+}
+#ivSkip[hidden] {
+  display: none;
+}
+#ivHelp {
+  margin-top: 14px;
+}
+.ivReview {
+  border-top: 1px solid #373b40;
+  padding-top: 12px;
+  color: var(--lime);
+}
+.ivReview small {
+  margin-top: 5px;
+}
+@media (max-width: 370px) {
+  .ivQuick button {
+    font-size: 11px;
+    padding: 0;
+  }
+  .ivFields label {
+    font-size: 12px;
+  }
+  #ivPreview {
+    padding: 10px;
+    font-size: 12px;
+  }
+  #ivPreview strong {
+    font-size: 15px;
+  }
+  #tmIntervals .tmMain button {
+    font-size: 14px;
+  }
+}
+.ivHistory {
+  padding: 12px 14px;
+  background: #141719;
+  border-radius: 12px;
+  margin: 12px 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.ivHistory small {
+  margin-top: 2px;
+}
+.tmColumns:has(> .ivLive) {
+  display: block;
+}
+.tmColumns:has(> .ivLive) #tmHistory {
+  display: none;
+}
+#tmEditor.ivLive {
+  max-width: 940px;
+  margin: auto;
+}
+.ivLive .ivStage {
+  display: grid;
+  align-content: center;
+  min-height: clamp(220px, 44dvh, 450px);
+  padding-inline: clamp(14px, 4vw, 52px);
+}
+.ivLive #ivLabel {
+  font-size: clamp(17px, 3.5vw, 34px);
+}
+.ivLive #ivClock {
+  font-size: clamp(66px, min(24vw, 22dvh), 194px);
+  line-height: 1.18;
+}
+.ivLive #ivClock.ivLong {
+  font-size: clamp(41px, min(15vw, 16dvh), 135px);
+}
+.ivLive #ivNext {
+  font-size: clamp(16px, 2vw, 22px);
+}
+.ivLive .ivStats,
+.ivLive .ivName span {
+  font-size: clamp(14px, 2vw, 18px);
+}
+.ivLive .ivName strong {
+  font-size: clamp(17px, 2vw, 22px);
+}
+.ivLive .ivName {
+  margin-bottom: 10px;
+}
+.ivLive #ivHelp {
+  text-align: center;
+}
+.ivLive .ivMeter {
+  margin: 14px 0;
+}
+.ivLive .ivTrack {
+  margin: 0 0 16px;
+  gap: 3px;
+  height: 9px;
+  border-radius: 3px;
+}
+.ivLive .ivTrack i {
+  background: #363a3e;
+}
+.ivLive .ivTrack .ivDone {
+  background: #82917c;
+}
+.ivLive .ivTrack .ivNow {
+  background: var(--lime);
+}
+.ivLive .ivTrack:has(i:nth-child(30)) {
+  gap: 1px;
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  .ivLive #tmIntervals {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 10px 16px;
+    align-items: center;
+  }
+  .ivLive .ivName {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .ivLive .ivStage {
+    grid-column: 1;
+    grid-row: 2/7;
+    min-height: 210px;
+    padding: 14px;
+  }
+  .ivLive .ivStats,
+  .ivLive .ivTrack,
+  .ivLive #ivHelp,
+  .ivLive #ivSkip {
+    grid-column: 2;
+    margin: 0;
+  }
+  .ivLive #ivClock {
+    font-size: clamp(50px, 11vw, 100px);
+  }
+  .ivLive #ivClock.ivLong {
+    font-size: clamp(39px, 7.5vw, 62px);
+  }
+  .ivLive .tmMain {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+  .ivLive .tmMain button {
+    padding: 6px 12px;
+  }
+  .ivLive #ivLabel {
+    font-size: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .ivLive #ivClock.ivLong {
+    font-size: 12vw;
+  }
+  .ivLive .ivStage {
+    padding-inline: 9px;
+  }
+}
+#tmFills {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#tmFills:empty {
+  display: none;
+}
+#tmFills button {
+  color: var(--lime);
+  background: #272f20;
+  border: 1px solid #39452d;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 10px;
+  min-height: 42px;
+  flex: 1;
+}
+#tmFills [data-unfill] {
+  background: #23272e;
+  color: #bed9ff;
+  border-color: #343a42;
+}

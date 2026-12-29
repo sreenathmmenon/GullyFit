@@ -1,0 +1,369 @@
+.msgPage {
+  max-width: 1090px;
+  margin: auto;
+}
+.msgPage .heading {
+  margin: 9px 0 22px;
+}
+.msgPage h1 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+.msgPage h2 {
+  font-size: 21px;
+}
+.msgPage h3 {
+  font-size: 18px;
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+.msgPage p {
+  font-size: 14px;
+  margin: 10px 0 17px;
+}
+.msgPage small,
+.msgPage label {
+  font-size: 13px;
+  color: var(--sub);
+}
+.msgCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.msgCols .box {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(17px, 2.1vw, 29px);
+}
+.msgBetween,
+.msgDose,
+.msgActions,
+.msgMovement,
+#msgCapture {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.msgBetween,
+.msgDose,
+#msgCapture {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.msgBetween .link {
+  min-height: 40px;
+  font-size: 13px;
+}
+#msgLanguage,
+#msgCount,
+.msgNumber {
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+}
+.msgActions {
+  flex-wrap: wrap;
+}
+.msgActions button {
+  flex: 1;
+  font-size: 14px;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.msgPage input,
+.msgPage textarea {
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  border-radius: 12px;
+  background: #101114;
+  padding: 11px;
+  margin: 6px 0 0;
+}
+.msgPage input:focus,
+.msgPage textarea:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+#msgText {
+  line-height: 1.65;
+  min-height: 122px;
+  max-height: 400px;
+  resize: vertical;
+}
+.msgSource > label {
+  display: block;
+  margin-top: 18px;
+}
+#msgText ~ .msgBetween {
+  min-height: 36px;
+}
+#msgHelp {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+}
+#msgHelp summary {
+  font-weight: 650;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 15px 0 0;
+}
+#msgHelp ul {
+  font-size: 14px;
+  line-height: 1.8;
+  padding-left: 18px;
+}
+.msgBlank {
+  text-align: center;
+  padding: 38px 8% 18px;
+}
+.msgBlank svg {
+  width: 39px;
+  height: 39px;
+  color: var(--sub);
+  margin: 0 auto 15px;
+}
+.msgBlank p {
+  max-width: 32ch;
+  margin: 9px auto;
+}
+.msgSettings,
+.msgRange {
+  display: grid;
+  gap: 10px;
+}
+.msgSettings {
+  grid-template-columns: minmax(0, 1fr) 118px;
+  padding-top: 14px;
+}
+.msgMovement {
+  padding: 14px 0;
+  gap: 14px;
+}
+.msgMovement img {
+  border-radius: 13px;
+  width: 74px;
+  height: 65px;
+  object-fit: cover;
+  background: #24252c;
+  flex: none;
+}
+.msgMovement small {
+  display: block;
+  margin-bottom: 5px;
+}
+.msgTarget,
+.msgFault {
+  border-bottom: 1px solid var(--border);
+  padding: 5px 0 7px;
+}
+.msgDose {
+  background: #26282d;
+  border-radius: 9px;
+  padding: 9px 14px;
+  margin-bottom: 3px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.msgDose b {
+  font-size: 16px;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+.msgFault b,
+#msgError,
+#msgClock {
+  color: #ffd292;
+}
+.msgFault q {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.msgFault p {
+  margin: 7px 0;
+  font-size: 13px;
+}
+#msgAudioStatus:not(:empty),
+#msgError:not(:empty) {
+  font-size: 14px;
+  margin: 14px 0 3px;
+  color: #fcd79c;
+}
+.msgWave {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 58px;
+  background: #0d0e11;
+  border-radius: 12px;
+  margin: 7px 0 12px;
+  padding: 7px;
+  overflow: hidden;
+}
+.msgWave i {
+  flex: 1;
+  background: #676b73;
+  border-radius: 3px;
+}
+.msgWave i.inClip {
+  background: var(--lime);
+}
+.msgRange {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.msgRange button {
+  padding: 10px 15px;
+  font-size: 14px;
+}
+#msgSound .msgActions {
+  margin-top: 12px;
+}
+#msgWords:not(:empty) {
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+#msgWords > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+#msgWords button {
+  min-height: 37px;
+  border-radius: 7px;
+  background: #2b2d33;
+  padding: 5px 10px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#msgWords button[aria-pressed='true'],
+#msgWords button:hover {
+  color: #101114;
+  background: var(--lime);
+}
+.msgPage button:disabled {
+  opacity: 0.5;
+}
+#msgCapture {
+  flex-wrap: wrap;
+}
+#msgCapture button {
+  font-size: 14px;
+}
+#msgCapture span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+@media (max-width: 840px) {
+  .msgCols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .msgBlank {
+    padding: 19px 4% 5px;
+  }
+  .msgBlank svg {
+    display: none;
+  }
+  .msgPage .heading {
+    margin: 6px 0 15px;
+  }
+  .msgPage h2 {
+    font-size: 19px;
+  }
+  .msgPage small,
+  .msgPage label {
+    font-size: 12px;
+  }
+  .msgPage .msgSource > p {
+    margin: 7px 0 14px;
+  }
+  .msgPage .msgSource > label {
+    margin-top: 14px;
+  }
+  .msgSettings {
+    grid-template-columns: minmax(0, 1fr) 106px;
+  }
+}
+@media (max-width: 380px) {
+  .msgCols .box {
+    padding: 13px;
+  }
+  .msgRange,
+  .msgActions {
+    gap: 7px;
+  }
+  .msgActions button,
+  .msgRange button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .msgPage label {
+    font-size: 11px;
+  }
+  .msgPage h2 {
+    font-size: 17px;
+  }
+  .msgPage .msgSettings {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+  .msgMovement img {
+    width: 60px;
+    height: 56px;
+  }
+  .msgPage h3 {
+    font-size: 16px;
+  }
+}
+.msgTrim {
+  position: relative;
+}
+#msgPosition {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 6px #000;
+}
+#msgSlide {
+  margin: 0 auto 10px;
+  padding: 0;
+  min-height: 28px;
+  accent-color: var(--lime);
+  cursor: ew-resize;
+}
+@media (max-width: 720px) {
+  .library .heading .actions:has([data-do='message']) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+  .library .heading .actions:has([data-do='message']) button {
+    font-size: 13px;
+    min-width: 0;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .library .heading .actions:has([data-do='message']) [data-do='build'] {
+    grid-column: 1/-1;
+  }
+  .library > .heading:has([data-do='message']) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 355px) {
+  .library .heading .actions:has([data-do='message']) button {
+    font-size: 12px;
+  }
+  .library .heading .actions:has([data-do='message']) svg {
+    width: 16px;
+  }
+}

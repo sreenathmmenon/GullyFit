@@ -1,0 +1,32 @@
+[
+  {
+    "word": "One",
+    "start": 0,
+    "frames": 10560,
+    "rate": 22050
+  },
+  {
+    "word": "Two",
+    "start": 12765,
+    "frames": 7260,
+    "rate": 22050
+  },
+  {
+    "word": "Three",
+    "start": 22230,
+    "frames": 9680,
+    "rate": 22050
+  },
+  {
+    "word": "Four",
+    "start": 34115,
+    "frames": 9020,
+    "rate": 22050
+  },
+  {
+    "word": "Five",
+    "start": 45340,
+    "frames": 7920,
+    "rate": 22050
+  }
+]

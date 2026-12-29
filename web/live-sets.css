@@ -1,0 +1,323 @@
+dialog:has(#lsBoard) {
+  width: min(660px, 96%);
+  padding: 18px;
+  max-height: 93dvh;
+  background: #141519;
+}
+dialog:has(#lsBoard) > .between {
+  margin-bottom: 3px;
+}
+dialog:has(#lsBoard) h2 {
+  font-size: 22px;
+}
+#lsBoard {
+  --accent: #bdb3ff;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lsNav,
+.lsActions,
+.lsTools,
+.lsCard header,
+.lsCard header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lsNav {
+  position: sticky;
+  top: -18px;
+  z-index: 1;
+  background: #141519;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.lsNav button {
+  background: transparent;
+  color: var(--sub);
+  font-size: 13px;
+  padding: 9px 12px;
+  min-height: 42px;
+}
+.lsNav button[aria-pressed='true'] {
+  background: #32343a;
+  color: white;
+}
+.lsNav span {
+  margin-left: auto;
+  color: var(--lime);
+  font-weight: 800;
+  font-size: 13px;
+}
+#lsBoard [hidden] {
+  display: none !important;
+}
+.lsTotals {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr 1.2fr;
+  margin: 15px 0 10px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.lsTotals div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.lsTotals b {
+  display: block;
+  font-size: clamp(18px, 5.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: white;
+}
+.lsCaption {
+  color: #ded9ff;
+  background: #232131;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 13px;
+}
+.lsTools,
+.lsCard header {
+  justify-content: space-between;
+}
+.lsTools {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 6px 0;
+}
+.lsTools button.link {
+  font-size: 12px;
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.lsCard {
+  background: #1d1e23;
+  border: 1px solid #323339;
+  border-radius: 15px;
+  margin-bottom: 14px;
+  scroll-margin-top: 76px;
+}
+.lsCard header {
+  padding: 14px 12px 9px;
+}
+.lsCard h3 {
+  font-size: 16px;
+  line-height: 1.32;
+}
+.lsCard header span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+  flex: none;
+}
+.lsCard em {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 12px;
+  background: #34304a;
+  color: var(--accent);
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.lsLine {
+  display: grid;
+  grid-template-columns: 10% 30% 26% 34%;
+  align-items: center;
+  padding: 4px 6px;
+  min-height: 46px;
+  font-size: 13px;
+  text-align: center;
+  border-top: 1px solid #303136;
+  line-height: 1.36;
+  scroll-margin-top: 72px;
+}
+.lsLine > span {
+  color: #c1c3cb;
+  padding: 0 2px;
+}
+.lsLine > span:first-child {
+  font-size: 12px;
+  color: #b1b4bd;
+}
+.lsLine small {
+  display: block;
+  font-size: 11px;
+  color: #c7c8d1;
+  font-weight: 600;
+}
+.lsLine .lsGain,
+.lsNow span:last-child,
+.lsSaved {
+  color: var(--lime);
+}
+.lsLine span:nth-child(3) {
+  color: var(--accent);
+}
+.lsLabels {
+  min-height: 26px;
+  border: 0;
+  padding-bottom: 7px;
+  font-weight: 700;
+}
+.lsLabels > span,
+.lsLabels > span:first-child {
+  font-size: 11px;
+}
+.lsNow {
+  background: #242c1b;
+  border-color: #465137;
+}
+.lsNow > span:last-child {
+  font-weight: 800;
+}
+.lsLine:last-child {
+  border-radius: 0 0 14px 14px;
+}
+.lsLine .lsFix {
+  display: block;
+  position: relative;
+  height: 100%;
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 5px 16px 5px 4px;
+  background: #303137;
+  color: white;
+  white-space: normal;
+}
+.lsFix svg {
+  position: absolute;
+  right: 5px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  color: #bfc0cc;
+}
+.lsUpdated .lsFix {
+  outline: 1px solid var(--lime);
+}
+.lsSaved {
+  padding: 6px 12px 12px;
+  text-align: right;
+  font-size: 12px;
+}
+#lsEdit {
+  background: #24252b;
+  border-radius: 13px;
+  padding: 14px;
+  border: 1px solid #5b5969;
+  font-size: 14px;
+  margin: 5px;
+  scroll-margin-top: 66px;
+}
+#lsEdit small {
+  display: block;
+  color: var(--sub);
+  margin-top: 3px;
+}
+#lsEdit .lsError {
+  color: #ffbf9a;
+}
+.lsFields {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 12px 0;
+}
+.lsFields label {
+  font-size: 12px;
+  color: #d0d2da;
+  min-width: 0;
+}
+.lsFields input,
+.lsFields select {
+  padding: 9px 6px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  font-size: 16px;
+  margin-top: 5px;
+  text-align: center;
+}
+.lsActions {
+  margin-top: 9px;
+}
+.lsActions button {
+  flex: 1 1 auto;
+  font-size: 13px;
+  padding: 10px 8px;
+}
+#lsBoard .gearTrigger {
+  margin: 14px 0 0;
+}
+.lsWide.link {
+  font-size: 13px;
+}
+@media (max-width: 420px) {
+  dialog:has(#lsBoard) {
+    padding: 12px;
+  }
+  .lsNav {
+    top: -12px;
+    gap: 3px;
+  }
+  .lsNav button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .lsNav span {
+    font-size: 12px;
+  }
+  .lsLine,
+  .lsLine .lsFix {
+    font-size: 12px;
+  }
+  .lsLine {
+    padding: 4px;
+  }
+  .lsTotals div + div {
+    padding-left: 9px;
+  }
+  #lsEdit {
+    padding: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .lsFix svg {
+    display: none;
+  }
+  .lsLine .lsFix {
+    padding-inline: 3px;
+  }
+  .lsTools {
+    font-size: 11px;
+  }
+  .lsLine small,
+  .lsLabels > span {
+    font-size: 10px;
+  }
+}
+
+.lsNav button {
+  border-radius: 11px;
+}
+.lsSaved {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 2px 10px 6px;
+}
+.lsSaved .link {
+  min-height: 42px;
+  padding-inline: 9px;
+  font-size: 13px;
+  text-decoration: underline;
+}
+#lsBoard:has(#lsEdit) .lsFix {
+  pointer-events: none;
+  opacity: 0.5;
+}

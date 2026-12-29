@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "name": "GullyFit",
+  "short_name": "GullyFit",
+  "description": "Plan strength sessions, log sets and review progress on your device.",
+  "categories": ["health", "fitness", "sports"],
+  "display": "standalone",
+  "theme_color": "#0e0f11",
+  "background_color": "#0e0f11",
+  "icons": [
+    { "src": "/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Plan a session", "url": "/#plan" },
+    { "name": "Freestyle workout", "url": "/#train" },
+    { "name": "Log a past workout", "url": "/#log" }
+  ]
+}

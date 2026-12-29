@@ -1,0 +1,340 @@
+.apDate,
+.apCard,
+.apStrip {
+  border-radius: 18px;
+  border: 1px solid #454453;
+  background: #1e2027;
+  overflow-wrap: anywhere;
+}
+.apDate {
+  margin: 16px 0 6px;
+  padding: 0 14px;
+}
+.apDate summary,
+.apMeta,
+.apStrip,
+.apResult {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.apDate summary {
+  min-height: 52px;
+  font-size: 15px;
+  font-weight: 800;
+  list-style: none;
+}
+.apDate summary::-webkit-details-marker {
+  display: none;
+}
+.apDate summary > svg,
+.apStrip > svg:first-child,
+.apResult svg {
+  color: #c6baff;
+}
+.apDate summary span {
+  margin-left: auto;
+  display: flex;
+}
+.apDate[open] summary span {
+  transform: rotate(180deg);
+}
+.apDate > div {
+  padding: 0 0 12px;
+}
+.apDate label,
+.apChoose label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  color: #cacbd4;
+  margin-top: 12px;
+}
+.apDate input,
+.apChoose input {
+  margin-top: 5px;
+  min-height: 46px;
+  width: 100%;
+  min-width: 0;
+}
+.apDate p {
+  font-size: 13px;
+  color: #d0cdee;
+  margin: 10px 0 13px;
+}
+.apPresets,
+.apActions {
+  display: flex;
+  gap: 7px;
+}
+.apPresets button {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 3px;
+  font-size: 13px;
+  border-radius: 10px;
+  background: #2b2d38;
+}
+.apPresets [aria-pressed='true'] {
+  color: #e2dfff;
+  background: #403b57;
+  box-shadow: inset 0 0 0 1px #9684d6;
+}
+.apCard {
+  padding: 16px 18px;
+  background: linear-gradient(115deg, #282537, #1b1d23 85%);
+  min-width: 0;
+}
+.apAgenda {
+  margin: 0 0 18px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.apList,
+.apCompact {
+  margin-top: 12px;
+}
+.apMeta time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex: none;
+  width: 51px;
+  height: 59px;
+  background: #ded6ff;
+  color: #211939;
+  border-radius: 13px;
+  line-height: 1.05;
+}
+.apMeta time small {
+  color: inherit;
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.apMeta time strong {
+  font-size: 26px;
+  letter-spacing: -0.05em;
+}
+.apMeta div {
+  min-width: 0;
+}
+.apMeta div small {
+  color: #cec4ff;
+  font-weight: 750;
+  font-size: 13px;
+}
+.apCard .apMeta h3 {
+  margin: 2px 0 0;
+  font-size: clamp(19px, 5vw, 24px);
+  letter-spacing: -0.6px;
+  line-height: 1.16;
+}
+.apCard p,
+.dateDetail .apCard p {
+  color: #c8c9d5;
+  font-size: 14px;
+  margin: 12px 0 16px;
+  line-height: 1.45;
+}
+.apActions button {
+  min-height: 44px;
+  padding: 0 11px;
+  flex: 1;
+  gap: 6px;
+  font-size: 14px;
+}
+.apActions button svg {
+  width: 16px;
+}
+.apStrip {
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  min-height: 60px;
+}
+.apStrip span,
+#apResults span {
+  flex: 1;
+  min-width: 0;
+}
+.apStrip small,
+#apResults small {
+  display: block;
+  font-weight: 600;
+  color: #b9baca;
+  font-size: 13px;
+  margin-top: 3px;
+}
+#apResults h3 {
+  font-size: 14px;
+  color: #c3b9ef;
+  margin: 20px 0 6px;
+}
+#apResults button {
+  width: 100%;
+  border-bottom: 1px solid #373841;
+  text-align: left;
+  min-height: 64px;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+.apResult {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #cdc5ff;
+  font-weight: 700;
+}
+.apDate .wide {
+  white-space: normal;
+  padding: 4px 10px;
+}
+@media (min-width: 850px) {
+  .apAgenda .apCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
+    align-items: center;
+  }
+  .apAgenda .apCard p {
+    grid-column: 1;
+    margin: 5px 0 0 62px;
+  }
+  .apAgenda .apActions {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .apAgenda .apActions button {
+    padding: 0 18px;
+  }
+}
+@media (max-width: 540px) {
+  .apCompact {
+    padding: 12px;
+  }
+  .apActions button {
+    font-size: 13px;
+    white-space: normal;
+    padding: 4px 7px;
+  }
+  .apDate {
+    padding: 0 10px;
+  }
+  .apPresets {
+    gap: 4px;
+  }
+  .apPresets button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .apActions button svg {
+    display: none;
+  }
+  .apCard {
+    padding: 12px;
+  }
+  .apDate summary {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .apPresets button {
+    font-size: 11px;
+  }
+}
+.apTime {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 9px;
+}
+.apTime label {
+  min-width: 0;
+}
+.apTime input {
+  padding: 6px 9px;
+}
+.apTime input:disabled {
+  opacity: 0.44;
+}
+.apDate .apClash {
+  color: #ffd494;
+}
+.apDate[open] + .planActions {
+  display: none;
+}
+.apLines {
+  margin: 12px 0 14px;
+  color: #d1cedc;
+  font-size: 14px;
+  min-width: 0;
+}
+.apLines > div,
+.apLines details > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff16;
+  padding: 9px 0;
+  line-height: 1.35;
+}
+.apLines > div:last-child {
+  padding-bottom: 2px;
+}
+.apLines b {
+  font-weight: 650;
+}
+.apLines span {
+  font-weight: 780;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.apLines .apWhen {
+  align-items: center;
+  justify-content: flex-start;
+  font-variant-numeric: tabular-nums;
+  color: #d4caff;
+  font-weight: 750;
+}
+.apWhen svg {
+  width: 16px;
+  height: 16px;
+}
+.apLines summary {
+  font-weight: 750;
+  color: #cdc2ff;
+  padding: 9px 0;
+}
+.apFile small {
+  font-size: 13px;
+  line-height: 1.4;
+  display: block;
+}
+.apFile {
+  border-top: 1px solid #ffffff16;
+}
+@media (min-width: 850px) {
+  .apAgenda .apLines {
+    grid-column: 1;
+    margin: 10px 0 0 62px;
+  }
+}
+@media (max-width: 380px) {
+  .apTime input {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .apLines {
+    font-size: 13px;
+  }
+  .apTime label {
+    font-size: 12px;
+  }
+}
+.apAdd {
+  margin-top: 10px;
+}

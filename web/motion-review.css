@@ -1,0 +1,284 @@
+#matchOffer {
+  margin: 0 0 15px;
+}
+#matchOffer small,
+.mvEdit > small {
+  display: block;
+  margin: 8px 0;
+  color: var(--sub);
+  font-size: 12px;
+}
+.mvActive #viewHint,
+.mvActive .pickFile,
+.mvActive .analyze > .eyebrow {
+  display: none;
+}
+.mvActive .analyze #metrics {
+  margin-top: 8px;
+}
+.mvHead,
+.mvSelect,
+.mvButtons,
+.mvRow,
+.mvRow button,
+.mvLegend,
+.mvBounds {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mvHead,
+.mvSelect,
+.mvButtons {
+  justify-content: space-between;
+}
+.mvHead {
+  margin: 12px 0;
+}
+.mvHead b {
+  font-size: 19px;
+  letter-spacing: -0.045em;
+}
+.mvHead span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lime);
+  font-weight: 800;
+}
+.mvSelect {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0 0 10px;
+}
+.mvSelect select {
+  font-size: 13px;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  min-height: 44px;
+  flex: 1;
+}
+.mvGraph {
+  position: relative;
+}
+#timeline .mvGraph svg {
+  margin: 0;
+}
+#timeline .mvGraph input {
+  inset: 0;
+  position: absolute;
+}
+.mvGraph:focus-within {
+  outline: 2px solid #b5afff;
+  border-radius: 10px;
+}
+.mvLegend {
+  font-size: 11px;
+  color: var(--sub);
+  margin: 8px 0;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.mvLegend span:not(:last-child):before {
+  content: '';
+  display: inline-block;
+  background: var(--lime);
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.mvLegend span:nth-child(2):before {
+  background: #b09cff;
+}
+.mvBounds label {
+  flex: 1;
+  min-width: 0;
+  margin: 7px 0 0;
+  font-size: 12px;
+}
+.mvBounds output {
+  float: right;
+  font-weight: 800;
+  color: var(--fg);
+}
+#timeline .mvBounds input {
+  display: block;
+  position: static;
+  opacity: 1;
+  width: 100%;
+  height: 42px;
+  outline-offset: 2px;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+.mvButtons .ghost {
+  flex: 1;
+}
+.mvButtons button[aria-pressed='true'],
+.mvRow button[aria-pressed='true'] {
+  background: #343c26;
+  color: var(--lime);
+}
+.mvButtons .link {
+  min-width: 64px;
+  min-height: 44px;
+}
+#mvInfo {
+  font-size: 13px;
+  color: var(--sub);
+}
+#mvRows {
+  margin: 14px 0;
+  max-height: 365px;
+  overflow: auto;
+}
+.mvRow {
+  border-top: 1px solid var(--border);
+  gap: 0;
+}
+.mvRow label {
+  flex: 0 0 44px;
+  min-height: 60px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+.mvRow input[type='checkbox'] {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--lime);
+}
+.mvRow button {
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  min-height: 64px;
+  text-align: left;
+  font-size: 14px;
+  padding: 0 8px;
+  border-radius: 10px;
+}
+.mvRow button small {
+  font-size: 11px;
+  display: block;
+  color: var(--sub);
+  font-weight: 600;
+}
+.mvRow button svg {
+  flex: 0 1 82px;
+  width: 26%;
+  min-width: 28px;
+  height: 36px;
+  color: #b09cff;
+}
+.mvExample button svg,
+.mvExample button b {
+  color: var(--lime);
+}
+.mvRow:has(input:not(:checked)) button {
+  opacity: 0.62;
+}
+#mvManual {
+  margin: 8px 0;
+  min-height: 44px;
+}
+@media (max-width: 620px) {
+  .mvActive .screen video {
+    max-height: 32vh;
+  }
+  .mvHead b {
+    font-size: 17px;
+  }
+  .mvHead {
+    gap: 6px;
+  }
+  .mvActive .mvHead span {
+    font-size: 11px;
+  }
+  .mvRow button {
+    padding: 0 5px;
+    gap: 5px;
+  }
+  .mvRow button svg {
+    flex-basis: 66px;
+  }
+  .mvSelect {
+    gap: 6px;
+  }
+  .mvSelect select {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+
+.reviewGrid .mvSelect {
+  display: flex;
+}
+.reviewGrid .mvSelect select {
+  margin-top: 0;
+}
+#mvFile {
+  font-size: 13px;
+  min-height: 44px;
+}
+.mvBar {
+  display: block;
+  height: 5px;
+  background: #b09cff;
+  margin: 7px 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.mvBar i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+}
+.mvComparison .compareGrid small {
+  display: block;
+  line-height: 1.5;
+}
+.mvComparison .compareGrid b {
+  font-size: 14px;
+  color: var(--fg);
+}
+.mvComparison .compareGrid video {
+  max-height: 25vh;
+}
+.mvComparison .phaseSteps button:nth-child(3) {
+  color: var(--lime);
+}
+.mvComparison .compareGrid select {
+  padding: 10px;
+}
+.mvComparison h3 {
+  font-size: 18px;
+}
+.mvComparison .difference {
+  font-size: 14px;
+}
+@media (max-width: 400px) {
+  .reviewGrid .mvSelect {
+    display: block;
+  }
+  .reviewGrid .mvSelect select {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .mvComparison .between {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .mvComparison .phaseSteps button {
+    font-size: 11px;
+    min-width: 0;
+  }
+  .mvComparison .compareGrid {
+    gap: 7px;
+  }
+}

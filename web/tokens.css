@@ -1,0 +1,137 @@
+/* GullyFit Design System v3: Solaris Banyan (Daylight) & Obsidian Kinetic (Gym OLED)
+   100% self-hosted fonts for strict CSP + offline readiness. WCAG AA/AAA contrast across both themes. */
+
+@font-face {
+  font-family: 'Host Grotesk';
+  src: url(/assets/display.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url(/assets/body.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url(/assets/mono.woff2) format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* 2026 Silk Gallery Daylight (Ultra-soothing porcelain white, zero yellow/beige!) */
+  --surface-0: #fbfbfa;
+  --surface-1: #ffffff;
+  --surface-2: #f3f4f6;
+  --surface-3: #e7eaef;
+  --surface-glass: rgba(251, 251, 250, 0.86);
+  --surface-dark: #111317;
+
+  /* Refined Architectural Charcoal Ink */
+  --ink-1: #111317;
+  --ink-2: #525965;
+  --ink-3: #767f8e;
+  --hairline: rgba(17, 19, 23, 0.08);
+  --hairline-strong: rgba(17, 19, 23, 0.15);
+
+  /* Four Refined Physiological & Coaching Domains (Calm, High-Contrast WCAG AA/AAA) */
+  --domain-kinetic: #14533c;
+  --domain-kinetic-fill: #1b6d4f;
+  --domain-kinetic-soft: #ecf6f1;
+  --domain-kinetic-ink: #ffffff;
+  --domain-signal: #c84b24;
+  --domain-signal-soft: #fcf0ec;
+  --domain-recovery: #1d6496;
+  --domain-recovery-soft: #edf4fa;
+  --domain-fuel: #a85b0b;
+  --domain-fuel-soft: #fbf3e6;
+  --domain-voice: #563eb8;
+  --domain-voice-soft: #f2effc;
+
+  /* Calm Monochrome Primary Actions & Whisper Elevation */
+  --btn-bg: #111317;
+  --btn-bg-hover: #232730;
+  --btn-fg: #ffffff;
+  --shadow-sm: 0 1px 4px rgba(17, 19, 23, 0.035), 0 4px 14px rgba(17, 19, 23, 0.025);
+  --shadow-float: 0 10px 30px rgba(17, 19, 23, 0.06), 0 1px 2px rgba(17, 19, 23, 0.04);
+  --shadow-lg: 0 22px 54px rgba(17, 19, 23, 0.12);
+
+  /* Typography & Motion */
+  --font-display: 'Host Grotesk', 'Manrope', 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 240ms;
+  --dur-ambient: 900ms;
+
+  /* Consistent Geometry */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Legacy GullyFit CSS Token Bridge */
+  --page: var(--surface-0);
+  --panel: var(--surface-1);
+  --border: var(--hairline);
+  --fg: var(--ink-1);
+  --sub: var(--ink-2);
+  --lime: var(--domain-kinetic);
+  --round: 20px;
+  --gap: 20px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Refined Evening Slate (Calm velvety charcoal, zero harsh pitch-black neon!) */
+  --surface-0: #0c0f14;
+  --surface-1: #131720;
+  --surface-2: #1a202c;
+  --surface-3: #232b3a;
+  --surface-glass: rgba(12, 15, 20, 0.85);
+  --surface-dark: #0c0f14;
+
+  --ink-1: #f2f5f9;
+  --ink-2: #9ba7b9;
+  --ink-3: #717f94;
+  --hairline: rgba(242, 245, 249, 0.08);
+  --hairline-strong: rgba(242, 245, 249, 0.16);
+
+  /* Four Physiological Domains (OLED High-Precision) */
+  --domain-kinetic: #b8ff3c;
+  --domain-kinetic-fill: #b8ff3c;
+  --domain-kinetic-soft: rgba(184, 255, 60, 0.13);
+  --domain-kinetic-ink: #07090c;
+  --domain-signal: #ff7847;
+  --domain-signal-soft: rgba(255, 120, 71, 0.15);
+  --domain-recovery: #38d0ff;
+  --domain-recovery-soft: rgba(56, 208, 255, 0.14);
+  --domain-fuel: #ff9a47;
+  --domain-fuel-soft: rgba(255, 154, 71, 0.14);
+  --domain-voice: #b197fc;
+  --domain-voice-soft: rgba(177, 151, 252, 0.16);
+
+  --btn-bg: #b8ff3c;
+  --btn-bg-hover: #c9ff66;
+  --btn-fg: #07090c;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.32);
+  --shadow-float: 0 16px 44px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.65);
+
+  --page: var(--surface-0);
+  --panel: var(--surface-1);
+  --border: var(--hairline);
+  --fg: var(--ink-1);
+  --sub: var(--ink-2);
+  --lime: var(--domain-kinetic);
+}
